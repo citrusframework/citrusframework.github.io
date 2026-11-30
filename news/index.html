@@ -117,6 +117,8 @@
     <optgroup label="Posts">
       
       
+      <option value="/news/2026/11/30/release-5.2.1/">Citrus 5.2.1</option>
+      
       <option value="/news/2026/11/16/release-5.2.0/">Citrus 5.2.0</option>
       
       <option value="/news/2026/10/19/release-5.1.0/">Citrus 5.1.0</option>
@@ -190,6 +192,125 @@
 
       <div class="unit four-fifths">
         
+
+  <article>
+  <h2>
+    Citrus 5.2.1
+    <a href="/news/2026/11/30/release-5.2.1/" class="permalink" title="Permalink">∞</a>
+  </h2>
+  <span class="post-category">
+    <span class="label">
+      blog
+    </span>
+  </span>
+  <div class="post-meta">
+    <span class="post-date">
+      30 Nov 2026
+    </span>
+    <a href="https://github.com/christophd" class="post-author">
+      
+      Christoph Deppisch
+    </a>
+  </div>
+  <div class="post-content">
+    <p>The Citrus community is happy to announce the release of <strong>Citrus 5.2.1</strong>!
+This patch release delivers a broad set of new features alongside important stability and correctness fixes.</p>
+
+<p>The release contains <strong>18 new features and enhancements</strong>, <strong>24 bug fixes</strong> and several <strong>dependency and migration updates</strong>.
+Here is a look at the highlights.</p>
+
+<h2 id="spring-boot-test-starter">Spring Boot test starter</h2>
+
+<p>A new <code class="highlighter-rouge">citrus-spring-boot-test-starter</code> module makes it easier than ever to bootstrap Citrus tests in Spring Boot projects (<a href="https://github.com/citrusframework/citrus/issues/1943">#1943</a>). Just add the starter dependency and Spring Boot auto-configuration takes care of wiring up the Citrus context, endpoints and test infrastructure — no manual bean definitions required.</p>
+
+<h2 id="modern-junit-jupiter-test-generation">Modern JUnit Jupiter test generation</h2>
+
+<p>The <code class="highlighter-rouge">citrus init</code> command now generates <strong>JUnit Jupiter</strong> test classes by default (<a href="https://github.com/citrusframework/citrus/issues/2004">#2004</a>). Previously generated tests used the older JUnit 4 style. New projects start with idiomatic JUnit 5 code out of the box, and the init command also fails early when the target file already exists (<a href="https://github.com/citrusframework/citrus/issues/2043">#2043</a>) to prevent accidental overwrites.</p>
+
+<h2 id="xslt-based-spring-xml-migration-tool">XSLT-based Spring XML migration tool</h2>
+
+<p>A new XSLT-based migration tool converts legacy Spring bean XML tests to the native Citrus XML DSL (<a href="https://github.com/citrusframework/citrus/issues/2047">#2047</a>). This tool is also available through the Citrus MCP server (<a href="https://github.com/citrusframework/citrus/issues/2121">#2121</a>), making it easy to integrate into AI-assisted migration workflows.</p>
+
+<h2 id="extended-yamlxml-dsl-coverage">Extended YAML/XML DSL coverage</h2>
+
+<p>Citrus 5.2.1 continues to close the gap between the Java DSL and the YAML/XML DSL with support for several additional transports and actions:</p>
+
+<ul>
+  <li>
+<strong>Docker actions</strong> — build, start, stop and inspect containers directly from YAML and XML tests (<a href="https://github.com/citrusframework/citrus/issues/2045">#2045</a>)</li>
+  <li>
+<strong>Kubernetes actions</strong> — delete pods and execute commands on running containers (<a href="https://github.com/citrusframework/citrus/issues/2048">#2048</a>)</li>
+  <li>
+<strong>Zookeeper actions</strong> — create, get, set and delete znodes from YAML and XML tests</li>
+  <li>
+<strong>FTP, SFTP, RMI and Hamcrest</strong> — full YAML/XML support for FTP/SFTP transfers, RMI invocations and Hamcrest matchers (<a href="https://github.com/citrusframework/citrus/issues/2058">#2058</a>)</li>
+  <li>
+<strong>Server port and URL as test variables</strong> — dynamically allocated server ports and URLs are now automatically exposed as test variables in the YAML DSL (<a href="https://github.com/citrusframework/citrus/issues/2115">#2115</a>)</li>
+</ul>
+
+<h2 id="playwright-enhancements">Playwright enhancements</h2>
+
+<p>The Playwright browser testing module gains several new capabilities:</p>
+
+<ul>
+  <li>
+<strong>Ref locators, <code class="highlighter-rouge">within</code> scoping and AI ARIA snapshots</strong> — locate elements by ref attribute, scope actions within a parent element, and capture accessibility snapshots for AI-driven test generation (<a href="https://github.com/citrusframework/citrus/issues/2074">#2074</a>)</li>
+  <li>
+<strong>Screencast options, WebAuthn <code class="highlighter-rouge">signCount</code> and shadow DOM page-source</strong> — record screencasts during test execution, configure WebAuthn authenticator counters, and extract page source from shadow DOM elements (<a href="https://github.com/citrusframework/citrus/issues/2079">#2079</a>)</li>
+</ul>
+
+<h2 id="cli-improvements">CLI improvements</h2>
+
+<p>The <code class="highlighter-rouge">citrus run</code> command gains a new <code class="highlighter-rouge">--clear</code> option to explicitly clean the work directory, while the default behavior now preserves it between runs (<a href="https://github.com/citrusframework/citrus/issues/2044">#2044</a>). This makes it easier to inspect intermediate outputs and debug test failures.</p>
+
+<h2 id="ai-and-tooling-support">AI and tooling support</h2>
+
+<p>YAML schemas and action catalogs are now structured so that AI agents and MCP-compatible tools can discover and navigate them automatically (<a href="https://github.com/citrusframework/citrus/issues/2119">#2119</a>). Combined with the Spring XML migration tool exposed through the MCP server, this makes Citrus a first-class citizen in AI-assisted testing workflows.</p>
+
+<h2 id="notable-fixes">Notable fixes</h2>
+
+<ul>
+  <li>
+<strong>Thread safety</strong> — <code class="highlighter-rouge">TestFlowReporter</code> and <code class="highlighter-rouge">JBangSupport.trust</code> are now safe for concurrent test execution (<a href="https://github.com/citrusframework/citrus/issues/1999">#1999</a>, <a href="https://github.com/citrusframework/citrus/issues/2011">#2011</a>)</li>
+  <li>
+<strong>Parameterized tests</strong> — remaining invocations continue to run after a failure, and parameterized arguments are correctly passed to file-based tests (<a href="https://github.com/citrusframework/citrus/issues/2024">#2024</a>, <a href="https://github.com/citrusframework/citrus/issues/2041">#2041</a>)</li>
+  <li>
+<strong>Test variable resolution in endpoints</strong> — endpoint initialization now resolves test variables, enabling dynamic endpoint configuration (<a href="https://github.com/citrusframework/citrus/issues/2077">#2077</a>)</li>
+  <li>
+<strong>Error reporting</strong> — improved error messages for operators and unknown variables (<a href="https://github.com/citrusframework/citrus/issues/2118">#2118</a>), validation of unbalanced function calls (<a href="https://github.com/citrusframework/citrus/issues/2039">#2039</a>, <a href="https://github.com/citrusframework/citrus/issues/2100">#2100</a>), and rejection of multiple operations in a single HTTP action (<a href="https://github.com/citrusframework/citrus/issues/2108">#2108</a>)</li>
+  <li>
+<strong>Finally block reliability</strong> — the original test failure is preserved when finally actions also fail (<a href="https://github.com/citrusframework/citrus/issues/2112">#2112</a>), and the reference resolver is properly injected into finally block action builders (<a href="https://github.com/citrusframework/citrus/issues/2087">#2087</a>)</li>
+</ul>
+
+<h2 id="migration-updates">Migration updates</h2>
+
+<ul>
+  <li>Citrus test suite migrated from TestNG to JUnit Jupiter (<a href="https://github.com/citrusframework/citrus/issues/1873">#1873</a>)</li>
+  <li>Spring bean XML integration tests migrated to plain XML DSL (<a href="https://github.com/citrusframework/citrus/issues/2123">#2123</a>)</li>
+  <li>Deprecated Cucumber and Kafka APIs replaced (<a href="https://github.com/citrusframework/citrus/issues/2106">#2106</a>)</li>
+  <li>Playwright module aligned with Playwright 1.65 semantics (<a href="https://github.com/citrusframework/citrus/issues/2022">#2022</a>)</li>
+</ul>
+
+<p>For the full list of changes see the <a href="/docs/history/#v5.2.1">release changelog</a>.</p>
+
+<h2 id="update">Update</h2>
+
+<p>Update the Citrus BOM in your <code class="highlighter-rouge">pom.xml</code>:</p>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;dependency&gt;</span>
+    <span class="nt">&lt;groupId&gt;</span>org.citrusframework<span class="nt">&lt;/groupId&gt;</span>
+    <span class="nt">&lt;artifactId&gt;</span>citrus-bom<span class="nt">&lt;/artifactId&gt;</span>
+    <span class="nt">&lt;version&gt;</span>5.2.1<span class="nt">&lt;/version&gt;</span>
+    <span class="nt">&lt;type&gt;</span>pom<span class="nt">&lt;/type&gt;</span>
+    <span class="nt">&lt;scope&gt;</span>import<span class="nt">&lt;/scope&gt;</span>
+<span class="nt">&lt;/dependency&gt;</span>
+</code></pre></div></div>
+
+<p>Thank you to everyone who contributed to this release!</p>
+
+  </div>
+</article>
+
 
   <article>
   <h2>
@@ -11127,6 +11248,10 @@ http://www.citrusframework.org/samples/my-testcase-info/my-testcase-info.xsd"</s
     <h4>Posts</h4>
     <ul>
         
+        
+        <li class="">
+          <a href="/news/2026/11/30/release-5.2.1/">» Citrus 5.2.1</a>
+        </li>
         
         <li class="">
           <a href="/news/2026/11/16/release-5.2.0/">» Citrus 5.2.0</a>
