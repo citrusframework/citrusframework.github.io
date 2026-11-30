@@ -463,6 +463,14 @@
               </xs:documentation>
             </xs:annotation>
           </xs:attribute>
+          <xs:attribute name="preferred-authentications" type="xs:string">
+            <xs:annotation>
+              <xs:documentation>
+                Ordered list of authentication methods the client tries when connecting to the server. Methods
+                that are not part of the list are not used. Default is "publickey,password,keyboard-interactive".
+              </xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
           <xs:attribute name="message-correlator" type="xs:string"/>
           <xs:attribute name="actor" type="xs:string"/>
           <xs:attribute name="timeout" type="xs:string"/>
@@ -1038,6 +1046,7 @@
           <xs:attribute name="actor" type="xs:string"/>
           <xs:attribute name="message-converter" type="xs:string"/>
           <xs:attribute name="marshaller" type="xs:string"/>
+          <xs:attribute name="marshaller-type" type="xs:string"/>
         </xs:complexType>
       </xs:element>
       <xs:element name="server">
@@ -1057,6 +1066,7 @@
           <xs:attribute name="message-converter" type="xs:string"/>
           <xs:attribute name="known-users" type="xs:string"/>
           <xs:attribute name="marshaller" type="xs:string"/>
+          <xs:attribute name="marshaller-type" type="xs:string"/>
           <xs:attribute name="debug-logging" type="xs:boolean"/>
         </xs:complexType>
       </xs:element>
@@ -1128,6 +1138,14 @@
               <xs:documentation>
                 Path to a known hosts file. If prefixed with 'classpath:' this file is looked up as
                 a resource in the classpath.
+              </xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
+          <xs:attribute name="preferred-authentications" type="xs:string">
+            <xs:annotation>
+              <xs:documentation>
+                Ordered list of authentication methods the client tries when connecting to the server. Methods
+                that are not part of the list are not used. Default is "publickey,password,keyboard-interactive".
               </xs:documentation>
             </xs:annotation>
           </xs:attribute>
@@ -1549,6 +1567,8 @@
         <xs:element ref="tns:knative"/>
         <xs:element ref="tns:testcontainers"/>
         <xs:element ref="tns:playwright"/>
+        <xs:element ref="tns:docker"/>
+        <xs:element ref="tns:zookeeper"/>
         <xs:any namespace="##other" processContents="lax"/>
       </xs:choice>
     </xs:sequence>
@@ -1934,6 +1954,7 @@
     <xs:attribute name="index" type="xs:string"/>
     <xs:attribute name="startsWith" type="xs:int"/>
     <xs:attribute name="step" type="xs:int"/>
+    <xs:attribute name="timeout" type="xs:string"/>
     <xs:attribute name="times" type="xs:int"/>
   </xs:complexType>
 
@@ -1965,6 +1986,7 @@
     </xs:sequence>
     <xs:attribute name="index" type="xs:string"/>
     <xs:attribute name="startsWith" type="xs:int"/>
+    <xs:attribute name="timeout" type="xs:string"/>
     <xs:attribute name="times" type="xs:int"/>
     <xs:attribute name="until" type="xs:string"/>
   </xs:complexType>
@@ -1978,6 +2000,7 @@
     <xs:attribute name="auto-sleep" type="xs:long"/>
     <xs:attribute name="index" type="xs:string"/>
     <xs:attribute name="startsWith" type="xs:int"/>
+    <xs:attribute name="timeout" type="xs:string"/>
     <xs:attribute name="times" type="xs:int"/>
     <xs:attribute name="until" type="xs:string"/>
   </xs:complexType>
@@ -2165,6 +2188,8 @@
   <xs:element name="agent" type="tns:Agent"/>
   <xs:element name="jbang" type="tns:JBang"/>
   <xs:element name="kubernetes" type="tns:Kubernetes"/>
+  <xs:element name="docker" type="tns:Docker"/>
+  <xs:element name="zookeeper" type="tns:Zookeeper"/>
   <xs:element name="knative" type="tns:Knative"/>
   <xs:element name="testcontainers" type="tns:Testcontainers"/>
   <xs:element name="playwright" type="tns:Playwright"/>
@@ -3569,6 +3594,7 @@
     <xs:attribute name="actor" type="xs:string"/>
     <xs:attribute name="client" type="xs:string"/>
     <xs:attribute name="server" type="xs:string"/>
+    <xs:attribute name="endpoint" type="xs:string"/>
   </xs:complexType>
 
   <xs:complexType name="SoapMessageType">
@@ -3588,6 +3614,8 @@
               <xs:attribute name="content-id" type="xs:string"/>
               <xs:attribute name="content-type" type="xs:string"/>
               <xs:attribute name="charset" type="xs:string"/>
+              <xs:attribute name="mtom-inline" type="xs:boolean"/>
+              <xs:attribute name="encoding-type" type="xs:string"/>
             </xs:complexType>
           </xs:element>
         </xs:sequence>
@@ -3633,6 +3661,7 @@
                   </xs:complexType>
                 </xs:element>
               </xs:choice>
+              <xs:attribute name="schema-validation" type="xs:boolean"/>
             </xs:complexType>
           </xs:element>
         </xs:sequence>
@@ -4309,12 +4338,477 @@
             <xs:attribute name="timeout" type="xs:string"/>
           </xs:complexType>
         </xs:element>
+        <xs:element name="delete-pod">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="labels" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="label" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:attribute name="name" use="required" type="xs:string"/>
+                        <xs:attribute name="value" use="required" type="xs:string"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="name" type="xs:string"/>
+            <xs:attribute name="label" type="xs:string"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="execute">
+          <xs:complexType>
+            <xs:choice>
+              <xs:element name="info">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="validate" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:attribute name="path" use="required" type="xs:string"/>
+                        <xs:attribute name="value" type="xs:string"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="result" type="xs:string"/>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="list-pods">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="labels" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="label" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:attribute name="name" use="required" type="xs:string"/>
+                              <xs:attribute name="value" use="required" type="xs:string"/>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="without-labels" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="without-label" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:attribute name="name" use="required" type="xs:string"/>
+                              <xs:attribute name="value" type="xs:string"/>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="validate" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:attribute name="path" use="required" type="xs:string"/>
+                        <xs:attribute name="value" type="xs:string"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="namespace" type="xs:string"/>
+                  <xs:attribute name="label" type="xs:string"/>
+                  <xs:attribute name="result" type="xs:string"/>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="list-services">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="labels" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="label" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:attribute name="name" use="required" type="xs:string"/>
+                              <xs:attribute name="value" use="required" type="xs:string"/>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="without-labels" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="without-label" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:attribute name="name" use="required" type="xs:string"/>
+                              <xs:attribute name="value" type="xs:string"/>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="validate" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:attribute name="path" use="required" type="xs:string"/>
+                        <xs:attribute name="value" type="xs:string"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="namespace" type="xs:string"/>
+                  <xs:attribute name="label" type="xs:string"/>
+                  <xs:attribute name="result" type="xs:string"/>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="list-replication-controllers">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="labels" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="label" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:attribute name="name" use="required" type="xs:string"/>
+                              <xs:attribute name="value" use="required" type="xs:string"/>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="without-labels" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="without-label" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:attribute name="name" use="required" type="xs:string"/>
+                              <xs:attribute name="value" type="xs:string"/>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="validate" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:attribute name="path" use="required" type="xs:string"/>
+                        <xs:attribute name="value" type="xs:string"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="namespace" type="xs:string"/>
+                  <xs:attribute name="label" type="xs:string"/>
+                  <xs:attribute name="result" type="xs:string"/>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="list-endpoints">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="labels" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="label" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:attribute name="name" use="required" type="xs:string"/>
+                              <xs:attribute name="value" use="required" type="xs:string"/>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="without-labels" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="without-label" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:attribute name="name" use="required" type="xs:string"/>
+                              <xs:attribute name="value" type="xs:string"/>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="validate" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:attribute name="path" use="required" type="xs:string"/>
+                        <xs:attribute name="value" type="xs:string"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="namespace" type="xs:string"/>
+                  <xs:attribute name="label" type="xs:string"/>
+                  <xs:attribute name="result" type="xs:string"/>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="list-nodes">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="labels" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="label" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:attribute name="name" use="required" type="xs:string"/>
+                              <xs:attribute name="value" use="required" type="xs:string"/>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="without-labels" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="without-label" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:attribute name="name" use="required" type="xs:string"/>
+                              <xs:attribute name="value" type="xs:string"/>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="validate" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:attribute name="path" use="required" type="xs:string"/>
+                        <xs:attribute name="value" type="xs:string"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="namespace" type="xs:string"/>
+                  <xs:attribute name="label" type="xs:string"/>
+                  <xs:attribute name="result" type="xs:string"/>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="list-events">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="labels" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="label" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:attribute name="name" use="required" type="xs:string"/>
+                              <xs:attribute name="value" use="required" type="xs:string"/>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="without-labels" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="without-label" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:attribute name="name" use="required" type="xs:string"/>
+                              <xs:attribute name="value" type="xs:string"/>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="validate" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:attribute name="path" use="required" type="xs:string"/>
+                        <xs:attribute name="value" type="xs:string"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="namespace" type="xs:string"/>
+                  <xs:attribute name="label" type="xs:string"/>
+                  <xs:attribute name="result" type="xs:string"/>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="list-namespaces">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="labels" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="label" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:attribute name="name" use="required" type="xs:string"/>
+                              <xs:attribute name="value" use="required" type="xs:string"/>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="without-labels" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="without-label" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:attribute name="name" use="required" type="xs:string"/>
+                              <xs:attribute name="value" type="xs:string"/>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="validate" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:attribute name="path" use="required" type="xs:string"/>
+                        <xs:attribute name="value" type="xs:string"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="label" type="xs:string"/>
+                  <xs:attribute name="result" type="xs:string"/>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="get-pod">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="labels" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="label" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:attribute name="name" use="required" type="xs:string"/>
+                              <xs:attribute name="value" use="required" type="xs:string"/>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="validate" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:attribute name="path" use="required" type="xs:string"/>
+                        <xs:attribute name="value" type="xs:string"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="name" use="required" type="xs:string"/>
+                  <xs:attribute name="namespace" type="xs:string"/>
+                  <xs:attribute name="label" type="xs:string"/>
+                  <xs:attribute name="result" type="xs:string"/>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="get-service">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="labels" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="label" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:attribute name="name" use="required" type="xs:string"/>
+                              <xs:attribute name="value" use="required" type="xs:string"/>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="validate" minOccurs="0" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:attribute name="path" use="required" type="xs:string"/>
+                        <xs:attribute name="value" type="xs:string"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="name" use="required" type="xs:string"/>
+                  <xs:attribute name="namespace" type="xs:string"/>
+                  <xs:attribute name="label" type="xs:string"/>
+                  <xs:attribute name="result" type="xs:string"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:choice>
+          </xs:complexType>
+        </xs:element>
       </xs:choice>
     </xs:sequence>
     <xs:attribute name="client" type="xs:string"/>
     <xs:attribute name="namespace" type="xs:string"/>
     <xs:attribute name="auto-remove" type="xs:boolean"/>
     <xs:attribute name="actor" type="xs:string"/>
+  </xs:complexType>
+
+  <xs:complexType name="Docker">
+    <xs:annotation>
+      <xs:documentation>Execute Docker commands</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="description" type="xs:string" minOccurs="0"/>
+      <xs:choice>
+        <xs:element name="info">
+          <xs:complexType/>
+        </xs:element>
+        <xs:element name="ping">
+          <xs:complexType/>
+        </xs:element>
+        <xs:element name="version">
+          <xs:complexType/>
+        </xs:element>
+        <xs:element name="start">
+          <xs:complexType>
+            <xs:attribute name="container" use="required" type="xs:string"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="stop">
+          <xs:complexType>
+            <xs:attribute name="container" use="required" type="xs:string"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="remove">
+          <xs:complexType>
+            <xs:attribute name="container" use="required" type="xs:string"/>
+            <xs:attribute name="force" type="xs:boolean"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="wait">
+          <xs:complexType>
+            <xs:attribute name="container" use="required" type="xs:string"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="inspect">
+          <xs:complexType>
+            <xs:attribute name="container" use="required" type="xs:string"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="inspect-image">
+          <xs:complexType>
+            <xs:attribute name="image" use="required" type="xs:string"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="build-image">
+          <xs:complexType>
+            <xs:attribute name="no-cache" type="xs:boolean"/>
+            <xs:attribute name="basedir" type="xs:string"/>
+            <xs:attribute name="tag" type="xs:string"/>
+            <xs:attribute name="remove" type="xs:boolean"/>
+            <xs:attribute name="quiet" type="xs:boolean"/>
+            <xs:attribute name="docker-file" type="xs:string"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="pull-image">
+          <xs:complexType>
+            <xs:attribute name="image" use="required" type="xs:string"/>
+            <xs:attribute name="tag" type="xs:string"/>
+            <xs:attribute name="repository" type="xs:string"/>
+            <xs:attribute name="registry" type="xs:string"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="remove-image">
+          <xs:complexType>
+            <xs:attribute name="image" use="required" type="xs:string"/>
+            <xs:attribute name="force" type="xs:boolean"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="create">
+          <xs:complexType>
+            <xs:attribute name="image" use="required" type="xs:string"/>
+            <xs:attribute name="name" type="xs:string"/>
+            <xs:attribute name="attach-stderr" type="xs:boolean"/>
+            <xs:attribute name="attach-stdin" type="xs:boolean"/>
+            <xs:attribute name="attach-stdout" type="xs:boolean"/>
+            <xs:attribute name="capability-add" type="xs:string"/>
+            <xs:attribute name="capability-drop" type="xs:string"/>
+            <xs:attribute name="domain-name" type="xs:string"/>
+            <xs:attribute name="cmd" type="xs:string"/>
+            <xs:attribute name="env" type="xs:string"/>
+            <xs:attribute name="entrypoint" type="xs:string"/>
+            <xs:attribute name="hostname" type="xs:string"/>
+            <xs:attribute name="port-specs" type="xs:string"/>
+            <xs:attribute name="exposed-ports" type="xs:string"/>
+            <xs:attribute name="port-bindings" type="xs:string"/>
+            <xs:attribute name="volumes" type="xs:string"/>
+            <xs:attribute name="working-dir" type="xs:string"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:sequence>
+    <xs:attribute name="client" type="xs:string"/>
+    <xs:attribute name="result" type="xs:string"/>
   </xs:complexType>
 
   <xs:complexType name="Knative">
@@ -5402,14 +5896,19 @@
           <xs:complexType>
             <xs:attribute name="chapter-description" type="xs:string"/>
             <xs:attribute name="command" type="xs:string"/>
+            <xs:attribute name="cursor" type="xs:string"/>
             <xs:attribute name="duration" type="xs:double"/>
             <xs:attribute name="font-size" type="xs:int"/>
+            <xs:attribute name="fps" type="xs:int"/>
             <xs:attribute name="html" type="xs:string"/>
             <xs:attribute name="path" type="xs:string"/>
             <xs:attribute name="position" type="xs:string"/>
             <xs:attribute name="quality" type="xs:int"/>
             <xs:attribute name="size-height" type="xs:int"/>
             <xs:attribute name="size-width" type="xs:int"/>
+            <xs:attribute name="style-highlight" type="xs:string"/>
+            <xs:attribute name="style-point" type="xs:string"/>
+            <xs:attribute name="style-title" type="xs:string"/>
             <xs:attribute name="title" type="xs:string"/>
             <xs:attribute name="variable" type="xs:string"/>
           </xs:complexType>
@@ -5421,6 +5920,7 @@
             <xs:attribute name="origin" type="xs:string"/>
             <xs:attribute name="private-key" type="xs:string"/>
             <xs:attribute name="public-key" type="xs:string"/>
+            <xs:attribute name="sign-count" type="xs:int"/>
             <xs:attribute name="user-handle" type="xs:string"/>
             <xs:attribute name="variable" type="xs:string"/>
           </xs:complexType>
@@ -5477,10 +5977,15 @@
             <xs:sequence>
               <xs:element name="element" type="tns:PlaywrightElementType" minOccurs="0"/>
             </xs:sequence>
+            <xs:attribute name="aria-mode" type="xs:string"/>
             <xs:attribute name="attribute" type="xs:string"/>
+            <xs:attribute name="boxes" type="xs:boolean"/>
             <xs:attribute name="css-property" type="xs:string"/>
+            <xs:attribute name="depth" type="xs:int"/>
             <xs:attribute name="frame-selector" type="xs:string"/>
+            <xs:attribute name="include-shadow" type="xs:boolean"/>
             <xs:attribute name="key" type="xs:string"/>
+            <xs:attribute name="timeout" type="xs:double"/>
             <xs:attribute name="value" type="xs:string"/>
             <xs:attribute name="variable" type="xs:string"/>
           </xs:complexType>
@@ -5667,15 +6172,80 @@
   </xs:complexType>
 
   <xs:complexType name="PlaywrightElementType">
+    <xs:sequence>
+      <xs:element name="within" type="tns:PlaywrightElementType" minOccurs="0"/>
+    </xs:sequence>
     <xs:attribute name="css" type="xs:string"/>
     <xs:attribute name="xpath" type="xs:string"/>
     <xs:attribute name="text" type="xs:string"/>
     <xs:attribute name="role" type="xs:string"/>
     <xs:attribute name="name" type="xs:string"/>
     <xs:attribute name="test-id" type="xs:string"/>
+    <xs:attribute name="ref" type="xs:string"/>
     <xs:attribute name="nth" type="xs:int"/>
     <xs:attribute name="first" type="xs:boolean"/>
     <xs:attribute name="last" type="xs:boolean"/>
     <xs:attribute name="visible" type="xs:boolean"/>
+  </xs:complexType>
+
+  <xs:complexType name="Zookeeper">
+    <xs:sequence>
+      <xs:element name="description" type="xs:string" minOccurs="0"/>
+      <xs:choice>
+        <xs:element name="info">
+          <xs:complexType/>
+        </xs:element>
+        <xs:element name="create">
+          <xs:complexType>
+            <xs:attribute name="path" type="xs:string" use="required"/>
+            <xs:attribute name="data" type="xs:string"/>
+            <xs:attribute name="mode" type="xs:string"/>
+            <xs:attribute name="acl" type="xs:string"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="delete">
+          <xs:complexType>
+            <xs:attribute name="path" type="xs:string" use="required"/>
+            <xs:attribute name="version" type="xs:int"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="exists">
+          <xs:complexType>
+            <xs:attribute name="path" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="get">
+          <xs:complexType>
+            <xs:attribute name="path" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="set">
+          <xs:complexType>
+            <xs:attribute name="path" type="xs:string" use="required"/>
+            <xs:attribute name="data" type="xs:string"/>
+            <xs:attribute name="version" type="xs:int"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="children">
+          <xs:complexType>
+            <xs:attribute name="path" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+      <xs:element name="validate" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="path" type="xs:string" use="required"/>
+          <xs:attribute name="value" type="xs:string"/>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="extract" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="path" type="xs:string" use="required"/>
+          <xs:attribute name="variable" type="xs:string" use="required"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="client" type="xs:string"/>
+    <xs:attribute name="result" type="xs:string"/>
   </xs:complexType>
 </xs:schema>
