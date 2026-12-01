@@ -1,0 +1,91 @@
+# Endpoints
+
+The Citrus framework provides a set of endpoint components that act as client or server to connect with different messaging transports and services.
+
+##  Http
+
+Act as a client or server sending/receiving Http request/response messages.  
+[→ Http examples](/samples/overview/http/index.md)
+
+## ![](/img/icons/kafka.png) Kafka
+
+Connect with the Apache Kafka broker to publish and consume messages via topics.  
+[→ Kafka example](/samples/kafka/index.md)
+
+## ![](/img/icons/activemq.png) Jms
+
+Connect with the Jms message broker (e.g. ActiveMQ) to produce and consume messages on queues and topics.  
+[→ Jms example](/samples/jms/index.md)
+
+## ![](/img/icons/camel.png) Apache Camel
+
+Manage Apache Camel routes and use one of the 300+ components to exchange and transform data.  
+[→ Apache Camel example](/samples/apache-camel/index.md)
+
+##  Mail
+
+Provides an SMTP mail server to verify incoming mails.  
+[→ Mail example](/samples/mail/index.md)
+
+##  Ftp/Sftp
+
+Upload and download files from a Ftp server.  
+[→ Ftp examples](/samples/overview/ftp/index.md)
+
+## ![](/img/icons/openapi.png) OpenAPI
+
+Generate message content from OpenAPI specifications with a contract driven testing approach.  
+[→ OpenAPI example](/samples/openapi/index.md)
+
+## ![](/img/icons/testcontainers.png) Testcontainers
+
+Start Testcontainers container instances as part of the test.
+
+## ![](/img/icons/vertx.png) Vert.x
+
+Interact with the Vert.x event bus as part of a test.
+
+##  Soap WS
+
+Act as a client or server to send/receive Soap WebService request/response messages.  
+[→ Soap WS examples](/samples/overview/soap/index.md)
+
+## ![](/img/icons/spring.png) Spring Integration
+
+Interact with Spring Integration to process and transform messages.
+
+## ![](/img/icons/docker.png) Docker
+
+Build Docker images and start/stop Docker containers as part of the test.  
+[→ Docker example](/samples/docker/index.md)
+
+## ![](/img/icons/kubernetes.png) Kubernetes
+
+Interact with the Kubernetes API and manage resources on the cluster.  
+[→ Kubernetes example](/samples/kubernetes/index.md)
+
+## ![](/img/icons/knative.png) Knative
+
+Produce and consume events on the Knative broker.
+
+## ![](/img/icons/selenium.png) Selenium
+
+Interact with a browser simulating user UI interaction with Selenium.  
+[→ Selenium example](/samples/selenium/index.md)
+
+## ![](/img/icons/jbang.png) JBang
+
+Call any JBang script as part of the test and verify its process output and exit code.
+
+##  SQL
+
+Connect with a relational database and verify SQL result sets.  
+[→ SQL example](/samples/sql/index.md)
+
+## ![](/img/icons/ssh.png) SSH
+
+Connect with a secure shell server using SSH protocol commands. Both clients and server components are provided.
+
+* * *
+
+Are you missing something? Please reach out and get involved!
