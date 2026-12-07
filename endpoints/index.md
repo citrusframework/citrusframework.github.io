@@ -2,89 +2,135 @@
 
 The Citrus framework provides a set of endpoint components that act as client or server to connect with different messaging transports and services.
 
-##  Http
+Browse the full [Endpoint Catalog](/endpoints/catalog/index.md), it provides a complete, searchable reference of all Citrus endpoints with their configuration properties.
 
-Act as a client or server sending/receiving Http request/response messages.  
+ [##  HTTP
+
+Act as a client or server sending/receiving Http request/response messages.
+
+ClientServer](/endpoints/catalog/index.md#http)
+
 [→ Http examples](/samples/overview/http/index.md)
 
-## ![](/img/icons/kafka.png) Kafka
+ [## ![](/img/icons/kafka.png) Kafka
 
-Connect with the Apache Kafka broker to publish and consume messages via topics.  
+Connect with the Apache Kafka broker to publish and consume messages via topics.
+
+AsyncSync](/endpoints/catalog/index.md#kafka)
+
 [→ Kafka example](/samples/kafka/index.md)
 
-## ![](/img/icons/activemq.png) Jms
+ [## ![](/img/icons/activemq.png) JMS
 
-Connect with the Jms message broker (e.g. ActiveMQ) to produce and consume messages on queues and topics.  
-[→ Jms example](/samples/jms/index.md)
+Connect with the JMS message broker (e.g. ActiveMQ) to produce and consume messages on queues and topics.
 
-## ![](/img/icons/camel.png) Apache Camel
+AsyncSync](/endpoints/catalog/index.md#jms)
 
-Manage Apache Camel routes and use one of the 300+ components to exchange and transform data.  
+[→ JMS example](/samples/jms/index.md)
+
+ [## ![](/img/icons/camel.png) Apache Camel
+
+Manage Apache Camel routes and use one of the 300+ components to exchange and transform data.
+
+AsyncSync](/endpoints/catalog/index.md#camel)
+
 [→ Apache Camel example](/samples/apache-camel/index.md)
 
-##  Mail
+ [##  Mail
 
-Provides an SMTP mail server to verify incoming mails.  
+Provides an SMTP mail server to verify incoming mails.
+
+ClientServer](/endpoints/catalog/index.md#mail)
+
 [→ Mail example](/samples/mail/index.md)
 
-##  Ftp/Sftp
+ [##  FTP
 
-Upload and download files from a Ftp server.  
-[→ Ftp examples](/samples/overview/ftp/index.md)
+Upload and download files to/from an FTP server.
 
-## ![](/img/icons/openapi.png) OpenAPI
+ClientServer](/endpoints/catalog/index.md#ftp)
 
-Generate message content from OpenAPI specifications with a contract driven testing approach.  
+[→ FTP examples](/samples/overview/ftp/index.md)
+
+ [## ![](/img/icons/openapi.png) OpenAPI
+
+Generate message content from OpenAPI specifications with a contract driven testing approach.
+
+ClientServer](/endpoints/catalog/index.md#openapi)
+
 [→ OpenAPI example](/samples/openapi/index.md)
 
-## ![](/img/icons/testcontainers.png) Testcontainers
+ [## ![](/img/icons/testcontainers.png) Testcontainers
 
-Start Testcontainers container instances as part of the test.
+Start Testcontainers container instances as part of the test.](/endpoints/catalog/index.md#testcontainers)
 
-## ![](/img/icons/vertx.png) Vert.x
+ [## ![](/img/icons/vertx.png) Vert.x
 
 Interact with the Vert.x event bus as part of a test.
 
-##  Soap WS
+AsyncSync](/endpoints/catalog/index.md#vertx)
 
-Act as a client or server to send/receive Soap WebService request/response messages.  
-[→ Soap WS examples](/samples/overview/soap/index.md)
+ [##  SOAP
 
-## ![](/img/icons/spring.png) Spring Integration
+Act as a client or server to send/receive SOAP WebService request/response messages.
+
+ClientServer](/endpoints/catalog/index.md#soap)
+
+[→ SOAP WS examples](/samples/overview/soap/index.md)
+
+ [## ![](/img/icons/spring.png) Spring Integration
 
 Interact with Spring Integration to process and transform messages.
 
-## ![](/img/icons/docker.png) Docker
+AsyncSync](/endpoints/catalog/index.md#channel)
 
-Build Docker images and start/stop Docker containers as part of the test.  
+ [## ![](/img/icons/docker.png) Docker
+
+Build Docker images and start/stop Docker containers as part of the test.
+
+Client](/endpoints/catalog/index.md#docker)
+
 [→ Docker example](/samples/docker/index.md)
 
-## ![](/img/icons/kubernetes.png) Kubernetes
+ [## ![](/img/icons/kubernetes.png) Kubernetes
 
-Interact with the Kubernetes API and manage resources on the cluster.  
+Interact with the Kubernetes API and manage resources on the cluster.
+
+Client](/endpoints/catalog/index.md#kubernetes)
+
 [→ Kubernetes example](/samples/kubernetes/index.md)
 
 ## ![](/img/icons/knative.png) Knative
 
 Produce and consume events on the Knative broker.
 
-## ![](/img/icons/selenium.png) Selenium
+ [## ![](/img/icons/selenium.png) Selenium
 
-Interact with a browser simulating user UI interaction with Selenium.  
+Interact with a browser simulating user UI interaction with Selenium.](/endpoints/catalog/index.md#selenium)
+
 [→ Selenium example](/samples/selenium/index.md)
 
-## ![](/img/icons/jbang.png) JBang
+ [## ![](/img/icons/jbang.png) JBang
 
-Call any JBang script as part of the test and verify its process output and exit code.
+Call any JBang script as part of the test and verify its process output and exit code.](/endpoints/catalog/index.md#jbang)
 
 ##  SQL
 
-Connect with a relational database and verify SQL result sets.  
+Connect with a relational database and verify SQL result sets.
+
 [→ SQL example](/samples/sql/index.md)
 
-## ![](/img/icons/ssh.png) SSH
+ [## ![](/img/icons/ssh.png) SSH
 
-Connect with a secure shell server using SSH protocol commands. Both clients and server components are provided.
+Connect with a secure shell server using SSH protocol commands.
+
+ClientServer](/endpoints/catalog/index.md#ssh)
+
+ [##  SFTP
+
+Upload and download files to/from a secured FTP server.
+
+ClientServer](/endpoints/catalog/index.md#sftp)
 
 * * *
 

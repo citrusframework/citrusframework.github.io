@@ -1,0 +1,757 @@
+<!DOCTYPE HTML>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <title>Citrus Framework</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="generator" content="Citrus 5.2.1">
+  <meta name="description" content="Citrus Framework Website"/>
+  <meta name="author" content="ConSol Software GmbH"/>
+  <link type="application/atom+xml" rel="alternate" href="https://citrusframework.org/feed.xml" title="Citrus Integration Tests" />
+  <link rel="alternate" type="application/atom+xml" title="Recent commits to Citrus main branch" href="https://github.com/citrusframework/citrus/commits/main.atom">
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Lato:300,300italic,400,400italic,700,700italic,900">
+  <link rel="stylesheet" href="/css/screen.css">
+  <link rel="stylesheet" href="/css/tabbed.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/styles/atom-one-light.min.css">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <!--[if lt IE 9]>
+  <script src="/js/html5shiv.min.js"></script>
+  <script src="/js/respond.min.js"></script>
+  <![endif]-->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/zepto/1.2.0/zepto.min.js"></script>
+  <script src="/js/tabbed.js"></script>
+</head>
+
+
+<body class="wrap">
+  <header role="banner">
+  <nav class="mobile-nav show-on-mobiles">
+    <ul>
+  <li class="hide-on-mobiles">
+    <img src="/img/brand-logo.png" alt="Citrus"><span class="brand">Citrus</span>
+  </li>
+  <li class="">
+    <a href="/"><i class="fa fa-home"></i></a>
+  </li>
+  <li class="">
+    <a href="/projects/">Projects</a>
+  </li>
+  <li class="">
+    <a href="/quickstart/">Quickstart</a>
+  </li>
+  <li class="current">
+    <a href="/endpoints/">Endpoints</a>
+  </li>
+  <li class="">
+    <a href="/runtimes/">Runtimes</a>
+  </li>
+  <li class="">
+    <a href="/docs/documentation/">Doc<span class="hide-on-mobiles">umentation</span><span class="show-on-mobiles">s</span></a>
+  </li>
+  <li class="">
+    <a href="/samples/">Samples</a>
+  </li>
+  <li class="">
+    <a href="/news/">News<span class="hide-on-mobiles"> &amp; Blog</span></a>
+  </li>
+  <li class="hide-on-mobiles">
+    <a href="https://github.com/citrusframework/citrus" target="_blank"><i class="fa fa-github"></i>&nbsp;&nbsp;GitHub</a>
+  </li>
+  <li class="">
+    <a href="/help/"><i class="fa fa-help"></i></a>
+  </li>
+</ul>
+
+  </nav>
+  <div class="grid">
+    <nav class="main-nav whole hide-on-mobiles">
+      <ul>
+  <li class="hide-on-mobiles">
+    <img src="/img/brand-logo.png" alt="Citrus"><span class="brand">Citrus</span>
+  </li>
+  <li class="">
+    <a href="/"><i class="fa fa-home"></i></a>
+  </li>
+  <li class="">
+    <a href="/projects/">Projects</a>
+  </li>
+  <li class="">
+    <a href="/quickstart/">Quickstart</a>
+  </li>
+  <li class="current">
+    <a href="/endpoints/">Endpoints</a>
+  </li>
+  <li class="">
+    <a href="/runtimes/">Runtimes</a>
+  </li>
+  <li class="">
+    <a href="/docs/documentation/">Doc<span class="hide-on-mobiles">umentation</span><span class="show-on-mobiles">s</span></a>
+  </li>
+  <li class="">
+    <a href="/samples/">Samples</a>
+  </li>
+  <li class="">
+    <a href="/news/">News<span class="hide-on-mobiles"> &amp; Blog</span></a>
+  </li>
+  <li class="hide-on-mobiles">
+    <a href="https://github.com/citrusframework/citrus" target="_blank"><i class="fa fa-github"></i>&nbsp;&nbsp;GitHub</a>
+  </li>
+  <li class="">
+    <a href="/help/"><i class="fa fa-help"></i></a>
+  </li>
+</ul>
+
+    </nav>
+  </div>
+</header>
+
+
+  <section class="docs">
+  <div class="grid">
+
+    <div class="unit whole show-on-mobiles">
+  <aside>
+    <h4>
+      <a href="/endpoints/catalog/">Endpoint Catalog</a>
+    </h4>
+  </aside>
+</div>
+
+
+    <div class="unit four-fifths">
+      <article>
+        <div class="improve right hide-on-mobiles">
+          <a href="/endpoints/catalog/">&larr; Back to Catalog</a>
+        </div>
+
+        <h1>
+          
+          <i class="fa fa-exchange"></i>
+          
+          GrpcServer
+        </h1>
+
+        <p class="endpoint-description">Receives gRPC requests and sends responses through an embedded server.</p>
+
+        <div class="endpoint-meta">
+          <span class="endpoint-badge endpoint-badge-module">citrus-grpc</span>
+          <span class="endpoint-badge endpoint-badge-group">gRPC</span>
+          <span class="endpoint-badge endpoint-badge-version">5.2.1</span>
+        </div>
+
+        <hr>
+
+        
+        <h2>Configuration Properties</h2>
+
+        
+        
+        
+        
+        <h3>Common</h3>
+
+        <table class="endpoint-properties">
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Type</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+          
+            <tr>
+              <td><code>autoStart</code></td>
+              <td><code>boolean</code></td>
+              <td>Starts the simulator automatically.</td>
+            </tr>
+          
+            <tr>
+              <td><code>certificateChain</code></td>
+              <td><code>string</code></td>
+              <td>Certificate chain resource used by the TLS server.</td>
+            </tr>
+          
+            <tr>
+              <td><code>descriptors</code></td>
+              <td><code>array[string]</code></td>
+              <td>Protobuf descriptor sources (.proto, descriptor set or generated class name).</td>
+            </tr>
+          
+            <tr>
+              <td><code>maxBufferedMessages</code></td>
+              <td><code>integer</code></td>
+              <td>Maximum number of buffered request messages per call.</td>
+            </tr>
+          
+            <tr>
+              <td><code>name</code></td>
+              <td><code>string</code></td>
+              <td>The name of the endpoint</td>
+            </tr>
+          
+            <tr>
+              <td><code>omitDefaultValues</code></td>
+              <td><code>boolean</code></td>
+              <td>Omits default-valued fields when printing received messages as JSON.</td>
+            </tr>
+          
+            <tr>
+              <td><code>pollingInterval</code></td>
+              <td><code>integer</code></td>
+              <td>Polling interval in milliseconds used when waiting for incoming calls.</td>
+            </tr>
+          
+            <tr>
+              <td><code>port</code></td>
+              <td><code>integer</code></td>
+              <td>The local port the simulator binds to.</td>
+            </tr>
+          
+            <tr>
+              <td><code>privateKey</code></td>
+              <td><code>string</code></td>
+              <td>Private key resource used by the TLS server.</td>
+            </tr>
+          
+            <tr>
+              <td><code>protoPaths</code></td>
+              <td><code>array[string]</code></td>
+              <td>Additional import paths for .proto descriptor sources.</td>
+            </tr>
+          
+            <tr>
+              <td><code>responseTimeout</code></td>
+              <td><code>integer</code></td>
+              <td>Server side response deadline in milliseconds before the simulator answers INTERNAL.</td>
+            </tr>
+          
+            <tr>
+              <td><code>services</code></td>
+              <td><code>array[string]</code></td>
+              <td>Full service names served by the simulator. Defaults to all services in the descriptors.</td>
+            </tr>
+          
+            <tr>
+              <td><code>timeout</code></td>
+              <td><code>integer</code></td>
+              <td>Timeout in milliseconds when waiting for incoming calls.</td>
+            </tr>
+          
+            <tr>
+              <td><code>tls</code></td>
+              <td><code>boolean</code></td>
+              <td>Enables TLS on the simulator server.</td>
+            </tr>
+          
+          </tbody>
+        </table>
+        
+        
+        
+        <h3>Advanced</h3>
+
+        <table class="endpoint-properties">
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Type</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+          
+            <tr>
+              <td><code>endpointAdapter</code></td>
+              <td><code>string</code></td>
+              <td>Bean reference to a custom endpoint adapter.</td>
+            </tr>
+          
+          </tbody>
+        </table>
+        
+
+        
+
+        
+      </article>
+    </div>
+
+    <div class="unit one-fifth hide-on-mobiles">
+  <aside>
+    <h4>Catalog</h4>
+    <ul>
+      <li class="">
+        <a href="/endpoints/catalog/">Overview</a>
+      </li>
+    </ul>
+
+    
+    
+    
+    <h4>HTTP</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/http-client/">HttpClient</a>
+      </li>
+      
+      <li class="">
+        <a href="/endpoints/catalog/http-server/">HttpServer</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    <h4>Kafka</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/kafka-asynchronous/">KafkaAsynchronous</a>
+      </li>
+      
+      <li class="">
+        <a href="/endpoints/catalog/kafka-synchronous/">KafkaSynchronous</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    <h4>JMS</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/jms-asynchronous/">JmsAsynchronous</a>
+      </li>
+      
+      <li class="">
+        <a href="/endpoints/catalog/jms-synchronous/">JmsSynchronous</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    <h4>Apache Camel</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/camel-asynchronous/">CamelAsynchronous</a>
+      </li>
+      
+      <li class="">
+        <a href="/endpoints/catalog/camel-inOnly/">CamelInOnly</a>
+      </li>
+      
+      <li class="">
+        <a href="/endpoints/catalog/camel-inOut/">CamelInOut</a>
+      </li>
+      
+      <li class="">
+        <a href="/endpoints/catalog/camel-synchronous/">CamelSynchronous</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    <h4>Mail</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/mail-client/">MailClient</a>
+      </li>
+      
+      <li class="">
+        <a href="/endpoints/catalog/mail-server/">MailServer</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    <h4>FTP</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/ftp-client/">FtpClient</a>
+      </li>
+      
+      <li class="">
+        <a href="/endpoints/catalog/ftp-server/">FtpServer</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    <h4>OpenAPI</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/openapi-client/">OpenAPI Client</a>
+      </li>
+      
+      <li class="">
+        <a href="/endpoints/catalog/openapi-server/">OpenAPI Server</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    <h4>Testcontainers</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/testcontainers/">Testcontainers</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    <h4>Vert.x</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/vertx-asynchronous/">VertxAsynchronous</a>
+      </li>
+      
+      <li class="">
+        <a href="/endpoints/catalog/vertx-synchronous/">VertxSynchronous</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    <h4>SOAP</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/soap-client/">SoapClient</a>
+      </li>
+      
+      <li class="">
+        <a href="/endpoints/catalog/soap-server/">SoapServer</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    <h4>Spring Integration</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/channel-asynchronous/">ChannelAsynchronous</a>
+      </li>
+      
+      <li class="">
+        <a href="/endpoints/catalog/channel-synchronous/">ChannelSynchronous</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    <h4>Docker</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/docker-client/">DockerClient</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    <h4>Kubernetes</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/kubernetes-client/">KubernetesClient</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    
+    
+    <h4>Selenium</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/selenium-browser/">SeleniumBrowser</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    <h4>JBang</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/jbang/">JBang</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    
+    
+    <h4>SSH</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/ssh-client/">SshClient</a>
+      </li>
+      
+      <li class="">
+        <a href="/endpoints/catalog/ssh-server/">SshServer</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    <h4>SFTP</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/sftp-client/">SftpClient</a>
+      </li>
+      
+      <li class="">
+        <a href="/endpoints/catalog/sftp-server/">SftpServer</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    <h4>Context</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/context-messageStore/">ContextMessageStore</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    <h4>Direct</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/direct-asynchronous/">DirectAsynchronous</a>
+      </li>
+      
+      <li class="">
+        <a href="/endpoints/catalog/direct-synchronous/">DirectSynchronous</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    <h4>GraphQL</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/graphql-client/">GraphqlClient</a>
+      </li>
+      
+      <li class="">
+        <a href="/endpoints/catalog/graphql-server/">GraphqlServer</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    <h4>gRPC</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/grpc-client/">GrpcClient</a>
+      </li>
+      
+      <li class="current">
+        <a href="/endpoints/catalog/grpc-server/">GrpcServer</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    <h4>JMX</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/jmx-client/">JmxClient</a>
+      </li>
+      
+      <li class="">
+        <a href="/endpoints/catalog/jmx-server/">JmxServer</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    <h4>Kubernetes (K8s)</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/k8s-client/">K8sClient</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    <h4>Playwright</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/playwright-api-client/">PlaywrightApi-client</a>
+      </li>
+      
+      <li class="">
+        <a href="/endpoints/catalog/playwright-browser/">PlaywrightBrowser</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    <h4>RMI</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/rmi-client/">RmiClient</a>
+      </li>
+      
+      <li class="">
+        <a href="/endpoints/catalog/rmi-server/">RmiServer</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    <h4>SCP</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/scp-client/">ScpClient</a>
+      </li>
+      
+      <li class="">
+        <a href="/endpoints/catalog/scp-server/">ScpServer</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+    <h4>WebSocket</h4>
+    <ul style="margin-top: 5px;">
+      
+      <li class="">
+        <a href="/endpoints/catalog/websocket-client/">WebsocketClient</a>
+      </li>
+      
+      <li class="">
+        <a href="/endpoints/catalog/websocket-server/">WebsocketServer</a>
+      </li>
+      
+    </ul>
+    
+    
+    
+  </aside>
+</div>
+
+
+    <div class="clear"></div>
+
+  </div>
+</section>
+
+
+  <footer role="contentinfo">
+  <div class="grid">
+    <div class="unit one-third center-on-mobiles">
+      <p>Citrus is open source and licensed under <br><a href="https://www.apache.org/licenses/LICENSE-2.0.html">Apache&nbsp;License&nbsp;2.0</a>.</p>
+      <p>This website is licensed under <br><a href="https://github.com/citrusframework/citrus/blob/master/LICENSE">MIT&nbsp;License</a>.</p>
+      <br/>
+      <p>&copy;&nbsp;2026 ConSol Software GmbH</p>
+    </div>
+    <div class="unit one-third align-center center-on-mobiles">
+      <p>
+        <img src="/img/bmi_logo_eng.png" alt="Federal Ministry for Economic Affairs and Energy">
+      </p>
+    </div>
+    <div class="unit one-third align-right center-on-mobiles">
+      <p>
+        Hosted by<br>
+        <a href="http://www.consol.de">
+          <img src="/img/sponsor-logo.png" alt="ConSol">
+        </a>
+      </p>
+      <p>&nbsp;</p>
+      <br/>
+      <br/>
+      <p>
+        <a href="http://www.consol.com/legal-notice/">Legal notice</a> | <a href="https://www.consol.com/data-privacy/">Data privacy</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+  <script>
+  var anchorForId = function (id) {
+    var anchor = document.createElement("a");
+    anchor.className = "header-link";
+    anchor.href      = "#" + id;
+    anchor.innerHTML = "<span class=\"sr-only\">Permalink</span><i class=\"fa fa-link\"></i>";
+    anchor.title = "Permalink";
+    return anchor;
+  };
+
+  var linkifyAnchors = function (level, containingElement) {
+    var headers = containingElement.getElementsByTagName("h" + level);
+    for (var h = 0; h < headers.length; h++) {
+      var header = headers[h];
+
+      if (typeof header.id !== "undefined" && header.id !== "") {
+        header.appendChild(anchorForId(header.id));
+      }
+    }
+  };
+
+  document.onreadystatechange = function () {
+    if (this.readyState === "complete") {
+      var contentBlock = document.getElementsByClassName("docs")[0] || document.getElementsByClassName("samples")[0] || document.getElementsByClassName("news")[0];
+      if (!contentBlock) {
+        return;
+      }
+      for (var level = 1; level <= 6; level++) {
+        linkifyAnchors(level, contentBlock);
+      }
+    }
+  };
+</script>
+
+
+</body>
+</html>

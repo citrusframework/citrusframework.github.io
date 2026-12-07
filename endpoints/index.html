@@ -118,92 +118,283 @@
       connect with different messaging transports and services.</p>
   </div>
 
-  <div class="grid">
-    <div class="unit one-third">
-      <h2><i class="fa fa-globe"></i>&nbsp;Http</h2>
-      <p>Act as a client or server sending/receiving Http request/response messages.<br>
-        <a class="prominent" href="/samples/overview/http/">&rarr; Http examples</a></p>
-    </div>
-    <div class="unit one-third">
-      <h2><img src="/img/icons/kafka.png"/>&nbsp;Kafka</h2>
-      <p>Connect with the Apache Kafka broker to publish and consume messages via topics.<br>
-        <a class="prominent" href="/samples/kafka/">&rarr; Kafka example</a></p>
-    </div>
-    <div class="unit one-third">
-      <h2><img src="/img/icons/activemq.png"/>&nbsp;Jms</h2>
-      <p>Connect with the Jms message broker (e.g. ActiveMQ) to produce and consume messages on queues and topics.<br>
-        <a class="prominent" href="/samples/jms/">&rarr; Jms example</a></p>
-    </div>
-    <div class="unit one-third">
-      <h2><img src="/img/icons/camel.png"/>&nbsp;Apache Camel</h2>
-      <p>Manage Apache Camel routes and use one of the 300+ components to exchange and transform data.<br>
-        <a class="prominent" href="/samples/apache-camel/">&rarr; Apache Camel example</a></p>
-    </div>
-    <div class="unit one-third">
-      <h2><i class="fa fa-mail"></i>&nbsp;Mail</h2>
-      <p>Provides an SMTP mail server to verify incoming mails.<br>
-        <a class="prominent" href="/samples/mail/">&rarr; Mail example</a></p>
-    </div>
-    <div class="unit one-third">
-      <h2><i class="fa fa-ftp"></i>&nbsp;Ftp/Sftp</h2>
-      <p>Upload and download files from a Ftp server.<br>
-        <a class="prominent" href="/samples/overview/ftp/">&rarr; Ftp examples</a></p>
-    </div>
-    <div class="unit one-third">
-      <h2><img src="/img/icons/openapi.png"/>&nbsp;OpenAPI</h2>
-      <p>Generate message content from OpenAPI specifications with a contract driven testing approach.<br>
-        <a class="prominent" href="/samples/openapi/">&rarr; OpenAPI example</a>
-    </div>
-    <div class="unit one-third">
-      <h2><img src="/img/icons/testcontainers.png"/>&nbsp;Testcontainers</h2>
-      <p>Start Testcontainers container instances as part of the test.</p>
-    </div>
-    <div class="unit one-third">
-      <h2><img src="/img/icons/vertx.png"/>&nbsp;Vert.x</h2>
-      <p>Interact with the Vert.x event bus as part of a test.</p>
-    </div>
-    <div class="unit one-third">
-      <h2><i class="fa fa-soap"></i>&nbsp;Soap WS</h2>
-      <p>Act as a client or server to send/receive Soap WebService request/response messages.<br>
-        <a class="prominent" href="/samples/overview/soap/">&rarr; Soap WS examples</a></p>
-    </div>
-    <div class="unit one-third">
-      <h2><img src="/img/icons/spring.png"/>&nbsp;Spring Integration</h2>
-      <p>Interact with Spring Integration to process and transform messages.</p>
-    </div>
-    <div class="unit one-third">
-      <h2><img src="/img/icons/docker.png"/>&nbsp;Docker</h2>
-      <p>Build Docker images and start/stop Docker containers as part of the test.<br>
-        <a class="prominent" href="/samples/docker/">&rarr; Docker example</a></p>
-    </div>
-    <div class="unit one-third">
-      <h2><img src="/img/icons/kubernetes.png"/>&nbsp;Kubernetes</h2>
-      <p>Interact with the Kubernetes API and manage resources on the cluster.<br>
-        <a class="prominent" href="/samples/kubernetes/">&rarr; Kubernetes example</a></p>
-    </div>
-    <div class="unit one-third">
-      <h2><img src="/img/icons/knative.png"/>&nbsp;Knative</h2>
-      <p>Produce and consume events on the Knative broker.</p>
-    </div>
-    <div class="unit one-third">
-      <h2><img src="/img/icons/selenium.png"/>&nbsp;Selenium</h2>
-      <p>Interact with a browser simulating user UI interaction with Selenium.<br>
-      <a class="prominent" href="/samples/selenium/">&rarr; Selenium example</a></p>
-    </div>
-    <div class="unit one-third">
-      <h2><img src="/img/icons/jbang.png"/>&nbsp;JBang</h2>
-      <p>Call any JBang script as part of the test and verify its process output and exit code.</p>
-    </div>
-    <div class="unit one-third">
-      <h2><i class="fa fa-database"></i>&nbsp;SQL</h2>
-      <p>Connect with a relational database and verify SQL result sets.<br>
-        <a class="prominent" href="/samples/sql/">&rarr; SQL example</a></p>
-    </div>
-    <div class="unit one-third">
-      <h2><img src="/img/icons/ssh.png"/>&nbsp;SSH</h2>
-      <p>Connect with a secure shell server using SSH protocol commands. Both clients and server components are provided.</p>
-    </div>
+  <div class="post-content">
+    <p>Browse the full <a href="/endpoints/catalog/">Endpoint Catalog</a>, it provides a complete, searchable reference of all Citrus
+        endpoints with their configuration properties.</p>
   </div>
+
+  
+  <div class="grid">
+    
+    
+    <div class="unit one-third endpoint-tile">
+      <a href="/endpoints/catalog/#http" class="endpoint-tile-link">
+        <h2>
+          <i class="fa fa-globe"></i>&nbsp;HTTP
+        </h2>
+        <p>Act as a client or server sending/receiving Http request/response messages.</p>
+        <div class="endpoint-tile-badges"><span class="endpoint-badge endpoint-badge-tile">Client</span><span class="endpoint-badge endpoint-badge-tile">Server</span></div>
+      </a>
+      <div class="endpoint-tile-samples"><a class="prominent" href="/samples/overview/http/">&rarr; Http examples</a></div>
+    </div>
+    
+    
+    
+    <div class="unit one-third endpoint-tile">
+      <a href="/endpoints/catalog/#kafka" class="endpoint-tile-link">
+        <h2>
+          <img src="/img/icons/kafka.png"/>&nbsp;Kafka
+        </h2>
+        <p>Connect with the Apache Kafka broker to publish and consume messages via topics.</p>
+        <div class="endpoint-tile-badges"><span class="endpoint-badge endpoint-badge-tile">Async</span><span class="endpoint-badge endpoint-badge-tile">Sync</span></div>
+      </a>
+      <div class="endpoint-tile-samples"><a class="prominent" href="/samples/kafka/">&rarr; Kafka example</a></div>
+    </div>
+    
+    
+    
+    <div class="unit one-third endpoint-tile">
+      <a href="/endpoints/catalog/#jms" class="endpoint-tile-link">
+        <h2>
+          <img src="/img/icons/activemq.png"/>&nbsp;JMS
+        </h2>
+        <p>Connect with the JMS message broker (e.g. ActiveMQ) to produce and consume messages on queues and topics.</p>
+        <div class="endpoint-tile-badges"><span class="endpoint-badge endpoint-badge-tile">Async</span><span class="endpoint-badge endpoint-badge-tile">Sync</span></div>
+      </a>
+      <div class="endpoint-tile-samples"><a class="prominent" href="/samples/jms/">&rarr; JMS example</a></div>
+    </div>
+    
+    
+    
+    <div class="unit one-third endpoint-tile">
+      <a href="/endpoints/catalog/#camel" class="endpoint-tile-link">
+        <h2>
+          <img src="/img/icons/camel.png"/>&nbsp;Apache Camel
+        </h2>
+        <p>Manage Apache Camel routes and use one of the 300+ components to exchange and transform data.</p>
+        <div class="endpoint-tile-badges"><span class="endpoint-badge endpoint-badge-tile">Async</span><span class="endpoint-badge endpoint-badge-tile">Sync</span></div>
+      </a>
+      <div class="endpoint-tile-samples"><a class="prominent" href="/samples/apache-camel/">&rarr; Apache Camel example</a></div>
+    </div>
+    
+    
+    
+    <div class="unit one-third endpoint-tile">
+      <a href="/endpoints/catalog/#mail" class="endpoint-tile-link">
+        <h2>
+          <i class="fa fa-mail"></i>&nbsp;Mail
+        </h2>
+        <p>Provides an SMTP mail server to verify incoming mails.</p>
+        <div class="endpoint-tile-badges"><span class="endpoint-badge endpoint-badge-tile">Client</span><span class="endpoint-badge endpoint-badge-tile">Server</span></div>
+      </a>
+      <div class="endpoint-tile-samples"><a class="prominent" href="/samples/mail/">&rarr; Mail example</a></div>
+    </div>
+    
+    
+    
+    <div class="unit one-third endpoint-tile">
+      <a href="/endpoints/catalog/#ftp" class="endpoint-tile-link">
+        <h2>
+          <i class="fa fa-ftp"></i>&nbsp;FTP
+        </h2>
+        <p>Upload and download files to/from an FTP server.</p>
+        <div class="endpoint-tile-badges"><span class="endpoint-badge endpoint-badge-tile">Client</span><span class="endpoint-badge endpoint-badge-tile">Server</span></div>
+      </a>
+      <div class="endpoint-tile-samples"><a class="prominent" href="/samples/overview/ftp/">&rarr; FTP examples</a></div>
+    </div>
+    
+    
+    
+    <div class="unit one-third endpoint-tile">
+      <a href="/endpoints/catalog/#openapi" class="endpoint-tile-link">
+        <h2>
+          <img src="/img/icons/openapi.png"/>&nbsp;OpenAPI
+        </h2>
+        <p>Generate message content from OpenAPI specifications with a contract driven testing approach.</p>
+        <div class="endpoint-tile-badges"><span class="endpoint-badge endpoint-badge-tile">Client</span><span class="endpoint-badge endpoint-badge-tile">Server</span></div>
+      </a>
+      <div class="endpoint-tile-samples"><a class="prominent" href="/samples/openapi/">&rarr; OpenAPI example</a></div>
+    </div>
+    
+    
+    
+    <div class="unit one-third endpoint-tile">
+      <a href="/endpoints/catalog/#testcontainers" class="endpoint-tile-link">
+        <h2>
+          <img src="/img/icons/testcontainers.png"/>&nbsp;Testcontainers
+        </h2>
+        <p>Start Testcontainers container instances as part of the test.</p>
+        
+      </a>
+      
+    </div>
+    
+    
+    
+    <div class="unit one-third endpoint-tile">
+      <a href="/endpoints/catalog/#vertx" class="endpoint-tile-link">
+        <h2>
+          <img src="/img/icons/vertx.png"/>&nbsp;Vert.x
+        </h2>
+        <p>Interact with the Vert.x event bus as part of a test.</p>
+        <div class="endpoint-tile-badges"><span class="endpoint-badge endpoint-badge-tile">Async</span><span class="endpoint-badge endpoint-badge-tile">Sync</span></div>
+      </a>
+      
+    </div>
+    
+    
+    
+    <div class="unit one-third endpoint-tile">
+      <a href="/endpoints/catalog/#soap" class="endpoint-tile-link">
+        <h2>
+          <i class="fa fa-soap"></i>&nbsp;SOAP
+        </h2>
+        <p>Act as a client or server to send/receive SOAP WebService request/response messages.</p>
+        <div class="endpoint-tile-badges"><span class="endpoint-badge endpoint-badge-tile">Client</span><span class="endpoint-badge endpoint-badge-tile">Server</span></div>
+      </a>
+      <div class="endpoint-tile-samples"><a class="prominent" href="/samples/overview/soap/">&rarr; SOAP WS examples</a></div>
+    </div>
+    
+    
+    
+    <div class="unit one-third endpoint-tile">
+      <a href="/endpoints/catalog/#channel" class="endpoint-tile-link">
+        <h2>
+          <img src="/img/icons/spring.png"/>&nbsp;Spring Integration
+        </h2>
+        <p>Interact with Spring Integration to process and transform messages.</p>
+        <div class="endpoint-tile-badges"><span class="endpoint-badge endpoint-badge-tile">Async</span><span class="endpoint-badge endpoint-badge-tile">Sync</span></div>
+      </a>
+      
+    </div>
+    
+    
+    
+    <div class="unit one-third endpoint-tile">
+      <a href="/endpoints/catalog/#docker" class="endpoint-tile-link">
+        <h2>
+          <img src="/img/icons/docker.png"/>&nbsp;Docker
+        </h2>
+        <p>Build Docker images and start/stop Docker containers as part of the test.</p>
+        <div class="endpoint-tile-badges"><span class="endpoint-badge endpoint-badge-tile">Client</span></div>
+      </a>
+      <div class="endpoint-tile-samples"><a class="prominent" href="/samples/docker/">&rarr; Docker example</a></div>
+    </div>
+    
+    
+    
+    <div class="unit one-third endpoint-tile">
+      <a href="/endpoints/catalog/#kubernetes" class="endpoint-tile-link">
+        <h2>
+          <img src="/img/icons/kubernetes.png"/>&nbsp;Kubernetes
+        </h2>
+        <p>Interact with the Kubernetes API and manage resources on the cluster.</p>
+        <div class="endpoint-tile-badges"><span class="endpoint-badge endpoint-badge-tile">Client</span></div>
+      </a>
+      <div class="endpoint-tile-samples"><a class="prominent" href="/samples/kubernetes/">&rarr; Kubernetes example</a></div>
+    </div>
+    
+    
+    
+    <div class="unit one-third endpoint-tile">
+      
+        <h2>
+          <img src="/img/icons/knative.png"/>&nbsp;Knative
+        </h2>
+        <p>Produce and consume events on the Knative broker.</p>
+        
+      
+      
+    </div>
+    
+    
+    
+    <div class="unit one-third endpoint-tile">
+      <a href="/endpoints/catalog/#selenium" class="endpoint-tile-link">
+        <h2>
+          <img src="/img/icons/selenium.png"/>&nbsp;Selenium
+        </h2>
+        <p>Interact with a browser simulating user UI interaction with Selenium.</p>
+        
+      </a>
+      <div class="endpoint-tile-samples"><a class="prominent" href="/samples/selenium/">&rarr; Selenium example</a></div>
+    </div>
+    
+    
+    
+    <div class="unit one-third endpoint-tile">
+      <a href="/endpoints/catalog/#jbang" class="endpoint-tile-link">
+        <h2>
+          <img src="/img/icons/jbang.png"/>&nbsp;JBang
+        </h2>
+        <p>Call any JBang script as part of the test and verify its process output and exit code.</p>
+        
+      </a>
+      
+    </div>
+    
+    
+    
+    <div class="unit one-third endpoint-tile">
+      
+        <h2>
+          <i class="fa fa-database"></i>&nbsp;SQL
+        </h2>
+        <p>Connect with a relational database and verify SQL result sets.</p>
+        
+      
+      <div class="endpoint-tile-samples"><a class="prominent" href="/samples/sql/">&rarr; SQL example</a></div>
+    </div>
+    
+    
+    
+    <div class="unit one-third endpoint-tile">
+      <a href="/endpoints/catalog/#ssh" class="endpoint-tile-link">
+        <h2>
+          <img src="/img/icons/ssh.png"/>&nbsp;SSH
+        </h2>
+        <p>Connect with a secure shell server using SSH protocol commands.</p>
+        <div class="endpoint-tile-badges"><span class="endpoint-badge endpoint-badge-tile">Client</span><span class="endpoint-badge endpoint-badge-tile">Server</span></div>
+      </a>
+      
+    </div>
+    
+    
+    
+    <div class="unit one-third endpoint-tile">
+      <a href="/endpoints/catalog/#sftp" class="endpoint-tile-link">
+        <h2>
+          <i class="fa fa-ftp"></i>&nbsp;SFTP
+        </h2>
+        <p>Upload and download files to/from a secured FTP server.</p>
+        <div class="endpoint-tile-badges"><span class="endpoint-badge endpoint-badge-tile">Client</span><span class="endpoint-badge endpoint-badge-tile">Server</span></div>
+      </a>
+      
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </div>
+  
   <hr>
 </section>
 
