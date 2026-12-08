@@ -223,6 +223,20 @@ Citrus supports five domain-specific languages for writing tests. Choose based o
 
 The YAML and XML DSLs support the same test actions and endpoints as the Java DSL — same capabilities, different syntax.
 
+## Message Validators
+
+Citrus includes nine message validators for verifying received message content. Each validator focuses on a specific data format or assertion style.
+
+- **[XML](https://citrusframework.org/validators/xml/index.md)** — Validate XML messages with DOM tree comparison, XSD schema validation, and XPath expressions. Module: `citrus-validation-xml`.
+- **[JSON](https://citrusframework.org/validators/json/index.md)** — Validate JSON messages with payload comparison, JSON schema validation, and JsonPath expressions. Module: `citrus-validation-json`.
+- **[Text](https://citrusframework.org/validators/text/index.md)** — Plain text message validation with `@ignore@` expression support. Module: `citrus-validation-text`.
+- **[Groovy](https://citrusframework.org/validators/groovy/index.md)** — Validate message content with Groovy scripts and tools such as JSON/XML slurper. Module: `citrus-validation-groovy`.
+- **[Binary](https://citrusframework.org/validators/binary/index.md)** — Validate binary message content with raw byte and Base64 comparison. Module: `citrus-validation-binary`.
+- **[XHTML](https://citrusframework.org/validators/xhtml/index.md)** — Validate HTML pages with XHTML message validator and XPath expressions. Module: `citrus-validation-xml`.
+- **[YAML](https://citrusframework.org/validators/yaml/index.md)** — Validate YAML data format with order-independent property comparison. Module: `citrus-validation-yaml`.
+- **[Hamcrest](https://citrusframework.org/validators/hamcrest/index.md)** — Use Hamcrest matchers with `@assertThat()@` expressions for flexible validation. Module: `citrus-validation-hamcrest`.
+- **[AssertJ](https://citrusframework.org/validators/assertj/index.md)** — Use AssertJ fluent assertion chains with `@assertj()@` expressions. Module: `citrus-validation-assertj`.
+
 ## Start here
 
 - [Welcome](https://citrusframework.org/docs/welcome/index.md): Introduction to the Citrus integration testing framework — why it exists and what problems it solves.
