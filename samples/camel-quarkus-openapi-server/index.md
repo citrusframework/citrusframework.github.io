@@ -311,8 +311,8 @@ This example covers the happy path with mock responses. Here are several directi
 -   **Error status codes**: Test 400 (invalid request), 404 (not found), and 405 (method not allowed) responses by sending requests that violate schema constraints — the server’s `clientRequestValidation(true)` setting rejects them automatically.
 -   **Real route implementations**: Replace the `missingOperation("mock")` setting with actual Camel route implementations that handle business logic, and test the complete processing pipeline.
 -   **Multiple specifications**: If your application serves multiple APIs, create separate `OpenApiSpecification` instances for each and test them independently in the same test class.
--   **External HTTP services**: If your Camel routes call external APIs as part of handling a request, combine this approach with the [HTTP service virtualization sample](/samples/camel-quarkus-direct-http/index.md) to simulate those dependencies while testing the contract-first endpoints.
--   **Simpler routes**: If your Camel routes use direct endpoints without REST or OpenAPI, the [direct endpoint sample](/samples/camel-quarkus-direct/index.md) demonstrates the simplest possible testing setup.
+-   **External HTTP services**: If your Camel routes call external APIs as part of handling a request, combine this approach with the [HTTP service virtualization sample](https://citrusframework.org/samples/camel-quarkus-direct-http/index.md) to simulate those dependencies while testing the contract-first endpoints.
+-   **Simpler routes**: If your Camel routes use direct endpoints without REST or OpenAPI, the [direct endpoint sample](https://citrusframework.org/samples/camel-quarkus-direct/index.md) demonstrates the simplest possible testing setup.
 
 To explore the full example project including the source code and the OpenAPI specification, head over to the [citrus-quarkus-examples](https://github.com/citrusframework/citrus-quarkus-examples) repository on GitHub.
 

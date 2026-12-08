@@ -6,7 +6,7 @@ This sample demonstrates the usage of object mapping in Citrus. We are able to h
 
 ## Objectives
 
-The [todo-list](/samples/todo-app/index.md) sample application provides a REST API for managing todo entries. We call this API with object mapping in Citrus so that we do not need to write message payload JSON or XML structures but use the model objects directly in our test cases.
+The [todo-list](https://citrusframework.org/samples/todo-app/index.md) sample application provides a REST API for managing todo entries. We call this API with object mapping in Citrus so that we do not need to write message payload JSON or XML structures but use the model objects directly in our test cases.
 
 We need to include the Spring oxm module in the dependencies:
 

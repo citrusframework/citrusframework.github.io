@@ -291,8 +291,8 @@ This example tests a single insert operation. Here are directions you can extend
 -   **Multiple inserts**: Send several headlines and use a SQL query with `ORDER BY` to validate all rows were persisted in the correct order.
 -   **Update and delete**: Add PUT and DELETE endpoints to the route and use `sql().execute()` for setup data and `sql().query()` for validation.
 -   **Error scenarios**: Send malformed JSON or duplicate IDs and verify that the route returns the appropriate HTTP error codes.
--   **Messaging integration**: Replace the HTTP trigger with a Kafka or JMS consumer and combine messaging validation with SQL assertions — the [Kafka sample](/samples/camel-quarkus-kafka/index.md) shows how to set up Kafka endpoints with Citrus.
--   **Protocol bridges**: If your route exposes REST and delegates to a SOAP backend before writing to the database, the [REST-to-SOAP sample](/samples/camel-quarkus-rest-to-soap/index.md) demonstrates dual-role testing with HTTP clients and SOAP servers.
+-   **Messaging integration**: Replace the HTTP trigger with a Kafka or JMS consumer and combine messaging validation with SQL assertions — the [Kafka sample](https://citrusframework.org/samples/camel-quarkus-kafka/index.md) shows how to set up Kafka endpoints with Citrus.
+-   **Protocol bridges**: If your route exposes REST and delegates to a SOAP backend before writing to the database, the [REST-to-SOAP sample](https://citrusframework.org/samples/camel-quarkus-rest-to-soap/index.md) demonstrates dual-role testing with HTTP clients and SOAP servers.
 
 To explore the full example project including the source code, head over to the [citrus-quarkus-examples](https://github.com/citrusframework/citrus-quarkus-examples) repository on GitHub.
 

@@ -4,7 +4,7 @@
 
 Kafka adds a unique set of challenges to integration testing. Offsets, consumer groups, header serialization, and shared topics introduce failure modes that do not exist with simpler transports like direct or SEDA endpoints.
 
-This post covers Kafka-specific testing pitfalls collected from real-world [Apache Camel](https://camel.apache.org) integration projects, each with a concrete fix. For general Camel testing pitfalls — route testability, missing marshal steps, timer interference, and more — see the companion post [Camel Integration Testing Pitfalls](/news/2026/09/14/camel-testing-pitfalls/index.md).
+This post covers Kafka-specific testing pitfalls collected from real-world [Apache Camel](https://camel.apache.org) integration projects, each with a concrete fix. For general Camel testing pitfalls — route testability, missing marshal steps, timer interference, and more — see the companion post [Camel Integration Testing Pitfalls](https://citrusframework.org/news/2026/09/14/camel-testing-pitfalls/index.md).
 
 ![Citrus](/img/assets/camel-testing-pitfalls/featured.png) _AI generated with Google Gemini_
 

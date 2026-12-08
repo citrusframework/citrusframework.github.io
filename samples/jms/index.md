@@ -6,7 +6,7 @@ This sample uses JMS queue destinations in order to place new todo entries in th
 
 ## Objectives
 
-The [todo-list](/samples/todo-app/index.md) sample application provides a JMS inbound message listener for adding new todo entries. We can send JSON messages in order to create new todo entries that are stored to the in memory storage.
+The [todo-list](https://citrusframework.org/samples/todo-app/index.md) sample application provides a JMS inbound message listener for adding new todo entries. We can send JSON messages in order to create new todo entries that are stored to the in memory storage.
 
 The Citrus project needs a JMS connection factory that is defined in the Spring application context as bean:
 
@@ -46,7 +46,7 @@ We have to add a special message header **\_type** which is required by the syst
 
 The JMS operation is asynchronous so we do not get any response back. Next action in our test deals with validating that the new todo entry has been added successfully. The XPath expression validation makes sure the the last todo entry displayed is the todo item that we have added before in the test.
 
-You can read about http and XPath validation features in the sample [xhtml](/samples/xhtml/index.md)
+You can read about http and XPath validation features in the sample [xhtml](https://citrusframework.org/samples/xhtml/index.md)
 
 In order to demonstrate the receive operation on a JMS queue in Citrus we can trigger a JMS report message on the todo-app server via Http.
 

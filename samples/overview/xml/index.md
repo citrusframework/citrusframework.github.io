@@ -8,6 +8,6 @@ See the list of available samples:
 
 | Sample | Description | Sources |
 | --- | --- | --- |
-| [sample-xml](/samples/xml/index.md) | Shows XML validation feature with schema and Xpath validation | [](https://github.com/citrusframework/citrus-samples/tree/main/validation/xml/xml) |
-| [sample-xhtml](/samples/xhtml/index.md) | Shows XHTML validation feature | [](https://github.com/citrusframework/citrus-samples/tree/main/validation/xml/xhtml) |
-| [sample-oxm](/samples/oxm/index.md) | Shows XML object marshalling feature when sending and receiving messages | [](https://github.com/citrusframework/citrus-samples/tree/main/validation/xml/oxm) |
+| [sample-xml](https://citrusframework.org/samples/xml/index.md) | Shows XML validation feature with schema and Xpath validation | [](https://github.com/citrusframework/citrus-samples/tree/main/validation/xml/xml) |
+| [sample-xhtml](https://citrusframework.org/samples/xhtml/index.md) | Shows XHTML validation feature | [](https://github.com/citrusframework/citrus-samples/tree/main/validation/xml/xhtml) |
+| [sample-oxm](https://citrusframework.org/samples/oxm/index.md) | Shows XML object marshalling feature when sending and receiving messages | [](https://github.com/citrusframework/citrus-samples/tree/main/validation/xml/oxm) |

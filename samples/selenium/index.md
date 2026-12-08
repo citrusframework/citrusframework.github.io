@@ -6,7 +6,7 @@ This sample shows how to use Selenium in order to create UI testing with Citrus.
 
 ## Objectives
 
-The [todo-list](/samples/todo-app/index.md) sample application provides a REST API for managing todo entries. We open the browser and perform some user interaction with the todo app user interface. Besides that we call the Http REST API in order to clean up all todo entries up front. The Selenium integration is also used to validate HTML elements and page objects in our test cases.
+The [todo-list](https://citrusframework.org/samples/todo-app/index.md) sample application provides a REST API for managing todo entries. We open the browser and perform some user interaction with the todo app user interface. Besides that we call the Http REST API in order to clean up all todo entries up front. The Selenium integration is also used to validate HTML elements and page objects in our test cases.
 
 First of all we add a Selenium browser component as Spring bean.
 

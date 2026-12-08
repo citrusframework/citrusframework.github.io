@@ -217,7 +217,7 @@ This direct-endpoint approach and the broker-based approach shown in the other s
 -   You want to validate the production configuration
 -   You need to test timing, ordering, or concurrency under realistic conditions
 
-The direct approach tests what the route _does_. The external approach tests that the route _works_ with real infrastructure. The [Camel JMS sample](/samples/camel-quarkus-jms/index.md), [Camel Kafka sample](/samples/camel-quarkus-kafka/index.md), and [Camel MQTT sample](/samples/camel-quarkus-mqtt/index.md) on this site demonstrate the external approach.
+The direct approach tests what the route _does_. The external approach tests that the route _works_ with real infrastructure. The [Camel JMS sample](https://citrusframework.org/samples/camel-quarkus-jms/index.md), [Camel Kafka sample](https://citrusframework.org/samples/camel-quarkus-kafka/index.md), and [Camel MQTT sample](https://citrusframework.org/samples/camel-quarkus-mqtt/index.md) on this site demonstrate the external approach.
 
 # Where to go from here
 

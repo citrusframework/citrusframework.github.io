@@ -4,7 +4,7 @@
 
 Many integration scenarios deal with individual messages — one order, one event, one notification. At the same time a system often encounters composite messages: a bulk order with dozens of line items, a CSV file with hundreds of records, or an API response containing a list of resources. Processing the entire composite as a single unit is fragile. A failure on one item can block or roll back everything else, and different items may need entirely different processing paths.
 
-The [Splitter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Sequencer.md) pattern, described in _Enterprise Integration Patterns_ by Hohpe and Woolf, solves this by breaking a composite message into its individual parts and routing each part independently. Each part becomes its own exchange — its own message with its own lifecycle. A failure on item 47 out of 50 does not affect the other 49.
+The [Splitter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Sequencer.html) pattern, described in _Enterprise Integration Patterns_ by Hohpe and Woolf, solves this by breaking a composite message into its individual parts and routing each part independently. Each part becomes its own exchange — its own message with its own lifecycle. A failure on item 47 out of 50 does not affect the other 49.
 
 [Apache Camel](https://camel.apache.org) implements this pattern with the `split()` EIP, which takes an expression — JSONPath, XPath, tokenizer, or custom logic — and produces one exchange per element. The implementation is concise, but testing it raises questions that don’t come up with single-message patterns. When a batch of two items enters the splitter, exactly two individual messages must appear on the output channel — not one, not three. Each output message must represent one item from the original batch, and the content must survive the split intact.
 
@@ -264,7 +264,7 @@ The YAML test is self-contained: it starts the Kafka broker with Testcontainers,
 
 Notice the `camel:jbang:verify` actions at the very end. These check the running integration’s log output for the expected processing messages — `"Processing item: PART-A1"` and `"Processing item: PART-B2"`. This serves as a secondary verification that the splitter actually processed both items, independent of what appears on the output topic.
 
-For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](/samples/camel-eip/index.md) overview page.
+For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](https://citrusframework.org/samples/camel-eip/index.md) overview page.
 
 # Key takeaways
 

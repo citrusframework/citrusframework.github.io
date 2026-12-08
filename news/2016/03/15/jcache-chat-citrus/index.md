@@ -2,7 +2,7 @@
 
 15 Mar 2016 — Martin Maher
 
-In a previous [article](https://labs.consol.de/cache/java/2016/03/12/caching-with-jcache.md) we went through how to build a chat room web application that used REST and STOMP for communicating between the client and server. In this article I use the very same application and show how to write automated integration tests using the open source Citrus integration test framework.
+In a previous [article](https://labs.consol.de/cache/java/2016/03/12/caching-with-jcache.html) we went through how to build a chat room web application that used REST and STOMP for communicating between the client and server. In this article I use the very same application and show how to write automated integration tests using the open source Citrus integration test framework.
 
 If you haven’t read the first article don’t worry. A quick summary of all the important bits will be shown shortly below. But before I get to that lets talk a little bit about automated integration testing and citrus.
 

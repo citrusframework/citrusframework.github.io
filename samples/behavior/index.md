@@ -6,7 +6,7 @@ This sample the usage of Citrus test behaviors when sending and receiving messag
 
 ## Objectives
 
-The [todo-list](/samples/todo-app/index.md) sample application provides a REST API for managing todo entries. We call this API and receive Json message structures for validation in our test cases.
+The [todo-list](https://citrusframework.org/samples/todo-app/index.md) sample application provides a REST API for managing todo entries. We call this API and receive Json message structures for validation in our test cases.
 
 This time we want to reuse specific message exchange logic by using test behaviors in our tests. The test behavior is a class that provides a set of test actions for reuse in other test cases. A typical test behavior looks like this:
 

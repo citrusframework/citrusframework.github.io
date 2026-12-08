@@ -6,7 +6,7 @@ This sample deals with XML message payloads when sending and receiving messages 
 
 ## Objectives
 
-The [todo-list](/samples/todo-app/index.md) sample application provides a REST API for managing todo entries. We call this API and receive XML message structures for validation in our test cases.
+The [todo-list](https://citrusframework.org/samples/todo-app/index.md) sample application provides a REST API for managing todo entries. We call this API and receive XML message structures for validation in our test cases.
 
 As we want to deal with XML data it is a good idea to enable schema validation for incoming messages. Just put your known schemas to the schema repository and Citrus will automatically validate incoming messages with the available schema rules.
 

@@ -4,7 +4,7 @@
 
 Most messaging patterns covered so far — content-based routers, splitters, message filters — are event-driven. A message arrives, the route processes it, and an output appears almost immediately. But not every data source can push messages to your application. Files land in a directory at unpredictable intervals. Database tables receive new rows from legacy systems that have no event notification mechanism. FTP servers accumulate uploads silently. In all these cases, the only way to detect new data is to _ask_ for it — repeatedly, on a schedule.
 
-The [Polling Consumer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PollingConsumer.md) pattern, described by Hohpe and Woolf, addresses this. A polling consumer actively checks a channel for new messages at regular intervals. It initiates the receive operation — the messaging system does not push messages to it. This is the “pull” model, and it is the natural fit for sources that cannot push: file systems, databases, FTP servers, and scheduled batch jobs.
+The [Polling Consumer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/PollingConsumer.html) pattern, described by Hohpe and Woolf, addresses this. A polling consumer actively checks a channel for new messages at regular intervals. It initiates the receive operation — the messaging system does not push messages to it. This is the “pull” model, and it is the natural fit for sources that cannot push: file systems, databases, FTP servers, and scheduled batch jobs.
 
 [Apache Camel](https://camel.apache.org) implements the polling consumer in two ways. Many components — `file`, `ftp`, `sql`, `timer` — are polling consumers by nature: the `from()` endpoint polls its source on a configurable schedule. For event-driven routes that occasionally need to pull a message on demand, Camel provides `pollEnrich()`, which combines a timer trigger with an explicit poll from a second endpoint.
 
@@ -313,7 +313,7 @@ The expected body is an inline JSON template that validates the row’s data. Tw
 
 This second assertion is what makes the test truly end-to-end. Without it, you would know that the row was read and a Kafka message was produced, but you would not know whether the status update actually ran. A failure in the `onConsume` query would cause the same row to be processed again on the next poll cycle — a subtle bug that only an integration test covering both the read and the update can catch.
 
-For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](/samples/camel-eip/index.md) overview page.
+For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](https://citrusframework.org/samples/camel-eip/index.md) overview page.
 
 ## Why polling consumer tests are different
 

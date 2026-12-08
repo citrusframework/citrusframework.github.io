@@ -1,0 +1,311 @@
+<!DOCTYPE HTML>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <title>Citrus Framework</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="generator" content="Citrus 5.2.1">
+  <meta name="description" content="Citrus Framework Website"/>
+  <meta name="author" content="ConSol Software GmbH"/>
+  <link type="application/atom+xml" rel="alternate" href="https://citrusframework.org/feed.xml" title="Citrus Integration Tests" />
+  <link rel="alternate" type="application/atom+xml" title="Recent commits to Citrus main branch" href="https://github.com/citrusframework/citrus/commits/main.atom">
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Lato:300,300italic,400,400italic,700,700italic,900">
+  <link rel="stylesheet" href="/css/screen.css">
+  <link rel="stylesheet" href="/css/tabbed.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/styles/atom-one-light.min.css">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <!--[if lt IE 9]>
+  <script src="/js/html5shiv.min.js"></script>
+  <script src="/js/respond.min.js"></script>
+  <![endif]-->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/zepto/1.2.0/zepto.min.js"></script>
+  <script src="/js/tabbed.js"></script>
+</head>
+
+
+<body class="wrap">
+  <header role="banner">
+  <nav class="mobile-nav show-on-mobiles">
+    <ul>
+  <li class="hide-on-mobiles">
+    <img src="/img/brand-logo.png" alt="Citrus"><span class="brand">Citrus</span>
+  </li>
+  <li class="">
+    <a href="/"><i class="fa fa-home"></i></a>
+  </li>
+  <li class="">
+    <a href="/projects/">Projects</a>
+  </li>
+  <li class="">
+    <a href="/quickstart/">Quickstart</a>
+  </li>
+  <li class="">
+    <a href="/endpoints/">Endpoints</a>
+  </li>
+  <li class="">
+    <a href="/runtimes/">Runtimes</a>
+  </li>
+  <li class="">
+    <a href="/docs/documentation/">Doc<span class="hide-on-mobiles">umentation</span><span class="show-on-mobiles">s</span></a>
+  </li>
+  <li class="">
+    <a href="/samples/">Samples</a>
+  </li>
+  <li class="">
+    <a href="/news/">News<span class="hide-on-mobiles"> &amp; Blog</span></a>
+  </li>
+  <li class="hide-on-mobiles">
+    <a href="https://github.com/citrusframework/citrus" target="_blank"><i class="fa fa-github"></i>  GitHub</a>
+  </li>
+  <li class="">
+    <a href="/help/"><i class="fa fa-help"></i></a>
+  </li>
+</ul>
+
+  </nav>
+  <div class="grid">
+    <nav class="main-nav whole hide-on-mobiles">
+      <ul>
+  <li class="hide-on-mobiles">
+    <img src="/img/brand-logo.png" alt="Citrus"><span class="brand">Citrus</span>
+  </li>
+  <li class="">
+    <a href="/"><i class="fa fa-home"></i></a>
+  </li>
+  <li class="">
+    <a href="/projects/">Projects</a>
+  </li>
+  <li class="">
+    <a href="/quickstart/">Quickstart</a>
+  </li>
+  <li class="">
+    <a href="/endpoints/">Endpoints</a>
+  </li>
+  <li class="">
+    <a href="/runtimes/">Runtimes</a>
+  </li>
+  <li class="">
+    <a href="/docs/documentation/">Doc<span class="hide-on-mobiles">umentation</span><span class="show-on-mobiles">s</span></a>
+  </li>
+  <li class="">
+    <a href="/samples/">Samples</a>
+  </li>
+  <li class="">
+    <a href="/news/">News<span class="hide-on-mobiles"> &amp; Blog</span></a>
+  </li>
+  <li class="hide-on-mobiles">
+    <a href="https://github.com/citrusframework/citrus" target="_blank"><i class="fa fa-github"></i>  GitHub</a>
+  </li>
+  <li class="">
+    <a href="/help/"><i class="fa fa-help"></i></a>
+  </li>
+</ul>
+
+    </nav>
+  </div>
+</header>
+
+
+  <section class="standalone">
+  <div class="grid">
+
+    <div class="unit whole">
+      <article>
+        <h1>Java DSL</h1>
+        <section class="intro">
+    <div class="post-content">
+        <p>The Java DSL is the most powerful way to write Citrus tests. It provides a fluent builder pattern API
+            with full IDE support including auto-completion, refactoring, and type safety.
+            Runs with JUnit 5 (Jupiter), TestNG, Quarkus, or Spring Boot.</p>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Maven setup</h2>
+
+            <p>Import the Citrus BOM and add the modules you need:</p>
+
+            <div class="listingblock">
+                <div class="title">pom.xml</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml"><span class="hljs-tag">&lt;<span class="hljs-name">dependencyManagement</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">dependencies</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>org.citrusframework<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>citrus-bom<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>\${citrus.version}<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">type</span>&gt;</span>pom<span class="hljs-tag">&lt;/<span class="hljs-name">type</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">scope</span>&gt;</span>import<span class="hljs-tag">&lt;/<span class="hljs-name">scope</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">dependencies</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">dependencyManagement</span>&gt;</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Hello World</h2>
+
+            <div class="listingblock">
+                <div class="title">HelloWorldTest.java</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java"><span class="hljs-meta">@CitrusTest</span>
+<span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">helloWorldTest</span><span class="hljs-params">()</span> </span>{
+    variable(<span class="hljs-string">"user"</span>, <span class="hljs-string">"Citrus"</span>);
+
+    $(echo().message(<span class="hljs-string">"Hello from ${user}!"</span>));
+}</code></pre>
+                </div>
+            </div>
+
+            <h2>HTTP request and response</h2>
+
+            <div class="listingblock">
+                <div class="title">HttpTest.java</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java"><span class="hljs-meta">@CitrusTest</span>
+<span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">testHttpEndpoint</span><span class="hljs-params">(<span class="hljs-meta">@CitrusResource</span> TestCaseRunner t)</span> </span>{
+    t.variable(<span class="hljs-string">"id"</span>, <span class="hljs-string">"citrus:randomNumber(4)"</span>);
+
+    t.when(http().client(<span class="hljs-string">"httpClient"</span>)
+        .send()
+        .post(<span class="hljs-string">"/api/orders"</span>)
+        .message()
+        .contentType(<span class="hljs-string">"application/json"</span>)
+        .body(<span class="hljs-string">"{\"id\": \"${id}\", \"item\": \"Widget\"}"</span>));
+
+    t.then(http().client(<span class="hljs-string">"httpClient"</span>)
+        .receive()
+        .response(HttpStatus.OK)
+        .message()
+        .body(<span class="hljs-string">"{\"status\": \"created\", \"id\": \"${id}\"}"</span>));
+}</code></pre>
+                </div>
+            </div>
+
+            <h2>Kafka eventing</h2>
+
+            <div class="listingblock">
+                <div class="title">KafkaEventingTest.java</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java"><span class="hljs-meta">@CitrusTest</span>
+<span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">testKafkaEventing</span><span class="hljs-params">(<span class="hljs-meta">@CitrusResource</span> TestCaseRunner t)</span> </span>{
+    t.given(createVariables()
+        .variable(<span class="hljs-string">"id"</span>, <span class="hljs-string">"citrus:randomNumber(4)"</span>)
+        .variable(<span class="hljs-string">"amount"</span>, <span class="hljs-number">100</span>));
+
+    t.when(send()
+        .endpoint(<span class="hljs-string">"kafka:eip.orders.placed"</span>)
+        .fork(<span class="hljs-keyword">true</span>)
+        .message()
+        .body(Resources.create(<span class="hljs-string">"templates/order.json"</span>))
+        .header(KafkaMessageHeaders.MESSAGE_KEY, <span class="hljs-string">"${id}"</span>));
+
+    t.then(receive()
+        .endpoint(<span class="hljs-string">"kafka:eip.orders.placed.typed?consumerGroup=citrus-group"</span>)
+        .message()
+        .body(Resources.create(<span class="hljs-string">"templates/order.json"</span>))
+        .header(KafkaMessageHeaders.MESSAGE_KEY, <span class="hljs-string">"${id}"</span>));
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Further reading</h2>
+
+            <ul>
+                <li>
+<a href="/samples/quarkus/">Quarkus sample</a> — full walkthrough of a Citrus + Quarkus integration test</li>
+                <li><a href="/citrus/reference/html/">Reference documentation</a></li>
+                <li><a href="/endpoints/catalog/">Endpoint catalog</a></li>
+                <li><a href="/dsl/">All supported DSLs</a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<div class="post-content">
+    <p>Are you missing something? Please reach out and get involved!</p>
+</div>
+
+      </article>
+    </div>
+
+    <div class="clear"></div>
+
+  </div>
+</section>
+
+
+  <footer role="contentinfo">
+  <div class="grid">
+    <div class="unit one-third center-on-mobiles">
+      <p>Citrus is open source and licensed under <br><a href="https://www.apache.org/licenses/LICENSE-2.0.html">Apache License 2.0</a>.</p>
+      <p>This website is licensed under <br><a href="https://github.com/citrusframework/citrus/blob/master/LICENSE">MIT License</a>.</p>
+      <br>
+      <p>© 2026 ConSol Software GmbH</p>
+    </div>
+    <div class="unit one-third align-center center-on-mobiles">
+      <p>
+        <img src="/img/bmi_logo_eng.png" alt="Federal Ministry for Economic Affairs and Energy">
+      </p>
+    </div>
+    <div class="unit one-third align-right center-on-mobiles">
+      <p>
+        Hosted by<br>
+        <a href="http://www.consol.de">
+          <img src="/img/sponsor-logo.png" alt="ConSol">
+        </a>
+      </p>
+      <p> </p>
+      <br>
+      <br>
+      <p>
+        <a href="http://www.consol.com/legal-notice/">Legal notice</a> | <a href="https://www.consol.com/data-privacy/">Data privacy</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+  <script>
+  var anchorForId = function (id) {
+    var anchor = document.createElement("a");
+    anchor.className = "header-link";
+    anchor.href      = "#" + id;
+    anchor.innerHTML = "<span class=\"sr-only\">Permalink</span><i class=\"fa fa-link\"></i>";
+    anchor.title = "Permalink";
+    return anchor;
+  };
+
+  var linkifyAnchors = function (level, containingElement) {
+    var headers = containingElement.getElementsByTagName("h" + level);
+    for (var h = 0; h < headers.length; h++) {
+      var header = headers[h];
+
+      if (typeof header.id !== "undefined" && header.id !== "") {
+        header.appendChild(anchorForId(header.id));
+      }
+    }
+  };
+
+  document.onreadystatechange = function () {
+    if (this.readyState === "complete") {
+      var contentBlock = document.getElementsByClassName("docs")[0] || document.getElementsByClassName("samples")[0] || document.getElementsByClassName("news")[0];
+      if (!contentBlock) {
+        return;
+      }
+      for (var level = 1; level <= 6; level++) {
+        linkifyAnchors(level, contentBlock);
+      }
+    }
+  };
+</script>
+
+
+</body>
+</html>

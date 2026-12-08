@@ -440,9 +440,9 @@ This example covers the core SOAP testing patterns, but there are several direct
 -   **WS-Security**: Add SOAP message security (username token, digital signature, encryption) and verify that the service enforces authentication correctly.
 -   **Custom SOAP headers**: Add custom headers to requests and validate that the service processes them — many enterprise SOAP services use headers for correlation IDs, transaction contexts, or routing metadata.
 -   **Schema validation**: Use `citrus-validation-xml` with the WSDL’s embedded XSD schema to validate response structure automatically rather than comparing against expected XML strings.
--   **Service virtualization**: If your Camel CXF route calls a downstream SOAP service, use Citrus’s `WebServiceServer` to simulate it — the same pattern shown in the [HTTP service virtualization sample](/samples/camel-quarkus-direct-http/index.md), but for SOAP.
--   **REST comparison**: If your API is REST-based rather than SOAP, the [OpenAPI contract testing sample](/samples/camel-quarkus-openapi-server/index.md) demonstrates the equivalent specification-driven approach for REST endpoints.
--   **Simpler routes**: If your Camel routes do not use SOAP or external services, the [direct endpoint sample](/samples/camel-quarkus-direct/index.md) demonstrates the simplest possible testing setup.
+-   **Service virtualization**: If your Camel CXF route calls a downstream SOAP service, use Citrus’s `WebServiceServer` to simulate it — the same pattern shown in the [HTTP service virtualization sample](https://citrusframework.org/samples/camel-quarkus-direct-http/index.md), but for SOAP.
+-   **REST comparison**: If your API is REST-based rather than SOAP, the [OpenAPI contract testing sample](https://citrusframework.org/samples/camel-quarkus-openapi-server/index.md) demonstrates the equivalent specification-driven approach for REST endpoints.
+-   **Simpler routes**: If your Camel routes do not use SOAP or external services, the [direct endpoint sample](https://citrusframework.org/samples/camel-quarkus-direct/index.md) demonstrates the simplest possible testing setup.
 
 To explore the full example project including the WSDL contract and the complete test code, head over to the [citrus-quarkus-examples](https://github.com/citrusframework/citrus-quarkus-examples) repository on GitHub.
 

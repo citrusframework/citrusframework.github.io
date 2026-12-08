@@ -4,7 +4,7 @@
 
 Many Camel routes do not expose a SOAP service — they consume one. Your application calls an external SOAP WebService as part of a larger integration flow: look up a customer, submit an order, retrieve pricing data. In production, that external service is a real system managed by another team or a third-party provider. In your tests, it needs to be something you control.
 
-This is the opposite of the [CXF SOAP WebService testing sample](/samples/camel-quarkus-cxf-soap/index.md) on this site, where Citrus acts as a SOAP client calling a Camel-hosted service. Here, the roles are reversed: the Camel application is the SOAP client, and Citrus provides a simulated SOAP server that stands in for the external service. The test validates the requests your application sends, controls the responses it receives, and verifies how your application handles both normal responses and SOAP faults.
+This is the opposite of the [CXF SOAP WebService testing sample](https://citrusframework.org/samples/camel-quarkus-cxf-soap/index.md) on this site, where Citrus acts as a SOAP client calling a Camel-hosted service. Here, the roles are reversed: the Camel application is the SOAP client, and Citrus provides a simulated SOAP server that stands in for the external service. The test validates the requests your application sends, controls the responses it receives, and verifies how your application handles both normal responses and SOAP faults.
 
 This post walks you through testing Apache Camel CXF SOAP client routes in a Quarkus application using the [Citrus](https://citrusframework.org) integration testing framework. You will see how Citrus starts a simulated SOAP server, validates the SOAP requests that the Camel route sends, provides controlled responses, and simulates SOAP faults to verify error handling.
 
@@ -125,7 +125,7 @@ Here is what each module brings to the table:
 -   **citrus-validation-xml** enables structural XML validation and JAXB unmarshalling for incoming SOAP requests.
 -   **citrus-junit-jupiter** connects Citrus to JUnit 5.
 
-The key module is **citrus-ws** in server mode. In the [server testing sample](/samples/camel-quarkus-cxf-soap/index.md), Citrus used a `WebServiceClient` to call a Camel-hosted SOAP service. Here, Citrus uses a `WebServiceServer` to receive calls from the Camel CXF client. Same module, opposite role.
+The key module is **citrus-ws** in server mode. In the [server testing sample](https://citrusframework.org/samples/camel-quarkus-cxf-soap/index.md), Citrus used a `WebServiceClient` to call a Camel-hosted SOAP service. Here, Citrus uses a `WebServiceServer` to receive calls from the Camel CXF client. Same module, opposite role.
 
 # Setting up the test class
 
@@ -431,7 +431,7 @@ The entire test suite runs in under five seconds with no external services. Seve
 
 # Server testing vs client testing
 
-This example and the [CXF SOAP server sample](/samples/camel-quarkus-cxf-soap/index.md) are two sides of the same coin:
+This example and the [CXF SOAP server sample](https://citrusframework.org/samples/camel-quarkus-cxf-soap/index.md) are two sides of the same coin:
 
 | Aspect | Server testing | Client testing |
 | --- | --- | --- |
@@ -451,8 +451,8 @@ This example covers the core client-side SOAP testing patterns. Here are several
 -   **Response transformation**: Add Camel route logic that transforms the SOAP response before passing it downstream — for example, mapping `Fruit` objects to a different domain model. Test the transformation with the simulated responses.
 -   **Timeout testing**: Configure a delay in the Citrus server response and verify that the CXF client’s timeout handling works correctly.
 -   **Multiple external services**: If your application calls several SOAP services, set up multiple Citrus `WebServiceServer` instances on different ports and test the complete orchestration.
--   **REST-to-SOAP bridge**: If your application exposes a REST API that internally calls a SOAP service, combine the [REST DSL sample](/samples/camel-quarkus-rest-dsl/index.md) patterns with this SOAP client testing approach.
--   **Server-side testing**: If you need to test a Camel-hosted SOAP service instead, the [CXF SOAP server sample](/samples/camel-quarkus-cxf-soap/index.md) demonstrates Citrus as a SOAP client.
+-   **REST-to-SOAP bridge**: If your application exposes a REST API that internally calls a SOAP service, combine the [REST DSL sample](https://citrusframework.org/samples/camel-quarkus-rest-dsl/index.md) patterns with this SOAP client testing approach.
+-   **Server-side testing**: If you need to test a Camel-hosted SOAP service instead, the [CXF SOAP server sample](https://citrusframework.org/samples/camel-quarkus-cxf-soap/index.md) demonstrates Citrus as a SOAP client.
 
 To explore the full example project including the WSDL contract and both test classes, head over to the [citrus-quarkus-examples](https://github.com/citrusframework/citrus-quarkus-examples) repository on GitHub.
 

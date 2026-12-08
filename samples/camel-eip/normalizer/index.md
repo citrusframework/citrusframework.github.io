@@ -6,7 +6,7 @@ Integration projects rarely have the luxury of a single data format. A shipping 
 
 Without normalization, the downstream processing logic must understand every variant. Each new partner or source format means another branch in the consumer code, another set of field mappings, another opportunity for a missed edge case. Over time, this fan-out of format awareness turns the consumer into a brittle monolith that knows far too much about its upstream producers.
 
-The [Normalizer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Normalizer.md) pattern, described by Hohpe and Woolf, solves this by placing a translation layer between the raw input and the business logic. Each incoming format is detected and translated into a single _canonical form_ before it reaches any downstream processing. After normalization, every consumer sees the same field names, the same structure, and the same data types — regardless of where the message originated.
+The [Normalizer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Normalizer.html) pattern, described by Hohpe and Woolf, solves this by placing a translation layer between the raw input and the business logic. Each incoming format is detected and translated into a single _canonical form_ before it reaches any downstream processing. After normalization, every consumer sees the same field names, the same structure, and the same data types — regardless of where the message originated.
 
 In practice, a normalizer is a composed pattern: it combines a content-based router (to detect the source format) with message translators (to convert each format to canonical). [Apache Camel](https://camel.apache.org) does not have a dedicated `normalize()` EIP — instead, you build a normalizer from existing building blocks: per-source routes, inline processors for field mapping, and a shared output topic that carries the canonical schema.
 
@@ -398,7 +398,7 @@ The Citrus tests can be optimized to take care of this risk. Adding a new partne
 
 This means we can have one single parameterized test that has the input Kafka topic name (where Citrus sends its messages to) and the partner template name (`partner-X-order.json`) as parameters. Adding new partners to the test coverage then resides to just creating the partner template input file together with the input Kafka topic name. The test validate the contract, not the implementation. This is the normalizer pattern delivering on its promise: N inputs, one canonical output.
 
-For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](/samples/camel-eip/index.md) overview page.
+For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](https://citrusframework.org/samples/camel-eip/index.md) overview page.
 
 ## Key takeaways
 

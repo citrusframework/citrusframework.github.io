@@ -96,7 +96,7 @@ Here is what each module brings to the table:
 -   **citrus-http** provides the HTTP server endpoint that simulates the external translation service.
 -   **citrus-junit-jupiter** connects Citrus to JUnit 5.
 
-You also need `camel-quarkus-junit` for mock endpoint access, as in the [direct endpoint sample](/samples/camel-quarkus-direct/index.md). No brokers, no containers — just an in-process HTTP server managed by Citrus.
+You also need `camel-quarkus-junit` for mock endpoint access, as in the [direct endpoint sample](https://citrusframework.org/samples/camel-quarkus-direct/index.md). No brokers, no containers — just an in-process HTTP server managed by Citrus.
 
 # Setting up the test class
 
@@ -290,7 +290,7 @@ This example tests the happy path with a successful translation. Here are severa
 -   **Timeout testing**: Add a delay to the simulated response and verify that the Camel route’s timeout handling works as expected.
 -   **JSON payloads**: If your translation service uses JSON request and response bodies, add the `citrus-validation-json` module for structured payload validation.
 -   **Multiple services**: If your route calls several external services, set up multiple Citrus HTTP servers on different ports and test the complete orchestration.
--   **Simpler routes**: If your Camel route does not call external services, the [direct endpoint sample](/samples/camel-quarkus-direct/index.md) demonstrates testing with just direct and mock endpoints — no HTTP server needed.
+-   **Simpler routes**: If your Camel route does not call external services, the [direct endpoint sample](https://citrusframework.org/samples/camel-quarkus-direct/index.md) demonstrates testing with just direct and mock endpoints — no HTTP server needed.
 
 To explore the full example project including the source code, head over to the [citrus-quarkus-examples](https://github.com/citrusframework/citrus-quarkus-examples) repository on GitHub.
 

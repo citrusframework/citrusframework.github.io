@@ -6,7 +6,7 @@ Not every consumer needs every field or data given on the message.
 
 An enriched order flowing through your system might carry a dozen fields: customer ID, product name, product category, weight, shipping zone, hazmat flag, and more. That is useful for the fulfillment service. But the analytics pipeline only needs the order ID, the SKU, the quantity, the amount, the destination country, and the status. More important sensitive data should not be exposed to external services. Sending the full order to analytics wastes bandwidth, increases storage costs, and — more importantly — risks leaking sensitive data like customer identifiers or internal fields that external systems should never see.
 
-The [Content Filter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentFilter.md) pattern, described by Hohpe and Woolf, strips unwanted fields from a message before forwarding it to a downstream consumer. It is the inverse of the Content Enricher: where the enricher _adds_ data from an external source, the filter _removes_ data that the receiver does not need.
+The [Content Filter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentFilter.html) pattern, described by Hohpe and Woolf, strips unwanted fields from a message before forwarding it to a downstream consumer. It is the inverse of the Content Enricher: where the enricher _adds_ data from an external source, the filter _removes_ data that the receiver does not need.
 
 Content filters serve four purposes:
 
@@ -267,7 +267,7 @@ The integration test acts as a safety net for this evolution. When you add `esti
 
 This is the advantage of an allowlist over a blocklist: new fields default to _excluded_, and you must explicitly opt in. With a blocklist, new fields default to _included_, and you must remember to add them to the exclusion list — a task that is easy to forget and whose failure is silent until someone audits the data flow.
 
-For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](/samples/camel-eip/index.md) overview page.
+For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](https://citrusframework.org/samples/camel-eip/index.md) overview page.
 
 ## Key takeaways
 

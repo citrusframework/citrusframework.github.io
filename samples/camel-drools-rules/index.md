@@ -10,7 +10,7 @@ Business logic that lives in code is logic that only developers can change. Pric
 
 The challenge is testing this arrangement end-to-end. Unit tests can exercise the DRL rules in isolation, but they cannot prove that Camel correctly wires the rule engine output to the right downstream channel, handles the marshal-evaluate-marshal pipeline, and routes deterministically under real Kafka connectivity. That is the gap that [Citrus](https://citrusframework.org) fills.
 
-This post walks through the `24-drools-rules` example from the [Camel EIP examples](https://github.com/citrusframework/citrus-camel-eip-examples) repository. It shows the complete picture: the data model and DRL rules, the Camel route that consumes decisions from the rule engine, and the Citrus integration tests that prove every routing branch is taken correctly — running on both Quarkus and Spring Boot. The shared Docker Compose infrastructure, `EipInfraSetup`, and how to run the tests are described in the [Camel EIP examples overview](/samples/camel-eip/index.md).
+This post walks through the `24-drools-rules` example from the [Camel EIP examples](https://github.com/citrusframework/citrus-camel-eip-examples) repository. It shows the complete picture: the data model and DRL rules, the Camel route that consumes decisions from the rule engine, and the Citrus integration tests that prove every routing branch is taken correctly — running on both Quarkus and Spring Boot. The shared Docker Compose infrastructure, `EipInfraSetup`, and how to run the tests are described in the [Camel EIP examples overview](https://citrusframework.org/samples/camel-eip/index.md).
 
 ## The scenario: rule-based order routing
 
@@ -415,4 +415,4 @@ Citrus provides the missing test layer. Its Kafka endpoints act as first-class t
 
 The four tests in this suite cover every routing branch and exercise every DRL rule. That coverage gives confidence that rule priority ordering is correct, the KIE session lifecycle is sound, and Camel’s `toD()` dynamic dispatch correctly interprets the header the rule engine writes. Together, they form the kind of automated safety net that makes ongoing rule maintenance safe — change a threshold in the DRL file, run the tests, and know immediately whether the expected routing behavior is preserved.
 
-For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](/samples/camel-eip/index.md) overview page.
+For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](https://citrusframework.org/samples/camel-eip/index.md) overview page.

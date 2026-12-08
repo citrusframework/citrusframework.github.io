@@ -6,7 +6,7 @@ This sample uses SOAP web services with attachments for adding new todo entries 
 
 ## Objectives
 
-The [todo-list](/samples/todo-app/index.md) sample application manages todo entries. The application provides a SOAP web service endpoint for adding new entries and listing all entries. In this sample we send SOAP attachments to the server adding additional information to the todo entries.
+The [todo-list](https://citrusframework.org/samples/todo-app/index.md) sample application manages todo entries. The application provides a SOAP web service endpoint for adding new entries and listing all entries. In this sample we send SOAP attachments to the server adding additional information to the todo entries.
 
 The sample tests show how to use this SOAP endpoint as a client. First we define the schema and a global namespace for the SOAP messages.
 

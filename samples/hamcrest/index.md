@@ -6,7 +6,7 @@ This sample shows how to use Hamcrest matcher in validation steps. Read about th
 
 ## Objectives
 
-The [todo-list](/samples/todo-app/index.md) sample application provides a REST API for managing todo entries. We call this API and receive Json message structures for validation in our test cases.
+The [todo-list](https://citrusframework.org/samples/todo-app/index.md) sample application provides a REST API for managing todo entries. We call this API and receive Json message structures for validation in our test cases.
 
 This time the validation is done using Hamcrest matcher implementations in combination with JsonPath expression evaluation.
 

@@ -6,7 +6,7 @@ This sample deals with data dictionaries that translate message content while ex
 
 ## Objectives
 
-The [todo-list](/samples/todo-app/index.md) sample application provides a REST API for managing todo entries. We call this API and receive Json message structures for validation in our test cases. The Json message content is manipulated before exchanging with the system under test via data dictionaries. The dictionary is added as component to the Spring bean application context.
+The [todo-list](https://citrusframework.org/samples/todo-app/index.md) sample application provides a REST API for managing todo entries. We call this API and receive Json message structures for validation in our test cases. The Json message content is manipulated before exchanging with the system under test via data dictionaries. The dictionary is added as component to the Spring bean application context.
 
 ```
 @Bean

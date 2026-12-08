@@ -6,7 +6,7 @@ In [part I](/news/2014/03/06/testing-webmethods-with-citrus-part-i) of this tut
 
 ### Maven or Ant?
 
-Basically, Citrus support both options – you are free in your choice of the build system to use to drive your Citrus tests. Typically a Maven setup is preferred since Maven reduces the necessary project setup clutter one has to face when using Ant. Check this [quickstart](/docs/setup-maven.md) if you want to let Maven create your project structure for you.
+Basically, Citrus support both options – you are free in your choice of the build system to use to drive your Citrus tests. Typically a Maven setup is preferred since Maven reduces the necessary project setup clutter one has to face when using Ant. Check this [quickstart](https://citrusframework.org/docs/setup-maven.md) if you want to let Maven create your project structure for you.
 
 However, everything in the webMethods world is ant-based (like tooling, deployment etc.), at least this was the case during my experience with the 8.2 version of webMethods, let me know if things have changed meanwhile. So it might make pretty good sense to setup the Citrus project with Ant as well to reuse existing project knowledge. That’s what the rest of this blog entry is basically about.
 

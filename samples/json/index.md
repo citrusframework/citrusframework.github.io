@@ -6,7 +6,7 @@ This sample deals with Json message payloads when sending and receiving messages
 
 ## Objectives
 
-The [todo-list](/samples/todo-app/index.md) sample application provides a REST API for managing todo entries. We call this API and receive Json message structures for validation in our test cases.
+The [todo-list](https://citrusframework.org/samples/todo-app/index.md) sample application provides a REST API for managing todo entries. We call this API and receive Json message structures for validation in our test cases.
 
 We can use Json as message payloads directly in the test cases.
 

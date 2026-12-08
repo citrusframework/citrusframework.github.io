@@ -6,7 +6,7 @@ Real-world messaging systems rarely route all messages to the same destination. 
 
 As an example, an order processing system needs to send hazardous materials to a specialized handler, international shipments to a customs pipeline, and domestic orders to the standard fulfillment center. Each of these routing decisions depends on the content of the message itself — a field in the JSON body, a header value, or a combination of both.
 
-This is the [Content-Based Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentBasedRouter.md) pattern, arguably the most-used routing pattern described in _Enterprise Integration Patterns_ by Hohpe and Woolf. It inspects each message and directs it to the appropriate channel based on what the message contains — essentially a message-level `if-else` or `switch` statement.
+This is the [Content-Based Router](https://www.enterpriseintegrationpatterns.com/patterns/messaging/ContentBasedRouter.html) pattern, arguably the most-used routing pattern described in _Enterprise Integration Patterns_ by Hohpe and Woolf. It inspects each message and directs it to the appropriate channel based on what the message contains — essentially a message-level `if-else` or `switch` statement.
 
 [Apache Camel](https://camel.apache.org) implements this pattern with the `choice()` EIP, which evaluates predicates top-to-bottom and routes each message to the first matching branch. The implementation is straightforward, but testing it thoroughly is not. A Content-Based Router with three branches requires at least three test scenarios — one for each branch — and each scenario must prove that the message arrives on the _correct_ output channel and not on any of the others. On top of that, predicate evaluation order matters: a hazmat order from the UK should go to the hazmat handler, not the international pipeline, even though it matches both predicates.
 
@@ -412,7 +412,7 @@ The YAML test is self-contained: it starts the test infrastructure, launches the
 
 Notice the `fork: true` on each send action. In the YAML DSL, `fork` tells Citrus to send the Kafka message and immediately proceed to the receive action without waiting for the producer acknowledgement to complete. Without this, there is a timing risk: the test sends, waits for the Kafka ack, and then starts listening — but by that time the Camel route may have already processed the message and published it to the output topic. The `fork` eliminates this race condition by overlapping the send and receive operations.
 
-For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](/samples/camel-eip/index.md) overview page.
+For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](https://citrusframework.org/samples/camel-eip/index.md) overview page.
 
 # Key takeaways
 

@@ -6,7 +6,7 @@ Your integration tests keep failing for non-obvious reasons. Or even worse, the 
 
 Integration tests are especially prone to false confidence or flakiness because there are more moving parts — Kafka topics, multiple routes, multiple consumers, shared infrastructure, asynchronous processing.
 
-This post covers several testing pitfalls collected from real-world [Apache Camel](https://camel.apache.org) integration projects, each with a concrete fix. For Kafka-specific pitfalls — offset races, cross-test interference, and header serialization — see the companion post [Kafka Testing Pitfalls in Camel Integration Tests](/news/2026/09/14/kafka-testing-pitfalls/index.md).
+This post covers several testing pitfalls collected from real-world [Apache Camel](https://camel.apache.org) integration projects, each with a concrete fix. For Kafka-specific pitfalls — offset races, cross-test interference, and header serialization — see the companion post [Kafka Testing Pitfalls in Camel Integration Tests](https://citrusframework.org/news/2026/09/14/kafka-testing-pitfalls/index.md).
 
 ![Citrus](/img/assets/camel-testing-pitfalls/featured.png) _AI generated with Google Gemini_
 
@@ -540,7 +540,7 @@ Here are all pitfalls as a quick-reference checklist:
 -   Write one test per distinct routing outcome — including reject paths, filter drops, and `otherwise()` branches. Use `expectTimeout()` to verify that no message arrived when that is the expected behavior.
 -   Fork synchronous HTTP requests with `fork(true)` when the test both triggers the request and simulates an intermediate service to avoid deadlock in the test actions.
 
-For Kafka-specific checklist items — offset races, consumer group isolation, header serialization — see the [Kafka Testing Pitfalls](/news/2026/09/14/kafka-testing-pitfalls/index.md) post.
+For Kafka-specific checklist items — offset races, consumer group isolation, header serialization — see the [Kafka Testing Pitfalls](https://citrusframework.org/news/2026/09/14/kafka-testing-pitfalls/index.md) post.
 
 None of these pitfalls are specific to [Citrus](https://citrusframework.org) — they apply to integration testing in general. But Citrus gives you the tools and capabilities to fix every one of them.
 

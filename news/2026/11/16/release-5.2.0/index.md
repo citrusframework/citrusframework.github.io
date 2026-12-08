@@ -68,7 +68,7 @@ Test reporting has been enhanced in several areas:
 -   Tests migrated from TestNG to JUnit Jupiter ([#1873](https://github.com/citrusframework/citrus/issues/1873))
 -   Date functions migrated from legacy `Calendar` to `java.time` API ([#1864](https://github.com/citrusframework/citrus/issues/1864))
 
-For the full list of changes see the [release changelog](/docs/history/index.md#v5.2.0).
+For the full list of changes see the [release changelog](https://citrusframework.org/docs/history/index.md#v5.2.0).
 
 ## Major library versions
 

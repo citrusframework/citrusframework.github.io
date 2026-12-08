@@ -4,7 +4,7 @@
 
 At some point applications may need to selectively accept messages for processing. In other words not all messages on a destination should be processed based on a filter criteria. A notification service subscribed to an order stream may only care about high-value purchases — orders above a certain threshold — while lower-value orders get batched into a daily digest. A monitoring pipeline might only forward alerts that exceed a severity level. A compliance service might only inspect transactions from specific regions.
 
-In all these cases, the goal is the same: inspect each message against a predicate and let matching messages through while silently discarding the rest. This is the [Message Filter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Filter.md) pattern, one of the fundamental routing patterns described in _Enterprise Integration Patterns_ by Hohpe and Woolf.
+In all these cases, the goal is the same: inspect each message against a predicate and let matching messages through while silently discarding the rest. This is the [Message Filter](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Filter.html) pattern, one of the fundamental routing patterns described in _Enterprise Integration Patterns_ by Hohpe and Woolf.
 
 [Apache Camel](https://camel.apache.org) implements this pattern with the `filter()` EIP — a concise, declarative way to express pass-or-drop routing decisions. But implementing the filter is only half the story. How do you prove that matching messages actually reach the downstream channel? And more importantly, how do you prove that non-matching messages are _not_ forwarded?
 
@@ -274,7 +274,7 @@ The YAML test is self-contained: it starts the test infrastructure, launches the
 
 Notice how the YAML test reverses the scenario order compared to the Java tests: it tests the filter-out case first. This is intentional — by verifying the `expectTimeout` before sending a high-value order, we ensure the output topic is clean and unambiguous for the subsequent pass-through assertion.
 
-For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](/samples/camel-eip/index.md) overview page.
+For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](https://citrusframework.org/samples/camel-eip/index.md) overview page.
 
 # Key takeaways
 

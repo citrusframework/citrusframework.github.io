@@ -6,7 +6,7 @@ This sample uses a WSDL (Web Service Description Language) specification to gene
 
 ## Objectives
 
-The [todo-list](/samples/todo-app/index.md) sample application manages todo entries. The application provides a SOAP Web Service API for adding new entries and listing all entries. This API is specified using a WSDL file.
+The [todo-list](https://citrusframework.org/samples/todo-app/index.md) sample application manages todo entries. The application provides a SOAP Web Service API for adding new entries and listing all entries. This API is specified using a WSDL file.
 
 The sample API specification looks like this.
 

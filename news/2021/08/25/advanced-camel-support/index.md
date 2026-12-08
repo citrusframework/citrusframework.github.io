@@ -51,7 +51,7 @@ send("camel:direct:hello")
     .body("Hello from Citrus!");
 ```
 
-The Camel endpoint uri can refer to any Camel endpoint component. See the list of available [Camel components](https://camel.apache.org/components/latest/index.md) in order to connect your route with message transports and technologies.
+The Camel endpoint uri can refer to any Camel endpoint component. See the list of available [Camel components](https://camel.apache.org/components/latest/index.html) in order to connect your route with message transports and technologies.
 
 As an alternative to sending messages directly to a Camel endpoint uri you can create a Citrus endpoint that interacts with a Camel route. The endpoint can be shared in multiple tests and defines several properties such as the endpoint uri that will be called.
 
@@ -265,7 +265,7 @@ public class CamelDataFormatIT extends TestNGCitrusSpringSupport {
 }
 ```
 
-The example above uses the `base64` data format provided in Camel to marshal/unmarshal the message content to/from a base64 encoded String. Camel provides support for many data formats as you can see in the [documentation on data formats](https://camel.apache.org/components/latest/dataformats/index.md).
+The example above uses the `base64` data format provided in Camel to marshal/unmarshal the message content to/from a base64 encoded String. Camel provides support for many data formats as you can see in the [documentation on data formats](https://camel.apache.org/components/latest/dataformats/index.html).
 
 ## Wrap up!
 

@@ -336,7 +336,7 @@ This example covers the fundamentals of REST API testing with Citrus, but there 
 -   **XML validation**: If your Camel REST endpoints produce XML instead of JSON, add the `citrus-validation-xml` module for XPath-based validation with the same fluent API.
 -   **Complex Camel patterns**: Test content-based routing, message transformation pipelines, and error handling. Camel REST DSL routes can delegate to arbitrarily complex route chains, and Citrus can validate the final HTTP response regardless of what happens internally.
 -   **OpenAPI contract testing**: The example application includes an OpenAPI specification. You can use it to generate test cases or validate that your Camel routes conform to the API contract.
--   **Messaging comparison**: If your Camel routes use JMS or Kafka instead of HTTP, the [Camel JMS sample](/samples/camel-quarkus-jms/index.md) and [Camel Kafka sample](/samples/camel-quarkus-kafka/index.md) on this site demonstrate the equivalent setup with messaging endpoints.
+-   **Messaging comparison**: If your Camel routes use JMS or Kafka instead of HTTP, the [Camel JMS sample](https://citrusframework.org/samples/camel-quarkus-jms/index.md) and [Camel Kafka sample](https://citrusframework.org/samples/camel-quarkus-kafka/index.md) on this site demonstrate the equivalent setup with messaging endpoints.
 
 To explore the full example project including the source code, head over to the [citrus-quarkus-examples](https://github.com/citrusframework/citrus-quarkus-examples) repository on GitHub.
 

@@ -82,7 +82,7 @@ Here is what each module brings to the table:
 
 # Why not Quarkus dev services?
 
-If you have read the [event-driven Kafka sample](/samples/quarkus-event-driven-kafka/index.md) on this site, you might wonder why we are not relying on Quarkus Kafka dev services to start the broker. Dev services are great when your application uses SmallRye Reactive Messaging, because Quarkus knows exactly how to wire the broker connection to the messaging channels.
+If you have read the [event-driven Kafka sample](https://citrusframework.org/samples/quarkus-event-driven-kafka/index.md) on this site, you might wonder why we are not relying on Quarkus Kafka dev services to start the broker. Dev services are great when your application uses SmallRye Reactive Messaging, because Quarkus knows exactly how to wire the broker connection to the messaging channels.
 
 But when your application uses Apache Camel’s native Kafka component, the situation is different. Camel manages its own Kafka consumer and producer configuration through the Camel Kafka component, and Quarkus dev services may not automatically configure that connection. You need a way to start a Kafka broker and share its address between the Quarkus application, the Camel component, and the Citrus test endpoints.
 
@@ -276,7 +276,7 @@ This example covers the fundamentals, but Citrus has much more to offer for Apac
 -   **JSON validation**: Add the `citrus-validation-json` module and Citrus will compare received JSON payloads field by field, supporting ignore patterns, validation matchers, and flexible element ordering.
 -   **Complex Camel patterns**: Test content-based routing, message filters, aggregation, and error handling. Citrus can simulate multiple input and output topics to cover multi-step integration scenarios.
 -   **Error scenarios**: Test what happens when the application receives malformed input or when downstream services are unavailable. Citrus gives you full control over the messages you send, making negative testing straightforward.
--   **Dev services comparison**: If your Quarkus application uses SmallRye Reactive Messaging instead of Camel’s native Kafka component, Quarkus dev services can handle broker provisioning automatically. The [event-driven Kafka sample](/samples/quarkus-event-driven-kafka/index.md) on this site demonstrates that approach. Choose `@KafkaContainerSupport` when you need explicit control over the broker or when dev services do not apply.
+-   **Dev services comparison**: If your Quarkus application uses SmallRye Reactive Messaging instead of Camel’s native Kafka component, Quarkus dev services can handle broker provisioning automatically. The [event-driven Kafka sample](https://citrusframework.org/samples/quarkus-event-driven-kafka/index.md) on this site demonstrates that approach. Choose `@KafkaContainerSupport` when you need explicit control over the broker or when dev services do not apply.
 
 To explore the full example project including the source code, head over to the [citrus-quarkus-examples](https://github.com/citrusframework/citrus-quarkus-examples) repository on GitHub.
 

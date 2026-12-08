@@ -12,7 +12,7 @@ By the end you will have a recipe for testing any protocol bridge where Camel me
 
 # The application under test
 
-The example application exposes a FruitService REST API that delegates to a SOAP backend. Three HTTP operations map to three SOAP operations on the same FruitService WSDL contract used in the [CXF SOAP server](/samples/camel-quarkus-cxf-soap/index.md) and [CXF SOAP client](/samples/camel-quarkus-cxf-soap-client/index.md) samples:
+The example application exposes a FruitService REST API that delegates to a SOAP backend. Three HTTP operations map to three SOAP operations on the same FruitService WSDL contract used in the [CXF SOAP server](https://citrusframework.org/samples/camel-quarkus-cxf-soap/index.md) and [CXF SOAP client](https://citrusframework.org/samples/camel-quarkus-cxf-soap-client/index.md) samples:
 
 ```
 GET    /fruits  -->  direct:listFruits  -->  CXF client  -->  SOAP listFruits
@@ -482,9 +482,9 @@ This example covers the core bridge testing pattern. Here are several directions
 -   **Response validation**: Add `http().client(fruitRestClient).receive()` steps to validate the JSON response body after each SOAP response — verify that the JSON structure matches what your REST consumers expect.
 -   **Content-Type negotiation**: Test what happens when the REST client sends XML instead of JSON, or requests XML responses via the `Accept` header.
 -   **Error code mapping**: Extend the `processSoapFault` method to map different SOAP fault codes to different HTTP status codes (400 for client faults, 503 for service unavailable) and test each mapping.
--   **SOAP-only testing**: If you need to test the SOAP backend in isolation (without the REST facade), the [CXF SOAP client sample](/samples/camel-quarkus-cxf-soap-client/index.md) demonstrates direct route triggering with `camel().send()`.
--   **Server-side SOAP testing**: If your application exposes a SOAP service rather than consuming one, the [CXF SOAP server sample](/samples/camel-quarkus-cxf-soap/index.md) demonstrates Citrus as a SOAP client.
--   **OpenAPI-driven REST testing**: If your REST API has an OpenAPI specification, the [OpenAPI contract testing sample](/samples/camel-quarkus-openapi-server/index.md) demonstrates specification-driven testing.
+-   **SOAP-only testing**: If you need to test the SOAP backend in isolation (without the REST facade), the [CXF SOAP client sample](https://citrusframework.org/samples/camel-quarkus-cxf-soap-client/index.md) demonstrates direct route triggering with `camel().send()`.
+-   **Server-side SOAP testing**: If your application exposes a SOAP service rather than consuming one, the [CXF SOAP server sample](https://citrusframework.org/samples/camel-quarkus-cxf-soap/index.md) demonstrates Citrus as a SOAP client.
+-   **OpenAPI-driven REST testing**: If your REST API has an OpenAPI specification, the [OpenAPI contract testing sample](https://citrusframework.org/samples/camel-quarkus-openapi-server/index.md) demonstrates specification-driven testing.
 
 To explore the full example project including both test classes and the WSDL contract, head over to the [citrus-quarkus-examples](https://github.com/citrusframework/citrus-quarkus-examples) repository on GitHub.
 

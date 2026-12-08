@@ -248,7 +248,7 @@ Under 40 lines of code for a complete integration test that provisions a real JM
 
 # Camel JMS vs plain Quarkus JMS
 
-If you have read the [event-driven JMS sample](/samples/quarkus-event-driven-jms/index.md) on this site, you will notice that the Citrus test structure is almost identical. The connection factory sharing, endpoint configuration, and test actions are the same. The difference is in the application code.
+If you have read the [event-driven JMS sample](https://citrusframework.org/samples/quarkus-event-driven-jms/index.md) on this site, you will notice that the Citrus test structure is almost identical. The connection factory sharing, endpoint configuration, and test actions are the same. The difference is in the application code.
 
 The plain Quarkus approach uses three separate classes — a JMS consumer, a reactive messaging processor, and a JMS producer — to bridge JMS queues with SmallRye Reactive Messaging channels. The Apache Camel approach replaces all of that with a single three-line route. Camel handles the JMS consumption, transformation, and production natively, removing the need for manual message bridging.
 
@@ -262,7 +262,7 @@ This example covers the fundamentals, but Citrus has much more to offer for Apac
 -   **JSON validation**: Add the `citrus-validation-json` module and Citrus will compare received JSON payloads field by field, supporting ignore patterns, validation matchers, and flexible element ordering.
 -   **Complex Camel patterns**: Test content-based routing, message filters, aggregation, and error handling. Citrus can simulate multiple input and output queues to cover multi-step integration scenarios.
 -   **Error scenarios**: Test what happens when the application receives malformed input or when downstream services are unavailable. Citrus gives you full control over the messages you send, making negative testing straightforward.
--   **Kafka comparison**: If your Camel route uses Kafka instead of JMS, the [Camel Kafka sample](/samples/camel-quarkus-kafka/index.md) on this site demonstrates the equivalent setup with `@KafkaContainerSupport` for broker provisioning. The test actions stay the same — only the endpoint configuration changes.
+-   **Kafka comparison**: If your Camel route uses Kafka instead of JMS, the [Camel Kafka sample](https://citrusframework.org/samples/camel-quarkus-kafka/index.md) on this site demonstrates the equivalent setup with `@KafkaContainerSupport` for broker provisioning. The test actions stay the same — only the endpoint configuration changes.
 
 To explore the full example project including the source code, head over to the [citrus-quarkus-examples](https://github.com/citrusframework/citrus-quarkus-examples) repository on GitHub.
 

@@ -8,7 +8,7 @@ Consider an order fulfillment system with three regional fulfillment centers —
 
 In a pure Kafka architecture, consumer group partition assignment handles load distribution automatically. But not every downstream endpoint is Kafka. When the targets are HTTP services, in-process handlers, or `direct:` routes within the same application, you need explicit load balancing at the routing level.
 
-The [Load Balancer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageDispatcher.md) pattern, rooted in the messaging patterns described by Hohpe and Woolf, distributes messages across a set of processing endpoints using a strategy — round-robin, random, sticky, failover, or custom. [Apache Camel](https://camel.apache.org) implements this with the `loadBalance()` EIP, which wraps multiple `to()` endpoints and selects one per message according to the chosen strategy.
+The [Load Balancer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageDispatcher.html) pattern, rooted in the messaging patterns described by Hohpe and Woolf, distributes messages across a set of processing endpoints using a strategy — round-robin, random, sticky, failover, or custom. [Apache Camel](https://camel.apache.org) implements this with the `loadBalance()` EIP, which wraps multiple `to()` endpoints and selects one per message according to the chosen strategy.
 
 Testing a load balancer is unlike testing a content-based router or a message filter. With those patterns, a single message goes to a single deterministic destination. With a load balancer, you need to send _multiple_ messages and then verify that _each_ downstream processor received at least some of them. The test must prove distribution happened — that all three fulfillment centers participated, not just one.
 
@@ -210,7 +210,7 @@ The `resetRouteStats` call in the `given` phase zeroes out exchange counters bef
 
 If any of the four assertions fail — for example, if a bug in the route configuration accidentally sent all three messages to East — the test catches it immediately.
 
-For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](/samples/camel-eip/index.md) overview page.
+For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](https://citrusframework.org/samples/camel-eip/index.md) overview page.
 
 # Key takeaways
 

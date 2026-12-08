@@ -4,13 +4,13 @@
 
 Production Knative deployments almost always secure broker communication with TLS. Event sources connect over HTTPS, present client certificates, and validate the broker’s identity through a trust chain. This is standard practice for any system that handles sensitive data, but it introduces a testing challenge: how do you verify that your event source correctly negotiates TLS, sends valid CloudEvents over an encrypted channel, and handles the SSL handshake — all without deploying to a Kubernetes cluster?
 
-This post extends the [Knative eventing sample](/samples/camel-quarkus-knative/index.md) with full TLS/SSL support. You will test an Apache Camel Knative event source that delivers CloudEvents to an HTTPS-secured broker, using [Citrus](https://citrusframework.org) as a local SSL-enabled Knative broker and LocalStack for S3 emulation. The Camel route itself does not change at all — the SSL wiring lives entirely in configuration and a CDI bean, and Citrus validates the encrypted communication transparently.
+This post extends the [Knative eventing sample](https://citrusframework.org/samples/camel-quarkus-knative/index.md) with full TLS/SSL support. You will test an Apache Camel Knative event source that delivers CloudEvents to an HTTPS-secured broker, using [Citrus](https://citrusframework.org) as a local SSL-enabled Knative broker and LocalStack for S3 emulation. The Camel route itself does not change at all — the SSL wiring lives entirely in configuration and a CDI bean, and Citrus validates the encrypted communication transparently.
 
 By the end you will have a recipe for testing TLS-secured Knative eventing locally, with mutual TLS between Camel and the broker, zero cloud infrastructure, and full CloudEvent attribute validation.
 
 # The application under test
 
-The application is the same Knative event source from the [plain Knative sample](/samples/camel-quarkus-knative/index.md): it polls an S3 bucket for new files, transforms each file into a CloudEvent, and delivers the event to a Knative broker. The difference is that the broker endpoint is now HTTPS.
+The application is the same Knative event source from the [plain Knative sample](https://citrusframework.org/samples/camel-quarkus-knative/index.md): it polls an S3 bucket for new files, transforms each file into a CloudEvent, and delivers the event to a Knative broker. The difference is that the broker endpoint is now HTTPS.
 
 ```
 Amazon S3 upload --> Camel aws-s3-source Kamelet --> CloudEvent transform --> HTTPS Knative broker
@@ -315,7 +315,7 @@ This example covers TLS with self-signed certificates, but the same pattern appl
 -   **Certificate rotation testing**: Swap the test keystores between test runs to verify that the application handles certificate updates without downtime.
 -   **Mutual TLS enforcement**: Configure the Citrus server to require client certificates and verify that Camel correctly presents them. Remove the client certificate and confirm the handshake fails.
 -   **Mixed transport**: Test a setup where some brokers use HTTPS and others use plain HTTP, verifying that the Knative component applies SSL settings selectively.
--   **Plain HTTP baseline**: Compare with the [non-SSL Knative sample](/samples/camel-quarkus-knative/index.md) to see how the same route works without TLS. The route code is identical — only the configuration differs.
+-   **Plain HTTP baseline**: Compare with the [non-SSL Knative sample](https://citrusframework.org/samples/camel-quarkus-knative/index.md) to see how the same route works without TLS. The route code is identical — only the configuration differs.
 
 To explore the full example project including the source code, head over to the [citrus-quarkus-examples](https://github.com/citrusframework/citrus-quarkus-examples) repository on GitHub.
 

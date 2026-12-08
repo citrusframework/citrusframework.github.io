@@ -6,7 +6,7 @@ This sample uses XHTML validation features to verify HTML response from a web co
 
 ## Objectives
 
-The [todo-list](/samples/todo-app/index.md) sample application provides an index HTML page that displays all todo entries. We can validate the HTML content in Citrus with XPath expressions. Citrus automatically converts the HTML to XHTML so XPath expressions can be evaluated accordingly.
+The [todo-list](https://citrusframework.org/samples/todo-app/index.md) sample application provides an index HTML page that displays all todo entries. We can validate the HTML content in Citrus with XPath expressions. Citrus automatically converts the HTML to XHTML so XPath expressions can be evaluated accordingly.
 
 The sample tests show how to use this feature. First we define a global namespace for XHTML in configuration.
 

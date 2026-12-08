@@ -6,7 +6,7 @@ This sample uses JDBC database connection to verify stored data in SQL query res
 
 ## Objectives
 
-The [todo-list](/samples/todo-app/index.md) sample application stores data to a relational database. This sample shows the usage of database JDBC validation actions in Citrus. We are able to execute SQL statements on a database target. See the [reference guide](https://citrusframework.org/citrus/reference/html#actions-database) database chapter for details.
+The [todo-list](https://citrusframework.org/samples/todo-app/index.md) sample application stores data to a relational database. This sample shows the usage of database JDBC validation actions in Citrus. We are able to execute SQL statements on a database target. See the [reference guide](https://citrusframework.org/citrus/reference/html#actions-database) database chapter for details.
 
 The database source is configured as Spring datasource in the application context **_citrus-context.xml_**.
 

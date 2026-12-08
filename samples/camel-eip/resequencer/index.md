@@ -6,7 +6,7 @@ Messages arrive in order. Or at least, that is the assumption most developers ca
 
 Consider an order processing system that receives shipping instructions from multiple upstream services. Each instruction carries a sequence number — 1 for the first step, 2 for the second, and so on. A downstream fulfillment service expects these instructions in order so it can apply them incrementally. When message 3 arrives before message 1, the fulfillment logic breaks.
 
-The [Resequencer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Resequencer.md) pattern, described by Hohpe and Woolf, solves this by collecting messages in a buffer and re-emitting them in sequence order. [Apache Camel](https://camel.apache.org) implements two variants: a _batch resequencer_ that collects up to N messages (or waits a timeout) and then sorts the batch, and a _stream resequencer_ that emits messages as soon as the next expected sequence number arrives.
+The [Resequencer](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Resequencer.html) pattern, described by Hohpe and Woolf, solves this by collecting messages in a buffer and re-emitting them in sequence order. [Apache Camel](https://camel.apache.org) implements two variants: a _batch resequencer_ that collects up to N messages (or waits a timeout) and then sorts the batch, and a _stream resequencer_ that emits messages as soon as the next expected sequence number arrives.
 
 Testing a resequencer is fundamentally different from testing stateless routing patterns like a content-based router or a message filter. Those patterns make an immediate routing decision per message. A resequencer, by contrast, _holds_ messages — it accumulates a batch, waits for a timeout, and only then produces output. This time-dependent, stateful behavior makes it a compelling candidate for automated integration testing with [Citrus](https://citrusframework.org).
 
@@ -295,7 +295,7 @@ This has two implications for test design:
 
 **2\. Sending fewer messages than the batch size is intentional.** The batch size is 10, but the test sends only 3 messages. This forces the resequencer to rely on the timeout rather than the batch size to flush. It is a deliberate test design choice: it verifies that the timeout mechanism works correctly, which is the more common production scenario (batches rarely fill to capacity under real workloads).
 
-For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](/samples/camel-eip/index.md) overview page.
+For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](https://citrusframework.org/samples/camel-eip/index.md) overview page.
 
 ## Key takeaways
 

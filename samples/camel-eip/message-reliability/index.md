@@ -165,7 +165,7 @@ This polling approach is intentional. A fixed `sleep(5000)` would also work in m
 
 Notice that the DLQ receive uses the same message template as the original send. Because the route configures `useOriginalMessage()`, the DLQ message is the untransformed input — same `order_id`, same `amount`, same `status`. This is both a correctness property of the route and a testing convenience: we can assert the full message body without worrying about intermediate transformations.
 
-For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](/samples/camel-eip/index.md) overview page.
+For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](https://citrusframework.org/samples/camel-eip/index.md) overview page.
 
 # Key takeaways
 

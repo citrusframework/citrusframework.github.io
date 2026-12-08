@@ -233,7 +233,7 @@ This example has no external infrastructure — no containers, no brokers, no ne
 
 # The Aggregator and the Splitter — two sides of the same coin
 
-If you have read the [file processing pipeline sample](/samples/camel-quarkus-file-inbox/index.md) on this site, you will notice that this example is its mirror image. The file inbox sample uses the **Splitter EIP** to break a single file into multiple Kafka messages. This file outbox sample uses the **Aggregator EIP** to combine multiple messages into a single file.
+If you have read the [file processing pipeline sample](https://citrusframework.org/samples/camel-quarkus-file-inbox/index.md) on this site, you will notice that this example is its mirror image. The file inbox sample uses the **Splitter EIP** to break a single file into multiple Kafka messages. This file outbox sample uses the **Aggregator EIP** to combine multiple messages into a single file.
 
 From a testing perspective, the patterns are symmetric:
 
@@ -250,7 +250,7 @@ This example covers the basics of the Aggregator EIP, but there is much more to 
 -   **Correlation expressions**: Replace `constant(true)` with a header-based expression to maintain separate aggregation groups. Test that messages with different correlation keys produce separate output files.
 -   **Custom aggregation strategies**: Try collecting messages into a JSON array, computing a sum, or selecting the best message based on a score. The strategy defines the merge logic; the test validates the result.
 -   **File append mode**: Add `.fileExist("Append")` to the file endpoint to accumulate across multiple aggregation cycles instead of overwriting.
--   **Messaging transports**: If your aggregation route consumes from Kafka or JMS instead of a direct endpoint, the [Camel Kafka sample](/samples/camel-quarkus-kafka/index.md) and [Camel JMS sample](/samples/camel-quarkus-jms/index.md) on this site demonstrate how to set up broker infrastructure for testing.
+-   **Messaging transports**: If your aggregation route consumes from Kafka or JMS instead of a direct endpoint, the [Camel Kafka sample](https://citrusframework.org/samples/camel-quarkus-kafka/index.md) and [Camel JMS sample](https://citrusframework.org/samples/camel-quarkus-jms/index.md) on this site demonstrate how to set up broker infrastructure for testing.
 
 To explore the full example project including the source code, head over to the [citrus-quarkus-examples](https://github.com/citrusframework/citrus-quarkus-examples) repository on GitHub.
 

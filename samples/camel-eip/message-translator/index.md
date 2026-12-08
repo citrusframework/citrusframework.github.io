@@ -6,7 +6,7 @@ Sometimes messages arrive in the format the receiver does not expect. An externa
 
 This mismatch is not a bug. It is the natural consequence of independent systems evolving on their own schedules with their own domain models. No two teams name things the same way, and no integration standard has ever changed that.
 
-The [Message Translator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageTranslator.md) pattern, described by Hohpe and Woolf, solves this by inserting a transformation step between the source and the target. The translator reads the incoming message, maps its fields to the expected format, and produces a new message that the downstream consumer understands. It is the most common transformation pattern — almost every integration involves at least one translation.
+The [Message Translator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageTranslator.html) pattern, described by Hohpe and Woolf, solves this by inserting a transformation step between the source and the target. The translator reads the incoming message, maps its fields to the expected format, and produces a new message that the downstream consumer understands. It is the most common transformation pattern — almost every integration involves at least one translation.
 
 [Apache Camel](https://camel.apache.org) implements message translation through several mechanisms: `marshal()`/`unmarshal()` for format conversion (XML to JSON, CSV to Avro), `process()` blocks for schema mapping with business logic, and declarative tools like JOLT for JSON-to-JSON transformation.
 
@@ -238,7 +238,7 @@ This single test verifies the complete translation pipeline:
 
 A unit test with mocked Kafka endpoints could verify the `process()` block in isolation. But it would not catch issues in serialization configuration, Kafka consumer group behavior, or the interaction between `unmarshal().json()` and the downstream `marshal().json()`. The integration test catches all of these.
 
-For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](/samples/camel-eip/index.md) overview page.
+For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](https://citrusframework.org/samples/camel-eip/index.md) overview page.
 
 ## Key takeaways
 

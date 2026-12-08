@@ -284,7 +284,7 @@ Under 50 lines of code for a complete integration test that sends a message to a
 
 # JMS vs Kafka — same pattern, different transport
 
-If you have read the [Kafka event-driven sample](/samples/quarkus-event-driven-kafka/index.md) on this site, the structure of this test will look very familiar. And that is by design. Citrus abstracts the messaging transport behind its endpoint model, so switching from Kafka to JMS is mostly a matter of swapping endpoint types and adjusting how the broker connection is shared.
+If you have read the [Kafka event-driven sample](https://citrusframework.org/samples/quarkus-event-driven-kafka/index.md) on this site, the structure of this test will look very familiar. And that is by design. Citrus abstracts the messaging transport behind its endpoint model, so switching from Kafka to JMS is mostly a matter of swapping endpoint types and adjusting how the broker connection is shared.
 
 With Kafka, Citrus picks up the `kafka.bootstrap.servers` property that Quarkus dev services publishes. With JMS, you share the `ConnectionFactory` object through `@BindToRegistry`. The test actions — `send()`, `receive()`, the Gherkin-style runner — stay exactly the same regardless of which transport you use.
 
@@ -298,7 +298,7 @@ This example covers the fundamentals, but Citrus has much more to offer for JMS 
 -   **JSON validation**: Add the `citrus-validation-json` module and Citrus will compare received JSON payloads field by field, supporting ignore patterns, validation matchers, and flexible element ordering.
 -   **Multiple queues and complex flows**: Real applications often consume from several queues and produce to several others. You can define as many endpoints as you need and orchestrate multi-step test scenarios.
 -   **Error scenarios**: Test what happens when the application receives malformed input or when downstream services are unavailable. Citrus gives you full control over the messages you send, making negative testing straightforward.
--   **Endpoint configuration classes**: When your test suite grows, you can extract endpoint definitions into shared `@CitrusConfiguration` classes and reuse them across multiple tests. The [Quarkus sample](/samples/quarkus/index.md) on this site demonstrates this pattern in detail.
+-   **Endpoint configuration classes**: When your test suite grows, you can extract endpoint definitions into shared `@CitrusConfiguration` classes and reuse them across multiple tests. The [Quarkus sample](https://citrusframework.org/samples/quarkus/index.md) on this site demonstrates this pattern in detail.
 
 To explore the full example project including the source code, head over to the [citrus-quarkus-examples](https://github.com/citrusframework/citrus-quarkus-examples) repository on GitHub.
 

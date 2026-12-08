@@ -4,7 +4,7 @@
 
 Enterprise systems rarely run on a single messaging platform. One team standardizes on Apache Kafka for its event streams, while a partner organization publishes orders through Apache Pulsar. An acquired company may send events via RabbitMQ. Another subsystem might still use JMS queues. In each case, messages produced on one messaging system need to flow into another — reliably, transparently, and without forcing either side to change its infrastructure.
 
-This is the [Messaging Bridge](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingBridge.md) pattern, described in _Enterprise Integration Patterns_ by Hohpe and Woolf. A Messaging Bridge connects two messaging systems so that messages available on one are also available on the other. It differs from a Channel Adapter, which connects a non-messaging application (like a REST API or a database) to a messaging system. A bridge connects two systems that are _both_ messaging-aware, translating between their protocols, header formats, and delivery guarantees.
+This is the [Messaging Bridge](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessagingBridge.html) pattern, described in _Enterprise Integration Patterns_ by Hohpe and Woolf. A Messaging Bridge connects two messaging systems so that messages available on one are also available on the other. It differs from a Channel Adapter, which connects a non-messaging application (like a REST API or a database) to a messaging system. A bridge connects two systems that are _both_ messaging-aware, translating between their protocols, header formats, and delivery guarantees.
 
 [Apache Camel](https://camel.apache.org) makes implementing a Messaging Bridge deceptively simple — a single route with a messaging `from()` and a messaging `to()`. But the simplicity of the implementation belies the complexity of testing it. A bridge test must send a message into one messaging system, wait for it to traverse the bridge, and then verify it appears on the other messaging system — with both brokers running simultaneously, each with its own protocol and client libraries.
 
@@ -295,7 +295,7 @@ The Pulsar-to-Kafka test sends an order to the Pulsar topic with `fork: true` an
 
 The Kafka-to-Pulsar test creates fresh variables (a new order ID with status `shipped`), sends to the Kafka topic, and verifies the bridge log output for the reverse direction. Notice that the YAML test uses `camel:jbang:verify` on the log output rather than consuming from the Pulsar output topic — this avoids the complexity of setting up a Pulsar consumer subscription in the test itself while still confirming the bridge processed the message end-to-end.
 
-For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](/samples/camel-eip/index.md) overview page.
+For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](https://citrusframework.org/samples/camel-eip/index.md) overview page.
 
 # Key takeaways
 

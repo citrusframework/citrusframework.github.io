@@ -1,0 +1,381 @@
+<!DOCTYPE HTML>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <title>Citrus Framework</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="generator" content="Citrus 5.2.1">
+  <meta name="description" content="Citrus Framework Website"/>
+  <meta name="author" content="ConSol Software GmbH"/>
+  <link type="application/atom+xml" rel="alternate" href="https://citrusframework.org/feed.xml" title="Citrus Integration Tests" />
+  <link rel="alternate" type="application/atom+xml" title="Recent commits to Citrus main branch" href="https://github.com/citrusframework/citrus/commits/main.atom">
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Lato:300,300italic,400,400italic,700,700italic,900">
+  <link rel="stylesheet" href="/css/screen.css">
+  <link rel="stylesheet" href="/css/tabbed.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/styles/atom-one-light.min.css">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <!--[if lt IE 9]>
+  <script src="/js/html5shiv.min.js"></script>
+  <script src="/js/respond.min.js"></script>
+  <![endif]-->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/zepto/1.2.0/zepto.min.js"></script>
+  <script src="/js/tabbed.js"></script>
+</head>
+
+
+<body class="wrap">
+  <header role="banner">
+  <nav class="mobile-nav show-on-mobiles">
+    <ul>
+  <li class="hide-on-mobiles">
+    <img src="/img/brand-logo.png" alt="Citrus"><span class="brand">Citrus</span>
+  </li>
+  <li class="">
+    <a href="/"><i class="fa fa-home"></i></a>
+  </li>
+  <li class="">
+    <a href="/projects/">Projects</a>
+  </li>
+  <li class="">
+    <a href="/quickstart/">Quickstart</a>
+  </li>
+  <li class="">
+    <a href="/endpoints/">Endpoints</a>
+  </li>
+  <li class="">
+    <a href="/runtimes/">Runtimes</a>
+  </li>
+  <li class="">
+    <a href="/docs/documentation/">Doc<span class="hide-on-mobiles">umentation</span><span class="show-on-mobiles">s</span></a>
+  </li>
+  <li class="">
+    <a href="/samples/">Samples</a>
+  </li>
+  <li class="">
+    <a href="/news/">News<span class="hide-on-mobiles"> &amp; Blog</span></a>
+  </li>
+  <li class="hide-on-mobiles">
+    <a href="https://github.com/citrusframework/citrus" target="_blank"><i class="fa fa-github"></i>&nbsp;&nbsp;GitHub</a>
+  </li>
+  <li class="">
+    <a href="/help/"><i class="fa fa-help"></i></a>
+  </li>
+</ul>
+
+  </nav>
+  <div class="grid">
+    <nav class="main-nav whole hide-on-mobiles">
+      <ul>
+  <li class="hide-on-mobiles">
+    <img src="/img/brand-logo.png" alt="Citrus"><span class="brand">Citrus</span>
+  </li>
+  <li class="">
+    <a href="/"><i class="fa fa-home"></i></a>
+  </li>
+  <li class="">
+    <a href="/projects/">Projects</a>
+  </li>
+  <li class="">
+    <a href="/quickstart/">Quickstart</a>
+  </li>
+  <li class="">
+    <a href="/endpoints/">Endpoints</a>
+  </li>
+  <li class="">
+    <a href="/runtimes/">Runtimes</a>
+  </li>
+  <li class="">
+    <a href="/docs/documentation/">Doc<span class="hide-on-mobiles">umentation</span><span class="show-on-mobiles">s</span></a>
+  </li>
+  <li class="">
+    <a href="/samples/">Samples</a>
+  </li>
+  <li class="">
+    <a href="/news/">News<span class="hide-on-mobiles"> &amp; Blog</span></a>
+  </li>
+  <li class="hide-on-mobiles">
+    <a href="https://github.com/citrusframework/citrus" target="_blank"><i class="fa fa-github"></i>&nbsp;&nbsp;GitHub</a>
+  </li>
+  <li class="">
+    <a href="/help/"><i class="fa fa-help"></i></a>
+  </li>
+</ul>
+
+    </nav>
+  </div>
+</header>
+
+
+  <section class="standalone">
+  <div class="grid">
+
+    <div class="unit whole">
+      <article>
+        <h1>XML DSL</h1>
+        <section class="intro">
+    <div class="post-content">
+        <p>Write Citrus tests in XML with full XSD schema support. The XML DSL provides schema validation
+            and auto-completion in any XML editor. Module: <code>citrus-xml</code>.</p>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Schema declaration</h2>
+
+            <p>Add the namespace and schema location to the root <code>&lt;test&gt;</code> element for editor validation:</p>
+
+            <div class="listingblock">
+                <div class="title">Schema declaration</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml"><span class="hljs-tag">&lt;<span class="hljs-name">test</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"MyTest"</span>
+      <span class="hljs-attr">xmlns</span>=<span class="hljs-string">"http://citrusframework.org/schema/xml/testcase"</span>
+      <span class="hljs-attr">xmlns:xsi</span>=<span class="hljs-string">"http://www.w3.org/2001/XMLSchema-instance"</span>
+      <span class="hljs-attr">xsi:schemaLocation</span>=<span class="hljs-string">"http://citrusframework.org/schema/xml/testcase
+        http://citrusframework.org/schema/xml/testcase/citrus-testcase.xsd"</span>&gt;</span>
+  ...
+<span class="hljs-tag">&lt;/<span class="hljs-name">test</span>&gt;</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Hello World</h2>
+
+            <div class="listingblock">
+                <div class="title">hello-world.citrus.it.xml</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml"><span class="hljs-tag">&lt;<span class="hljs-name">test</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"HelloWorldTest"</span> <span class="hljs-attr">xmlns</span>=<span class="hljs-string">"http://citrusframework.org/schema/xml/testcase"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">variables</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">variable</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"user"</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"Citrus"</span>/&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">variables</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">actions</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">echo</span> <span class="hljs-attr">message</span>=<span class="hljs-string">"Hello from ${user}!"</span>/&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">actions</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">test</span>&gt;</span></code></pre>
+                </div>
+            </div>
+
+            <h2>Send and receive via a direct endpoint</h2>
+
+            <div class="listingblock">
+                <div class="title">direct-message.citrus.it.xml</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml"><span class="hljs-tag">&lt;<span class="hljs-name">test</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"DirectMessageTest"</span>
+      <span class="hljs-attr">xmlns</span>=<span class="hljs-string">"http://citrusframework.org/schema/xml/testcase"</span>
+      <span class="hljs-attr">xmlns:xsi</span>=<span class="hljs-string">"http://www.w3.org/2001/XMLSchema-instance"</span>
+      <span class="hljs-attr">xsi:schemaLocation</span>=<span class="hljs-string">"http://citrusframework.org/schema/xml/testcase
+        http://citrusframework.org/schema/xml/testcase/citrus-testcase.xsd"</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">endpoints</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">endpoint</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"direct"</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"greetings"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">properties</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">property</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"queueName"</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"greetings"</span>/&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">properties</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">endpoint</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">endpoints</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">actions</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">send</span> <span class="hljs-attr">endpoint</span>=<span class="hljs-string">"greetings"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">message</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">data</span>&gt;</span>Hello from Citrus!<span class="hljs-tag">&lt;/<span class="hljs-name">data</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">message</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">send</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">receive</span> <span class="hljs-attr">endpoint</span>=<span class="hljs-string">"greetings"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">message</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">data</span>&gt;</span>Hello from Citrus!<span class="hljs-tag">&lt;/<span class="hljs-name">data</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">message</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">receive</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">actions</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">test</span>&gt;</span></code></pre>
+                </div>
+            </div>
+
+            <h2>HTTP GET request with JSON response validation</h2>
+
+            <div class="listingblock">
+                <div class="title">http-get-json.citrus.it.xml</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml"><span class="hljs-tag">&lt;<span class="hljs-name">test</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"HttpGetJsonTest"</span>
+      <span class="hljs-attr">xmlns</span>=<span class="hljs-string">"http://citrusframework.org/schema/xml/testcase"</span>
+      <span class="hljs-attr">xmlns:xsi</span>=<span class="hljs-string">"http://www.w3.org/2001/XMLSchema-instance"</span>
+      <span class="hljs-attr">xsi:schemaLocation</span>=<span class="hljs-string">"http://citrusframework.org/schema/xml/testcase
+        http://citrusframework.org/schema/xml/testcase/citrus-testcase.xsd"</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">endpoints</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">endpoint</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"http"</span> <span class="hljs-attr">subtype</span>=<span class="hljs-string">"client"</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"httpClient"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">properties</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">property</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"requestUrl"</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"http://localhost:8080/test"</span>/&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">properties</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">endpoint</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">endpoints</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">actions</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">http</span> <span class="hljs-attr">client</span>=<span class="hljs-string">"httpClient"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">send-request</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">GET</span>/&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">send-request</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">http</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">http</span> <span class="hljs-attr">client</span>=<span class="hljs-string">"httpClient"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">receive-response</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">response</span> <span class="hljs-attr">status</span>=<span class="hljs-string">"200"</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">data</span>&gt;</span>{"message": "Hello World!"}<span class="hljs-tag">&lt;/<span class="hljs-name">data</span>&gt;</span>
+          <span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">response</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">receive-response</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">http</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">actions</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">test</span>&gt;</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Running with JBang</h2>
+
+            <div class="right">
+                <a href="/samples/jbang/">
+                    <img src="/img/icons/jbang.png" style="width: 1em;height: 1em;" alt="">&nbsp;JBang support
+                </a>
+            </div>
+
+            <p>The easiest way to run a Citrus test is to use the Citrus JBang CLI tooling.
+                This requires no project setup and no dependency management because everything is handled by JBang out of the box.</p>
+
+            <div class="listingblock">
+                <div class="title">Run with JBang</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-shell hljs" data-lang="shell">jbang citrus@citrusframework/citrus run hello-world.citrus.it.xml</code></pre>
+                </div>
+            </div>
+
+            <p><strong>TIP:</strong> You can install Citrus as a JBang app on your machine. This makes using the Citrus CLI even more comfortable because you can just call <code>citrus run</code> for instance.</p>
+
+            <div class="listingblock">
+                <div class="title">Install Citrus JBang app</div>
+                <div class="content">
+                <pre class="highlightjs highlight"><code class="language-shell hljs" data-lang="shell">jbang trust add https://github.com/citrusframework/citrus/
+jbang app install citrus@citrusframework/citrus</code></pre>
+                </div>
+            </div>
+
+            <p><strong>TIP:</strong> The <code>init</code>> command creates a sample test in the chosen language for you.</p>
+
+            <div class="listingblock">
+                <div class="title">Init and run test</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-shell hljs" data-lang="shell">citrus init hello-world.citrus.it.xml</code></pre>
+                </div>
+            </div>
+            <br/>
+            <div class="listingblock">
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-shell hljs" data-lang="shell">citrus run hello-world.citrus.it.xml</code></pre>
+                </div>
+            </div>
+
+            <p>The Citrus JBang support is fantastic to do fast prototyping.
+                You just focus on writing the Citrus test code with fast and easy test execution via JBang.
+                Once you are happy with the test you may want to move on to use one of the supported runtimes in Citrus
+                in order to integrate the test into your project build lifecycle (e.g. via Maven and JUnit).</p>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Further reading</h2>
+
+            <ul>
+                <li><a href="/citrus/reference/html/">Reference documentation</a></li>
+                <li><a href="/endpoints/catalog/">Endpoint catalog</a></li>
+                <li><a href="/dsl/">All supported DSLs</a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<div class="post-content">
+    <p>Are you missing something? Please reach out and get involved!</p>
+</div>
+
+      </article>
+    </div>
+
+    <div class="clear"></div>
+
+  </div>
+</section>
+
+
+  <footer role="contentinfo">
+  <div class="grid">
+    <div class="unit one-third center-on-mobiles">
+      <p>Citrus is open source and licensed under <br><a href="https://www.apache.org/licenses/LICENSE-2.0.html">Apache&nbsp;License&nbsp;2.0</a>.</p>
+      <p>This website is licensed under <br><a href="https://github.com/citrusframework/citrus/blob/master/LICENSE">MIT&nbsp;License</a>.</p>
+      <br/>
+      <p>&copy;&nbsp;2026 ConSol Software GmbH</p>
+    </div>
+    <div class="unit one-third align-center center-on-mobiles">
+      <p>
+        <img src="/img/bmi_logo_eng.png" alt="Federal Ministry for Economic Affairs and Energy">
+      </p>
+    </div>
+    <div class="unit one-third align-right center-on-mobiles">
+      <p>
+        Hosted by<br>
+        <a href="http://www.consol.de">
+          <img src="/img/sponsor-logo.png" alt="ConSol">
+        </a>
+      </p>
+      <p>&nbsp;</p>
+      <br/>
+      <br/>
+      <p>
+        <a href="http://www.consol.com/legal-notice/">Legal notice</a> | <a href="https://www.consol.com/data-privacy/">Data privacy</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+  <script>
+  var anchorForId = function (id) {
+    var anchor = document.createElement("a");
+    anchor.className = "header-link";
+    anchor.href      = "#" + id;
+    anchor.innerHTML = "<span class=\"sr-only\">Permalink</span><i class=\"fa fa-link\"></i>";
+    anchor.title = "Permalink";
+    return anchor;
+  };
+
+  var linkifyAnchors = function (level, containingElement) {
+    var headers = containingElement.getElementsByTagName("h" + level);
+    for (var h = 0; h < headers.length; h++) {
+      var header = headers[h];
+
+      if (typeof header.id !== "undefined" && header.id !== "") {
+        header.appendChild(anchorForId(header.id));
+      }
+    }
+  };
+
+  document.onreadystatechange = function () {
+    if (this.readyState === "complete") {
+      var contentBlock = document.getElementsByClassName("docs")[0] || document.getElementsByClassName("samples")[0] || document.getElementsByClassName("news")[0];
+      if (!contentBlock) {
+        return;
+      }
+      for (var level = 1; level <= 6; level++) {
+        linkifyAnchors(level, contentBlock);
+      }
+    }
+  };
+</script>
+
+
+</body>
+</html>

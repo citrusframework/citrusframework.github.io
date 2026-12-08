@@ -128,25 +128,35 @@ void testKafkaMessaging(@CitrusResource TestCaseRunner t) {
 }
 ```
 
-### XML DSL — HTTP request/response
+### XML DSL — HTTP GET with JSON response
 
 ```xml
-<test name="HttpRequestTest" xmlns="http://citrusframework.org/schema/tests">
+<test name="HttpGetJsonTest" xmlns="http://citrusframework.org/schema/xml/testcase"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://citrusframework.org/schema/xml/testcase
+        http://citrusframework.org/schema/xml/testcase/citrus-testcase.xsd">
+  <endpoints>
+    <endpoint type="http" subtype="client" name="httpClient">
+      <properties>
+        <property name="requestUrl" value="http://localhost:8080/test"/>
+      </properties>
+    </endpoint>
+  </endpoints>
   <actions>
-    <send endpoint="httpClient">
-      <message>
-        <body>
-          <![CDATA[{"id": "12345", "item": "Widget"}]]>
-        </body>
-      </message>
-    </send>
-    <receive endpoint="httpClient">
-      <message>
-        <body>
-          <![CDATA[{"status": "created", "id": "12345"}]]>
-        </body>
-      </message>
-    </receive>
+    <http client="httpClient">
+      <send-request>
+        <GET/>
+      </send-request>
+    </http>
+    <http client="httpClient">
+      <receive-response>
+        <response status="200">
+          <body>
+            <data>{"message": "Hello World!"}</data>
+          </body>
+        </response>
+      </receive-response>
+    </http>
   </actions>
 </test>
 ```
@@ -165,15 +175,51 @@ Feature: Order processing
     Then <httpClient> should respond with 200 OK
 ```
 
+## Writing tests in YAML
+
+Every YAML test file should start with the JSON schema line for validation and auto-completion:
+
+```
+# yaml-language-server: $schema=https://citrusframework.org/schema/json/testcase/citrus-testcase.json
+```
+
+A YAML test has a `name`, optional `variables`, and an ordered list of `actions`. Here is an HTTP send/receive example:
+
+```yaml
+# yaml-language-server: $schema=https://citrusframework.org/schema/json/testcase/citrus-testcase.json
+name: HttpGetJsonTest
+actions:
+  - http:
+      client: "httpClient"
+      sendRequest:
+        uri: "http://localhost:8080/test"
+        GET: {}
+  - http:
+      client: "httpClient"
+      receiveResponse:
+        response:
+          status: "200"
+          body:
+            data: '{"message": "Hello World!"}'
+```
+
+### Schema and catalog references
+
+- **Test case JSON schema** (use for YAML validation): [`citrus-testcase.json`](https://citrusframework.org/schema/json/testcase/citrus-testcase.json)
+- **Test action catalog** (all actions with descriptions and property schemas): [`citrus-catalog-aggregate-test-actions.json`](https://citrusframework.org/schema/catalog/5.2.1/citrus-catalog-aggregate-test-actions.json)
+- **Endpoint catalog** (all endpoint types with configuration properties): [`citrus-catalog-aggregate-endpoints.json`](https://citrusframework.org/schema/catalog/5.2.1/citrus-catalog-aggregate-endpoints.json)
+- **MCP server** (tool-based access for AI assistants): [tools/mcp-server](https://github.com/citrusframework/citrus/tree/main/tools/mcp-server)
+- **README "For AI agents"** (more examples and setup instructions): [For AI agents](https://github.com/citrusframework/citrus#for-ai-agents)
+
 ## DSL Support
 
 Citrus supports five domain-specific languages for writing tests. Choose based on your team's preferences and tooling.
 
-- **[Java DSL](https://citrusframework.org/dsl/index.md)** — the most powerful option. Builder pattern API with full IDE support (auto-complete, refactoring, type safety). Runs as JUnit 5 or TestNG tests. Recommended for teams already writing Java.
-- **[YAML DSL](https://citrusframework.org/dsl/index.md)** — pure YAML format. Fits Kubernetes custom resources and Kaoto visual design. Run with the Citrus CLI (`citrus run`), the Camel CLI (`camel test`), or as part of a Maven build. Recommended for AI-assisted development and visual tooling.
-- **[XML DSL](https://citrusframework.org/dsl/index.md)** — full XSD schema support with XML editor validation. Module: `citrus-xml`. Useful for teams with existing XML-based test infrastructure.
-- **[Cucumber/Gherkin](https://citrusframework.org/dsl/index.md)** — BDD-style Given/When/Then syntax with predefined Citrus steps. Module: `citrus-cucumber`. Ideal for teams practicing behavior-driven development.
-- **[Groovy DSL](https://citrusframework.org/dsl/index.md)** — less boilerplate than Java with Groovy syntactical sugar. Module: `citrus-groovy`.
+- **[Java DSL](https://citrusframework.org/dsl/java/index.md)** — the most powerful option. Builder pattern API with full IDE support (auto-complete, refactoring, type safety). Runs as JUnit 5 or TestNG tests. Recommended for teams already writing Java.
+- **[YAML DSL](https://citrusframework.org/dsl/yaml/index.md)** — pure YAML format. Fits Kubernetes custom resources and Kaoto visual design. Run with the Citrus CLI (`citrus run`), the Camel CLI (`camel test`), or as part of a Maven build. Recommended for AI-assisted development and visual tooling.
+- **[XML DSL](https://citrusframework.org/dsl/xml/index.md)** — full XSD schema support with XML editor validation. Module: `citrus-xml`. Useful for teams with existing XML-based test infrastructure.
+- **[Cucumber/Gherkin](https://citrusframework.org/dsl/cucumber/index.md)** — BDD-style Given/When/Then syntax with predefined Citrus steps. Module: `citrus-cucumber`. Ideal for teams practicing behavior-driven development.
+- **[Groovy DSL](https://citrusframework.org/dsl/groovy/index.md)** — less boilerplate than Java with Groovy syntactical sugar. Module: `citrus-groovy`.
 
 The YAML and XML DSLs support the same test actions and endpoints as the Java DSL — same capabilities, different syntax.
 

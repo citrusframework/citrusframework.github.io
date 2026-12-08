@@ -6,7 +6,7 @@ Redis is one of those infrastructure components that adds much value to various 
 
 [Apache Camel](https://camel.apache.org) integrates with Redis natively, and the patterns that Redis enables — Content Enricher with cache-aside, Idempotent Receiver with Redis-backed deduplication, and Competing Consumers with distributed locking — map cleanly to Camel’s route DSL. But integration at the boundary of a live Redis instance is exactly the kind of scenario that a unit test cannot cover. You need a real Redis, real Kafka topics, and an integration test framework that can coordinate both sides of the exchange.
 
-This post walks through three Redis-backed Camel routes and the [Citrus](https://citrusframework.org) integration tests that verify them end-to-end, running identically on both Quarkus and Spring Boot. The test infrastructure follows the same pattern used across all Camel EIP examples — see the [Camel EIP examples](/samples/camel-eip/index.md) overview page for the shared Docker Compose setup, `EipInfraSetup`, `EipTestSupport`, dependencies, and how to run the tests. This example extends the base Compose stack with a Redis service alongside Kafka.
+This post walks through three Redis-backed Camel routes and the [Citrus](https://citrusframework.org) integration tests that verify them end-to-end, running identically on both Quarkus and Spring Boot. The test infrastructure follows the same pattern used across all Camel EIP examples — see the [Camel EIP examples](https://citrusframework.org/samples/camel-eip/index.md) overview page for the shared Docker Compose setup, `EipInfraSetup`, `EipTestSupport`, dependencies, and how to run the tests. This example extends the base Compose stack with a Redis service alongside Kafka.
 
 ## The three patterns
 
@@ -418,7 +418,7 @@ class IdempotentReceiverTest {
 
 **`shouldDropDuplicatePaymentEvent`** re-sends the exact same event body with a different Kafka message key (`PAY-2001-DUP` instead of `PAY-2001` — the Kafka key has no bearing on deduplication, only `event_id` matters). The Redis `SET NX` fails this time because `idempotent:EVT-2001` already exists from the previous test. The route sets `CamelDuplicate: true` and routes the exchange to `direct:handle-duplicate-payment`.
 
-The assertion for the duplicate test is `verifyCompletedExchanges("handle-duplicate-payment", 1, camelContext)`. This polls Camel’s internal route statistics and passes only when the `handle-duplicate-payment` route has completed exactly one exchange. This approach is cleaner than using `expectTimeout()` on the output Kafka topic because it directly measures what the route did rather than waiting for an absence of output. It also avoids adding unnecessary wait time to the test suite. Both `waitForCamelRouteStarted` and `verifyCompletedExchanges` are shared utilities provided by the `EipTestSupport` interface — see the [Camel EIP examples](/samples/camel-eip/index.md) overview page for their implementation.
+The assertion for the duplicate test is `verifyCompletedExchanges("handle-duplicate-payment", 1, camelContext)`. This polls Camel’s internal route statistics and passes only when the `handle-duplicate-payment` route has completed exactly one exchange. This approach is cleaner than using `expectTimeout()` on the output Kafka topic because it directly measures what the route did rather than waiting for an absence of output. It also avoids adding unnecessary wait time to the test suite. Both `waitForCamelRouteStarted` and `verifyCompletedExchanges` are shared utilities provided by the `EipTestSupport` interface — see the [Camel EIP examples](https://citrusframework.org/samples/camel-eip/index.md) overview page for their implementation.
 
 ## Understanding the Redis deduplication approach
 
@@ -508,7 +508,7 @@ The route statistics approach is preferred here because the `handle-duplicate-pa
 
 Because Redis keys expire, the test must run within the key’s TTL window — which is never a problem for 24-hour TTLs. But shorter TTLs in distributed lock tests (30 seconds in the example) can cause intermittent failures if the test takes longer than expected. The distributed lock route uses `autoStartup(enabled)` to disable itself during tests, avoiding uncontrolled timer firings that could compete with a lock held by the test.
 
-For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](/samples/camel-eip/index.md) overview page.
+For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](https://citrusframework.org/samples/camel-eip/index.md) overview page.
 
 ## Key takeaways
 

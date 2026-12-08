@@ -6,7 +6,7 @@ This sample shows how to use dynamic endpoints in Citrus. Read about this featur
 
 ## Objectives
 
-The [todo-list](/samples/todo-app/index.md) sample application provides a REST API for managing todo entries. Usually we would define Http client endpoint components in Citrus configuration in order to connect to the REST API server endpoint.
+The [todo-list](https://citrusframework.org/samples/todo-app/index.md) sample application provides a REST API for managing todo entries. Usually we would define Http client endpoint components in Citrus configuration in order to connect to the REST API server endpoint.
 
 In this sample we use dynamic endpoint uri instead.
 

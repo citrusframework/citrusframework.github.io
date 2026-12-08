@@ -253,7 +253,7 @@ This example covers file processing with ZIP compression and the Splitter EIP, b
 -   **Error handling**: Test what happens when the route encounters an invalid ZIP file or a file with unexpected content. Camel’s error handling and dead-letter channels can be verified with Citrus.
 -   **Multiple files**: Send several ZIP files in sequence and verify that all messages arrive on Kafka in the expected order.
 -   **Aggregator EIP**: The opposite of the Splitter — combine multiple messages back into a single file. Test the round-trip by splitting and re-aggregating.
--   **Messaging comparison**: If your Camel route uses JMS or Kafka input instead of file polling, the [Camel JMS sample](/samples/camel-quarkus-jms/index.md) and [Camel Kafka sample](/samples/camel-quarkus-kafka/index.md) on this site demonstrate the equivalent setup.
+-   **Messaging comparison**: If your Camel route uses JMS or Kafka input instead of file polling, the [Camel JMS sample](https://citrusframework.org/samples/camel-quarkus-jms/index.md) and [Camel Kafka sample](https://citrusframework.org/samples/camel-quarkus-kafka/index.md) on this site demonstrate the equivalent setup.
 
 To explore the full example project including the source code, head over to the [citrus-quarkus-examples](https://github.com/citrusframework/citrus-quarkus-examples) repository on GitHub.
 

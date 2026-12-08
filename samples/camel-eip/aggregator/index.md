@@ -6,7 +6,7 @@ In many of the patterns covered so far — content-based router, splitter, messa
 
 Consider an order processing system where each line item is processed independently — inventory checked, price calculated, warehouse assigned. Eventually, those individual results need to be reassembled into a single order response. The fulfillment service cannot send 50 separate “your item shipped” emails — it needs one email listing all 50 items.
 
-The [Aggregator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.md) pattern, described by Hohpe and Woolf, solves this. It collects related messages by a _correlation key_, combines them using an _aggregation strategy_, and emits the result when a _completion condition_ is met. Three questions define every aggregator: which messages belong together, how are they combined, and when is the aggregation complete.
+The [Aggregator](https://www.enterpriseintegrationpatterns.com/patterns/messaging/Aggregator.html) pattern, described by Hohpe and Woolf, solves this. It collects related messages by a _correlation key_, combines them using an _aggregation strategy_, and emits the result when a _completion condition_ is met. Three questions define every aggregator: which messages belong together, how are they combined, and when is the aggregation complete.
 
 [Apache Camel](https://camel.apache.org) implements this with the `aggregate()` EIP — one of the most powerful and configurable patterns in the framework. Camel’s aggregator manages an internal repository of in-progress aggregations, correlates incoming messages by an expression, delegates combination logic to an `AggregationStrategy`, and flushes completed aggregations based on size, timeout, or a custom predicate.
 
@@ -245,7 +245,7 @@ Let’s walk through the test structure.
 
 Because the test sends exactly three line items (matching the `completionSize(3)` threshold), the aggregator should flush almost immediately after the third message arrives. The retry window is generous to account for Kafka consumer lag and Camel processing time, but in practice the assertion typically succeeds within 2-3 seconds.
 
-For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](/samples/camel-eip/index.md) overview page.
+For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](https://citrusframework.org/samples/camel-eip/index.md) overview page.
 
 ## Persistent aggregation
 

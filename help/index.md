@@ -2,11 +2,11 @@
 
 Need help with Citrus? Try these resources.
 
-### [Documentation](/docs/documentation/index.md)
+### [Documentation](https://citrusframework.org/docs/documentation/index.md)
 
 Our guide to Citrus covering installation, writing, customization, deployment, and more.
 
-### [Samples](/samples/index.md)
+### [Samples](https://citrusframework.org/samples/index.md)
 
 Our samples provide detailed code examples for various test scenarios.
 

@@ -6,7 +6,7 @@ This sample uses Kafka topics in order to place new todo entries in the system u
 
 ## Objectives
 
-The [todo-list](/samples/todo-app/index.md) sample application provides a Kafka inbound topic listener for adding new todo entries. We can send JSON messages in order to create new todo entries that are stored to the in memory storage.
+The [todo-list](https://citrusframework.org/samples/todo-app/index.md) sample application provides a Kafka inbound topic listener for adding new todo entries. We can send JSON messages in order to create new todo entries that are stored to the in memory storage.
 
 The Citrus project needs a Kafka server that is provided as embedded server cluster. The embedded server is a singleton embedded Zookeeper server and a single Kafka server with some test topics provided. The Kafka infrastructure is automatically started with the tests. So the Citrus Kafka producer endpoint just needs to connect to the Kafka server broker.
 
@@ -43,7 +43,7 @@ The Kafka operation is asynchronous so we do not get any response back. Next act
 
 ## Run
 
-**NOTE:** This test depends on the [todo-app](/samples/todo-app/index.md) WAR which must have been installed into your local maven repository using `mvn clean install` beforehand.
+**NOTE:** This test depends on the [todo-app](https://citrusframework.org/samples/todo-app/index.md) WAR which must have been installed into your local maven repository using `mvn clean install` beforehand.
 
 The sample application uses Maven as build tool. So you can compile, package and test the sample with Maven.
 

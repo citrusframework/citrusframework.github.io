@@ -175,11 +175,11 @@ class QuarkusApplicationTest {
 }
 ```
 
-This is the same pattern you see in the [Camel Kafka sample](/samples/camel-quarkus-kafka/index.md) — the listener creates the `s3-events` topic before the application starts.
+This is the same pattern you see in the [Camel Kafka sample](https://citrusframework.org/samples/camel-quarkus-kafka/index.md) — the listener creates the `s3-events` topic before the application starts.
 
 # Uploading files through Camel’s S3 endpoint DSL
 
-The test uses Camel’s `aws2-s3` component to upload a multi-line file to the LocalStack bucket. As with the [MQTT sample](/samples/camel-quarkus-mqtt/index.md), Citrus leverages Camel’s component library for protocols it does not natively support. Instead of building a raw URI string with connection parameters, the test binds the `S3Client` from the LocalStack container into the Camel registry and uses the type-safe `aws2S3()` endpoint DSL:
+The test uses Camel’s `aws2-s3` component to upload a multi-line file to the LocalStack bucket. As with the [MQTT sample](https://citrusframework.org/samples/camel-quarkus-mqtt/index.md), Citrus leverages Camel’s component library for protocols it does not natively support. Instead of building a raw URI string with connection parameters, the test binds the `S3Client` from the LocalStack container into the Camel registry and uses the type-safe `aws2S3()` endpoint DSL:
 
 ```
 runner.given(
@@ -288,7 +288,7 @@ This example covers the fundamentals of S3-to-Kafka testing, but there are sever
 -   **Large files**: Test with files containing hundreds of lines to verify that the Splitter and Kafka producer handle volume correctly.
 -   **Error scenarios**: Upload a file with malformed content and verify that the route handles it gracefully — does it skip bad lines, route them to a dead-letter topic, or log an error?
 -   **Other AWS services**: If your Camel route consumes from SQS or publishes to SNS, apply the same `@LocalStackContainerSupport` pattern with the appropriate `AwsService` enum values.
--   **Simpler pipelines**: If your Camel route uses Kafka without S3, the [Camel Kafka sample](/samples/camel-quarkus-kafka/index.md) demonstrates a simpler setup. For file-based input without cloud storage, the [file processing pipeline sample](/samples/camel-quarkus-file-inbox/index.md) shows local file consumption.
+-   **Simpler pipelines**: If your Camel route uses Kafka without S3, the [Camel Kafka sample](https://citrusframework.org/samples/camel-quarkus-kafka/index.md) demonstrates a simpler setup. For file-based input without cloud storage, the [file processing pipeline sample](https://citrusframework.org/samples/camel-quarkus-file-inbox/index.md) shows local file consumption.
 
 To explore the full example project including the source code, head over to the [citrus-quarkus-examples](https://github.com/citrusframework/citrus-quarkus-examples) repository on GitHub.
 

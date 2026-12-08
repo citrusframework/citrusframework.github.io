@@ -239,7 +239,7 @@ The JMX statistics approach is better when:
 
 In the Pulsar tests above, every route terminates at either a `direct:` endpoint or a log statement — there is no output topic to consume. The JMX approach threads a needle: it validates real end-to-end processing behavior while adapting to routes that do not expose an output endpoint convenient for test consumption.
 
-For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](/samples/camel-eip/index.md) overview page.
+For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](https://citrusframework.org/samples/camel-eip/index.md) overview page.
 
 # Key takeaways
 

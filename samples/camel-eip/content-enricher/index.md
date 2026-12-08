@@ -8,7 +8,7 @@ Imagine an order event that arrives on a Kafka topic. The order carries a produc
 
 You could make the order service look up all required product data before publishing the event. But that couples the order service to the product catalog, adds latency to the order flow, and means every new consumer with different data needs forces a change to the producer. The better approach is to let the consumer enrich the message itself, pulling in the additional data from the source that has it.
 
-The [Content Enricher](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DataEnricher.md) pattern, described by Hohpe and Woolf, solves exactly this problem. It receives a message, looks up supplementary data from an external source — a database, a cache, an API — and merges the result into the original message before passing it along.
+The [Content Enricher](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DataEnricher.html) pattern, described by Hohpe and Woolf, solves exactly this problem. It receives a message, looks up supplementary data from an external source — a database, a cache, an API — and merges the result into the original message before passing it along.
 
 [Apache Camel](https://camel.apache.org) implements this with the `enrich()` EIP, which calls an external resource and combines the response with the original message using an `AggregationStrategy`. The original message and the enrichment response meet inside the strategy, where you decide which fields to keep, add, or overwrite.
 
@@ -441,7 +441,7 @@ This single test exercises a pipeline that spans two Camel routes, two infrastru
 
 A unit test could verify step 5 (the aggregation strategy) in isolation. But steps 1–4 and 6–7 involve real infrastructure — Kafka serialization, Camel’s `enrich()` EIP mechanics, the `direct:` route dispatch, and the Redis connection. The integration test catches misconfiguration at any of these layers.
 
-For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](/samples/camel-eip/index.md) overview page.
+For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](https://citrusframework.org/samples/camel-eip/index.md) overview page.
 
 ## Key takeaways
 

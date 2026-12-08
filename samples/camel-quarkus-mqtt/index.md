@@ -135,7 +135,7 @@ class QuarkusApplicationTest {
 }
 ```
 
-This is the same pattern you see in the [Camel Kafka sample](/samples/camel-quarkus-kafka/index.md) — the listener creates both output topics before the application starts.
+This is the same pattern you see in the [Camel Kafka sample](https://citrusframework.org/samples/camel-quarkus-kafka/index.md) — the listener creates both output topics before the application starts.
 
 ## The MQTT broker
 
@@ -313,7 +313,7 @@ This example covers the fundamentals of multi-protocol testing, but there are se
 -   **JSON validation on Kafka**: Add the `citrus-validation-json` module to validate structured JSON payloads on the Kafka output topics instead of plain strings.
 -   **Error scenarios**: Test what happens when the MQTT message contains invalid JSON or a non-numeric value. Camel’s error handling and dead-letter channels can be verified the same way.
 -   **Additional protocols**: Apply the Citrus-Camel pattern to other protocols — AMQP, FTP, gRPC, or any of Camel’s 300+ components. The approach stays the same regardless of the protocol.
--   **Simpler transports**: If your Camel route uses JMS or Kafka without MQTT, the [Camel JMS sample](/samples/camel-quarkus-jms/index.md) and [Camel Kafka sample](/samples/camel-quarkus-kafka/index.md) on this site demonstrate setups with fewer moving parts.
+-   **Simpler transports**: If your Camel route uses JMS or Kafka without MQTT, the [Camel JMS sample](https://citrusframework.org/samples/camel-quarkus-jms/index.md) and [Camel Kafka sample](https://citrusframework.org/samples/camel-quarkus-kafka/index.md) on this site demonstrate setups with fewer moving parts.
 
 To explore the full example project including the source code, head over to the [citrus-quarkus-examples](https://github.com/citrusframework/citrus-quarkus-examples) repository on GitHub.
 

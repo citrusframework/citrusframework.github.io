@@ -6,7 +6,7 @@ Some of the most dangerous bugs in distributed systems live at the boundary betw
 
 You need both operations to succeed or both to fail. True distributed transactions (XA/two-phase commit) would solve this, but Kafka does not support XA, and even databases that do pay a steep performance penalty. The practical solution is the **Outbox Pattern**: write both the business record and the event into the _same_ database transaction, then publish the event to Kafka asynchronously from the outbox table.
 
-The [Transactional Client](https://www.enterpriseintegrationpatterns.com/patterns/messaging/TransactionalClient.md) pattern described by Hohpe and Woolf captures the broader concept — making messaging operations part of a transaction. The outbox pattern is its most widely adopted implementation.
+The [Transactional Client](https://www.enterpriseintegrationpatterns.com/patterns/messaging/TransactionalClient.html) pattern described by Hohpe and Woolf captures the broader concept — making messaging operations part of a transaction. The outbox pattern is its most widely adopted implementation.
 
 [Apache Camel](https://camel.apache.org) models this with two cooperating routes: a transactional route that writes the payment and the outbox event atomically, and a polling route that reads unpublished events from the outbox table and publishes them to Kafka. The `transacted()` DSL ensures the two SQL inserts share a single database transaction, while the polling route’s `onConsume` query marks each event as published after it has been successfully sent.
 
@@ -378,7 +378,7 @@ Testing the outbox pattern introduces challenges that set it apart from other EI
 
 **Two routes must be running before the test starts.** Unlike most EIP tests that wait for a single route, the outbox test must wait for both `transactional-client` and `outbox-publisher`. Omitting the wait for either route produces different failure modes: a missing transactional route means the Kafka message is never consumed; a missing outbox publisher means the event is written to the database but never published. The separate `waitForCamelRouteStarted` calls for each route make the test’s dependencies explicit.
 
-For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](/samples/camel-eip/index.md) overview page.
+For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](https://citrusframework.org/samples/camel-eip/index.md) overview page.
 
 ## Key takeaways
 

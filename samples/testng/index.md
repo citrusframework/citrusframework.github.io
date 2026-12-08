@@ -6,7 +6,7 @@ This sample demonstrates the TestNG support in Citrus. We write some TestNG Citr
 
 ## Objectives
 
-The [todo-list](/samples/todo-app/index.md) sample application provides a REST API for managing todo entries. Citrus is able to call the API methods as a client in order to validate the Http response messages.
+The [todo-list](https://citrusframework.org/samples/todo-app/index.md) sample application provides a REST API for managing todo entries. Citrus is able to call the API methods as a client in order to validate the Http response messages.
 
 We need a Http client component in the configuration:
 

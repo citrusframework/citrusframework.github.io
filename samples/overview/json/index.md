@@ -8,5 +8,5 @@ See the list of available samples:
 
 | Sample | Description | Sources |
 | --- | --- | --- |
-| [sample-json](/samples/json/index.md) | Shows Json payload validation feature with JsonPath validation | [](https://github.com/citrusframework/citrus-samples/tree/main/validation/json/json) |
-| [sample-databind](/samples/databind/index.md) | Shows JSON object mapping feature when sending and receiving messages | [](https://github.com/citrusframework/citrus-samples/tree/main/validation/json/databind) |
+| [sample-json](https://citrusframework.org/samples/json/index.md) | Shows Json payload validation feature with JsonPath validation | [](https://github.com/citrusframework/citrus-samples/tree/main/validation/json/json) |
+| [sample-databind](https://citrusframework.org/samples/databind/index.md) | Shows JSON object mapping feature when sending and receiving messages | [](https://github.com/citrusframework/citrus-samples/tree/main/validation/json/databind) |

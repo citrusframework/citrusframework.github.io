@@ -4,7 +4,7 @@
 
 As the number of event types flowing through a system grows, a common pattern emerges: a single Kafka topic carries messages of different types — orders placed, orders cancelled, orders refunded — and each type requires different processing logic. You could duplicate a content-based router in every consuming service, but that scatters the routing logic across the codebase and makes it hard to see which types are handled where.
 
-The [Message Dispatcher](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageDispatcher.md) pattern, described by Hohpe and Woolf, centralizes this fan-out. A single consumer reads from a channel and distributes each message to a type-specific handler based on a field in the message body. The dispatcher is the only component that knows about the type-to-handler mapping — the handlers themselves are simple, focused routes that process one event type each.
+The [Message Dispatcher](https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageDispatcher.html) pattern, described by Hohpe and Woolf, centralizes this fan-out. A single consumer reads from a channel and distributes each message to a type-specific handler based on a field in the message body. The dispatcher is the only component that knows about the type-to-handler mapping — the handlers themselves are simple, focused routes that process one event type each.
 
 [Apache Camel](https://camel.apache.org) implements this with `toD()` (dynamic to), which resolves the target endpoint URI at runtime from the message content. Combined with `direct:` routes as handler endpoints, `toD()` creates a clean dispatcher-handler architecture — one Kafka consumer, N handler routes, and a single routing expression that ties them together.
 
@@ -404,7 +404,7 @@ For patterns that produce output on a Kafka topic, the natural Citrus assertion 
 
 This pattern applies to any route that processes messages internally without producing verifiable output on an external channel: logging routes, metric-emitting routes, routes that call internal services, and — as in this case — dispatcher handler routes.
 
-For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](/samples/camel-eip/index.md) overview page.
+For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](https://citrusframework.org/samples/camel-eip/index.md) overview page.
 
 ## Key takeaways
 

@@ -6,7 +6,7 @@ Production integration systems need observability. Every order that flows throug
 
 The naive approach is to add a synchronous `.to("kafka:eip.orders.audit")` step in the middle of the route. But now the main flow waits for the Kafka acknowledgment on the audit topic before continuing. A spike in audit topic latency — or a broker partition reassignment — stalls every order in the pipeline.
 
-The [Wire Tap](https://www.enterpriseintegrationpatterns.com/patterns/messaging/WireTap.md) pattern, described in _Enterprise Integration Patterns_ by Hohpe and Woolf, solves this by sending a _copy_ of the message to a secondary channel without affecting the main flow. The main route continues immediately; the tapped copy processes asynchronously in a separate thread. Think of it as a network packet capture — it observes the traffic without interfering.
+The [Wire Tap](https://www.enterpriseintegrationpatterns.com/patterns/messaging/WireTap.html) pattern, described in _Enterprise Integration Patterns_ by Hohpe and Woolf, solves this by sending a _copy_ of the message to a secondary channel without affecting the main flow. The main route continues immediately; the tapped copy processes asynchronously in a separate thread. Think of it as a network packet capture — it observes the traffic without interfering.
 
 [Apache Camel](https://camel.apache.org) implements this with the `wireTap()` EIP, which sends a shallow copy of the current exchange to another endpoint in a separate thread. The main route does not wait for the tap to complete, and a failure in the tap does not propagate back to the main flow.
 
@@ -253,7 +253,7 @@ The parallel-receive approach is stronger in three ways:
 -   **End-to-end coverage**: consuming from the output Kafka topics proves the entire pipeline works — from Kafka input through Camel routing through JSON serialization to Kafka output. Counter-based assertions only prove the route’s internal processing ran.
 -   **No dependency on Camel internals**: the test uses Kafka topics as its interface, not Camel’s JMX management beans. This makes it portable — the same assertion approach works regardless of whether the route is deployed on Camel, a different integration framework, or a plain Kafka Streams application.
 
-For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](/samples/camel-eip/index.md) overview page.
+For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](https://citrusframework.org/samples/camel-eip/index.md) overview page.
 
 # Key takeaways
 

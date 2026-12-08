@@ -6,7 +6,7 @@ Content-based routers and message filters make a routing decision based on a fix
 
 A standard domestic order passes through validation and carrier assignment. An international order adds a customs classification step. A hazardous-materials order adds a compliance check. An international hazmat order needs both.
 
-You could hard-code every combination into a massive content-based router, but every new order type would require code changes and the route logic would grow increasingly fragile. The [Routing Slip](https://www.enterpriseintegrationpatterns.com/patterns/messaging/RoutingTable.md) pattern, described in _Enterprise Integration Patterns_ by Hohpe and Woolf, offers a cleaner solution: attach the processing sequence to the message itself and let the router follow it.
+You could hard-code every combination into a massive content-based router, but every new order type would require code changes and the route logic would grow increasingly fragile. The [Routing Slip](https://www.enterpriseintegrationpatterns.com/patterns/messaging/RoutingTable.html) pattern, described in _Enterprise Integration Patterns_ by Hohpe and Woolf, offers a cleaner solution: attach the processing sequence to the message itself and let the router follow it.
 
 Testing a routing slip raises a challenge that does not come up with simpler patterns. With a content-based router, you verify that a message lands on the right destination. With a routing slip, the same message must pass through _multiple_ destinations in _sequence_, and the set of destinations varies depending on the message content. The test must prove that the correct steps were visited — and that the wrong ones were skipped.
 
@@ -371,7 +371,7 @@ default TestActionBuilder<?> verifyRouteStats(
 
 This approach has an important advantage over output-message verification: it directly proves which processing steps the message visited, not just where it ended up. A routing slip with four steps produces no output messages if the steps are all `direct:` endpoints — there is nothing to consume. But each step’s route counter increments, providing a precise record of the processing path.
 
-For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](/samples/camel-eip/index.md) overview page.
+For the test infrastructure setup, shared test utilities, runtime wiring, dependencies, and how to run the tests, see the [Camel EIP examples](https://citrusframework.org/samples/camel-eip/index.md) overview page.
 
 # Key takeaways
 

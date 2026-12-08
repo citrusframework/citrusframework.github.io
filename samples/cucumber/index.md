@@ -92,7 +92,7 @@ The object factory takes care on creating all step definition instances. The obj
 
 The usage of this special object factory is mandatory in order to combine Citrus and Cucumber capabilities.
 
-We also have the usual _citrus-context.xml_ Citrus Spring configuration that is automatically loaded within the object factory. So you can define and use Citrus components as usual within your test. In this sample we use a Http client component to call some REST API on the [todo-list](/samples/todo-app/index.md) application.
+We also have the usual _citrus-context.xml_ Citrus Spring configuration that is automatically loaded within the object factory. So you can define and use Citrus components as usual within your test. In this sample we use a Http client component to call some REST API on the [todo-list](https://citrusframework.org/samples/todo-app/index.md) application.
 
 ## Run
 

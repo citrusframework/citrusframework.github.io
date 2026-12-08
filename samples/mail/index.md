@@ -6,7 +6,7 @@ This sample demonstrates the usage of mail server activities in Citrus tests. Yo
 
 ## Objectives
 
-The [todo-list](/samples/todo-app/index.md) sample application sends out mail reports to users on demand. Citrus is able to trigger the report via Http REST API. In this sample we send out some Http REST calls and wait for the incoming mail in a single test.
+The [todo-list](https://citrusframework.org/samples/todo-app/index.md) sample application sends out mail reports to users on demand. Citrus is able to trigger the report via Http REST API. In this sample we send out some Http REST calls and wait for the incoming mail in a single test.
 
 First we need the mail server component in Citrus. Lets add this to the configuration:
 

@@ -2,7 +2,7 @@
 
 15 Sep 2026 — Christoph Deppisch
 
-[Apache Camel](https://camel.apache.org)’s YAML DSL lets you define integration routes without writing Java. [Camel JBang](https://camel.apache.org/manual/camel-jbang.md) lets you run them without a build tool. But how do you test them? Writing a Java test class with JUnit, `@QuarkusTest`, and Maven feels like overkill when the route itself is a single 20-line YAML file.
+[Apache Camel](https://camel.apache.org)’s YAML DSL lets you define integration routes without writing Java. [Camel JBang](https://camel.apache.org/manual/camel-jbang.html) lets you run them without a build tool. But how do you test them? Writing a Java test class with JUnit, `@QuarkusTest`, and Maven feels like overkill when the route itself is a single 20-line YAML file.
 
 [Citrus](https://citrusframework.org) supports a YAML test DSL that mirrors this philosophy. You define your tests in `*.citrus.it.yaml` files alongside your YAML routes and run them with `camel test`. The test files follow the same declarative style as the routes — no Java, no Maven, no build configuration. Infrastructure starts with Docker Compose, messages flow through real Kafka topics, REST endpoints receive real HTTP requests, and database rows get inserted and verified — all in YAML.
 

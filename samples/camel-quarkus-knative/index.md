@@ -177,7 +177,7 @@ public Map<String, String> started(LocalStackContainer container) {
 
 The returned map overrides the Camel Kamelet properties at runtime. The `overrideEndpoint` and `forcePathStyle` options enable LocalStack compatibility — without them, the AWS SDK would try to use virtual-hosted-style bucket addressing, which does not work with a local emulator. All other properties (access key, secret key, region, endpoint URL) point the Kamelet at the LocalStack container instead of real AWS.
 
-This is the same pattern you see in the [Camel S3-to-Kafka sample](/samples/camel-quarkus-aws-s3-kafka/index.md) — the lifecycle listener bridges the gap between dynamically assigned container ports and the application’s configuration properties.
+This is the same pattern you see in the [Camel S3-to-Kafka sample](https://citrusframework.org/samples/camel-quarkus-aws-s3-kafka/index.md) — the lifecycle listener bridges the gap between dynamically assigned container ports and the application’s configuration properties.
 
 ## Creating a local Knative broker
 

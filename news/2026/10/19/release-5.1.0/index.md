@@ -95,7 +95,7 @@ Selenium-based browser testing ([docs](https://citrusframework.org/citrus/refere
 -   **CitrusSettings refactoring** — static final fields replaced with dynamic accessor methods so settings changes take effect at runtime ([#1771](https://github.com/citrusframework/citrus/issues/1771))
 -   **Send action error handling** — send actions inside `assertException` no longer hang when message creation fails ([#1798](https://github.com/citrusframework/citrus/issues/1798))
 
-For the full list of changes see the [release changelog](/docs/history/index.md#v5.1.0).
+For the full list of changes see the [release changelog](https://citrusframework.org/docs/history/index.md#v5.1.0).
 
 ## Major library versions
 

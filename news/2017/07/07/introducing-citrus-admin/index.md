@@ -2,7 +2,7 @@
 
 07 Jul 2017 — Christoph Deppisch
 
-It has been a while since the last release in the [Citrus](http://citrusframework.github.io/citrus/) universe. It took us some time to get the new Citrus release [2.7.2](/news/2017/07/07/release-2-7-2/index.md) ready for you. Of course we were not being lazy in that time. Besides the new Citrus 2.7.2 release we are proud to announce a new player in the Citrus team. The _Citrus administration UI_ is a web-based user interface that helps you to manage your Citrus projects and test cases.
+It has been a while since the last release in the [Citrus](http://citrusframework.github.io/citrus/) universe. It took us some time to get the new Citrus release [2.7.2](https://citrusframework.org/news/2017/07/07/release-2-7-2/index.md) ready for you. Of course we were not being lazy in that time. Besides the new Citrus 2.7.2 release we are proud to announce a new player in the Citrus team. The _Citrus administration UI_ is a web-based user interface that helps you to manage your Citrus projects and test cases.
 
 Often users complained about the complexity of having to learn all about Citrus and the Spring framework in particular as Citrus uses Spring for configuration and dependency injection. Especially non-developers had problems to master the learning curve for Citrus and Spring when starting to use the framework. Also people asked for a way to have a user interface for managing components and tests.
 

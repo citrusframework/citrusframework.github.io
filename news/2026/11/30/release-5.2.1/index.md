@@ -58,7 +58,7 @@ YAML schemas and action catalogs are now structured so that AI agents and MCP-co
 -   Deprecated Cucumber and Kafka APIs replaced ([#2106](https://github.com/citrusframework/citrus/issues/2106))
 -   Playwright module aligned with Playwright 1.65 semantics ([#2022](https://github.com/citrusframework/citrus/issues/2022))
 
-For the full list of changes see the [release changelog](/docs/history/index.md#v5.2.1).
+For the full list of changes see the [release changelog](https://citrusframework.org/docs/history/index.md#v5.2.1).
 
 ## Update
 

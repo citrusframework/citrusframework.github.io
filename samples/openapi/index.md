@@ -6,7 +6,7 @@ This sample uses Swagger Open API specification to generate tests for the todo a
 
 ## Objectives
 
-The [todo-list](/samples/todo-app/index.md) sample application manages todo entries. The application provides a REST web API for adding new entries and listing all entries. This API is specified using Swagger ()
+The [todo-list](https://citrusframework.org/samples/todo-app/index.md) sample application manages todo entries. The application provides a REST web API for adding new entries and listing all entries. This API is specified using Swagger ()
 
 The sample API specification looks like this.
 
@@ -221,7 +221,7 @@ The build helper plugin adds the generated tests to the Maven project source/res
 
 ## Run
 
-**NOTE:** This test depends on the [todo-app](/samples/todo-app/index.md) `.war` which must have been installed into your local maven repository using `mvn clean install` beforehand.
+**NOTE:** This test depends on the [todo-app](https://citrusframework.org/samples/todo-app/index.md) `.war` which must have been installed into your local maven repository using `mvn clean install` beforehand.
 
 The sample application uses Maven as build tool. So you can compile, package and test the sample with Maven.
 

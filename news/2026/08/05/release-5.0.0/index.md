@@ -10,7 +10,7 @@ The Citrus community is thrilled to announce the general availability of **Citru
 
 The Java ecosystem has taken significant leaps forward. Spring Framework 7, Spring Boot 4, Jackson 3, JUnit 6, Quarkus 3.38 and Apache Camel 4.21 all represent new major versions that come with breaking changes and modern API improvements. Citrus 5 aligns with these releases so you can use the latest enterprise Java libraries alongside your integration tests without dependency conflicts.
 
-If you want to learn more about the motivation and background, check out our earlier post on [getting ready for Citrus 5.0.0](/news/2026/06/18/release-5.0.0-approaching/index.md).
+If you want to learn more about the motivation and background, check out our earlier post on [getting ready for Citrus 5.0.0](https://citrusframework.org/news/2026/06/18/release-5.0.0-approaching/index.md).
 
 ## What’s new
 

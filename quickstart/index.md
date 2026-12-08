@@ -2,7 +2,7 @@
 
 Learn how to create and run Citrus integration tests in just a few minutes. You can choose from a set of supported runtimes (JUnit, TestNG, Quarkus, SpringBoot, JBang) and domain specific languages (Java, XML, YAML, Groovy, Cucumber).
 
- [Supported languages](/dsl/index.md)
+ [Supported languages](https://citrusframework.org/dsl/index.md)
 
 When writing a Citrus test you can choose from a set of supported programming languages and domain specific languages (DSL).
 
@@ -75,14 +75,14 @@ Feature: HelloWorldTest
     Then print "Hello from ${user}!"
 ```
 
- [![](/img/icons/jbang.png) JBang support](/samples/jbang/index.md)
+ [![](/img/icons/jbang.png) JBang support](https://citrusframework.org/samples/jbang/index.md)
 
 The easiest way to run a Citrus test is to use the Citrus JBang CLI tooling. This requires no project setup and no dependency management because everything is handled by JBang out of the box.
 
 Run with JBang
 
 ```shell
-jbang citrus@citrusframework/citrus run helloWorld.yaml
+jbang citrus@citrusframework/citrus run hello-world.citrus.it.yaml
 ```
 
 **TIP:** You can install Citrus as a JBang app on your machine. This makes using the Citrus CLI even more comfortable because you can just call `citrus run` for instance.
@@ -99,18 +99,18 @@ jbang app install citrus@citrusframework/citrus
 Init and run test
 
 ```shell
-citrus init helloWorld.yaml
+citrus init hello-world.citrus.it.yaml
 ```
 
   
 
 ```shell
-citrus run helloWorld.yaml
+citrus run hello-world.citrus.it.yaml
 ```
 
 The Citrus JBang support is fantastic to do fast prototyping. You just focus on writing the Citrus test code with fast and easy test execution via JBang. Once you are happy with the test you may want to move on to use one of the supported runtimes in Citrus in order to integrate the test into your project build lifecycle (e.g. via Maven and JUnit).
 
- [More about runtimes](/runtimes/index.md)
+ [More about runtimes](https://citrusframework.org/runtimes/index.md)
 
 The Citrus test case is nothing but a normal Java unit test. Citrus integrates with standard unit test frameworks such as JUnit, TestNG or Cucumber as a runtime.
 
@@ -253,7 +253,7 @@ public class HelloServiceIT {
 }
 ```
 
- [More about endpoints](/endpoints/index.md)
+ [More about endpoints](https://citrusframework.org/endpoints/index.md)
 
 Now that you know how to run the Citrus tests it is time to explore the framework capabilities. In a typical use case scenario Citrus connects to different messaging transports and technologies such as Kafka, Http REST, JMS, Spring, Apache Camel, Testcontainers, Kubernetes, Knative, Selenium and many more.
 

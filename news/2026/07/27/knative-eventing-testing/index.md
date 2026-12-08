@@ -152,7 +152,7 @@ This receive-and-validate pattern is what gives Knative eventing testing its tee
 
 ## A real-world example
 
-The [Knative eventing sample](/samples/camel-quarkus-knative/index.md) demonstrates this pattern end-to-end. The application under test is a Camel Quarkus event source that polls an S3 bucket for new files, transforms each file into a CloudEvent, and delivers it to a Knative broker:
+The [Knative eventing sample](https://citrusframework.org/samples/camel-quarkus-knative/index.md) demonstrates this pattern end-to-end. The application under test is a Camel Quarkus event source that polls an S3 bucket for new files, transforms each file into a CloudEvent, and delivers it to a Knative broker:
 
 ```
 public class Routes extends RouteBuilder {
@@ -282,7 +282,7 @@ return Map.ofEntries(
 
 The test controls both sides of the TLS connection — it provides the server certificate through the HTTP server configuration and the client certificate through these properties — so the handshake succeeds with self-signed test certificates and no external PKI infrastructure.
 
-The [Knative SSL sample](/samples/camel-quarkus-knative-ssl/index.md) demonstrates this pattern end-to-end with mutual TLS between a Camel Quarkus application and a Citrus HTTPS broker.
+The [Knative SSL sample](https://citrusframework.org/samples/camel-quarkus-knative-ssl/index.md) demonstrates this pattern end-to-end with mutual TLS between a Camel Quarkus application and a Citrus HTTPS broker.
 
 # Testing against real Kubernetes clusters
 
@@ -455,7 +455,7 @@ When you combine the Citrus Knative capabilities, a typical eventing test follow
 3.  **Validate the events** — receive CloudEvents from the broker and assert on the payload, CloudEvent type, source, subject, and any other attributes.
 4.  **Clean up** — automatic. Citrus removes brokers, triggers, channels, and subscriptions when the test finishes.
 
-The [Knative eventing sample](/samples/camel-quarkus-knative/index.md) demonstrates this with a Camel Quarkus event source that turns S3 uploads into CloudEvents. The [Knative SSL sample](/samples/camel-quarkus-knative-ssl/index.md) extends the same application with TLS-secured broker communication, showing how SSL configuration is tested without changing the Camel route.
+The [Knative eventing sample](https://citrusframework.org/samples/camel-quarkus-knative/index.md) demonstrates this with a Camel Quarkus event source that turns S3 uploads into CloudEvents. The [Knative SSL sample](https://citrusframework.org/samples/camel-quarkus-knative-ssl/index.md) extends the same application with TLS-secured broker communication, showing how SSL configuration is tested without changing the Camel route.
 
 Both samples run entirely on localhost. No Kubernetes cluster, no Knative installation, no AWS account. Yet they exercise the complete event delivery pipeline — from source to broker — with real container-based infrastructure for S3 and faithful local implementations for Knative.
 
