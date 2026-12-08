@@ -1,0 +1,309 @@
+<!DOCTYPE HTML>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <title>Citrus Framework</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="generator" content="Citrus 5.2.1">
+  <meta name="description" content="Citrus Framework Website"/>
+  <meta name="author" content="ConSol Software GmbH"/>
+  <link type="application/atom+xml" rel="alternate" href="https://citrusframework.org/feed.xml" title="Citrus Integration Tests" />
+  <link rel="alternate" type="application/atom+xml" title="Recent commits to Citrus main branch" href="https://github.com/citrusframework/citrus/commits/main.atom">
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Lato:300,300italic,400,400italic,700,700italic,900">
+  <link rel="stylesheet" href="/css/screen.css">
+  <link rel="stylesheet" href="/css/tabbed.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/styles/atom-one-light.min.css">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <!--[if lt IE 9]>
+  <script src="/js/html5shiv.min.js"></script>
+  <script src="/js/respond.min.js"></script>
+  <![endif]-->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/zepto/1.2.0/zepto.min.js"></script>
+  <script src="/js/tabbed.js"></script>
+</head>
+
+
+<body class="wrap">
+  <header role="banner">
+  <nav class="mobile-nav show-on-mobiles">
+    <ul>
+  <li class="hide-on-mobiles">
+    <img src="/img/brand-logo.png" alt="Citrus"><span class="brand">Citrus</span>
+  </li>
+  <li class="">
+    <a href="/"><i class="fa fa-home"></i></a>
+  </li>
+  <li class="">
+    <a href="/projects/">Projects</a>
+  </li>
+  <li class="">
+    <a href="/quickstart/">Quickstart</a>
+  </li>
+  <li class="">
+    <a href="/endpoints/">Endpoints</a>
+  </li>
+  <li class="">
+    <a href="/dsl/">DSL</a>
+  </li>
+  <li class="">
+    <a href="/runtimes/">Runtimes</a>
+  </li>
+  <li class="">
+    <a href="/docs/documentation/">Doc<span class="hide-on-mobiles">umentation</span><span class="show-on-mobiles">s</span></a>
+  </li>
+  <li class="">
+    <a href="/samples/">Samples</a>
+  </li>
+  <li class="">
+    <a href="/news/">Blog</a>
+  </li>
+  <li class="hide-on-mobiles">
+    <a href="https://github.com/citrusframework/citrus" target="_blank"><i class="fa fa-github"></i>  GitHub</a>
+  </li>
+  <li class="">
+    <a href="/help/"><i class="fa fa-help"></i></a>
+  </li>
+</ul>
+
+  </nav>
+  <div class="grid">
+    <nav class="main-nav whole hide-on-mobiles">
+      <ul>
+  <li class="hide-on-mobiles">
+    <img src="/img/brand-logo.png" alt="Citrus"><span class="brand">Citrus</span>
+  </li>
+  <li class="">
+    <a href="/"><i class="fa fa-home"></i></a>
+  </li>
+  <li class="">
+    <a href="/projects/">Projects</a>
+  </li>
+  <li class="">
+    <a href="/quickstart/">Quickstart</a>
+  </li>
+  <li class="">
+    <a href="/endpoints/">Endpoints</a>
+  </li>
+  <li class="">
+    <a href="/dsl/">DSL</a>
+  </li>
+  <li class="">
+    <a href="/runtimes/">Runtimes</a>
+  </li>
+  <li class="">
+    <a href="/docs/documentation/">Doc<span class="hide-on-mobiles">umentation</span><span class="show-on-mobiles">s</span></a>
+  </li>
+  <li class="">
+    <a href="/samples/">Samples</a>
+  </li>
+  <li class="">
+    <a href="/news/">Blog</a>
+  </li>
+  <li class="hide-on-mobiles">
+    <a href="https://github.com/citrusframework/citrus" target="_blank"><i class="fa fa-github"></i>  GitHub</a>
+  </li>
+  <li class="">
+    <a href="/help/"><i class="fa fa-help"></i></a>
+  </li>
+</ul>
+
+    </nav>
+  </div>
+</header>
+
+
+  <section class="standalone">
+  <div class="grid">
+
+    <div class="unit whole">
+      <article>
+        <h1>XML Validation</h1>
+        <section class="intro">
+    <div class="post-content">
+        <p>Validate XML messages by comparing DOM trees, verifying individual elements with XPath expressions,
+            or enforcing structure with XSD schema validation.
+            Use <code>@ignore@</code> placeholders to skip dynamic values during comparison.
+            Module: <code>citrus-validation-xml</code>.</p>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Maven dependency</h2>
+
+            <div class="listingblock">
+                <div class="title">pom.xml</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-xml hljs" data-lang="xml"><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>org.citrusframework<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>citrus-validation-xml<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>${citrus.version}<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">scope</span>&gt;</span>test<span class="hljs-tag">&lt;/<span class="hljs-name">scope</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>XML body validation</h2>
+
+            <p>Provide the expected XML payload in the receive action. Citrus compares the full DOM tree,
+                ignoring attribute order and insignificant whitespace.</p>
+
+            <div class="listingblock">
+                <div class="title">xml-body-validation.citrus.it.yaml</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml"><span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">receive:</span>
+      <span class="hljs-attr">endpoint:</span> <span class="hljs-string">todoClient</span>
+      <span class="hljs-attr">message:</span>
+        <span class="hljs-attr">body:</span>
+          <span class="hljs-attr">data:</span> <span class="hljs-string">'&lt;todo xmlns="http://citrusframework.org/samples/todolist"&gt;&lt;id&gt;${todoId}&lt;/id&gt;&lt;title&gt;${todoName}&lt;/title&gt;&lt;description&gt;${todoDescription}&lt;/description&gt;&lt;done&gt;false&lt;/done&gt;&lt;/todo&gt;'</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>XPath validation</h2>
+
+            <p>Validate individual elements without comparing the full tree.
+                Register namespace prefixes so XPath expressions can reach namespaced elements.</p>
+
+            <div class="listingblock">
+                <div class="title">xpath-validation.citrus.it.yaml</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml"><span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">receive:</span>
+      <span class="hljs-attr">endpoint:</span> <span class="hljs-string">todoClient</span>
+      <span class="hljs-attr">message:</span>
+        <span class="hljs-attr">type:</span> <span class="hljs-string">XML</span>
+      <span class="hljs-attr">validate:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">xpath:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-attr">expression:</span> <span class="hljs-string">/t:todo/t:id</span>
+              <span class="hljs-attr">value:</span> <span class="hljs-string">${todoId}</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-attr">expression:</span> <span class="hljs-string">/t:todo/t:title</span>
+              <span class="hljs-attr">value:</span> <span class="hljs-string">${todoName}</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-attr">expression:</span> <span class="hljs-string">/t:todo/t:done</span>
+              <span class="hljs-attr">value:</span> <span class="hljs-string">"false"</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>File resource validation</h2>
+
+            <p>Keep expected payloads in external files for readability and reuse.</p>
+
+            <div class="listingblock">
+                <div class="title">file-resource-validation.citrus.it.yaml</div>
+                <div class="content">
+                    <pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml"><span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">receive:</span>
+      <span class="hljs-attr">endpoint:</span> <span class="hljs-string">todoClient</span>
+      <span class="hljs-attr">message:</span>
+        <span class="hljs-attr">body:</span>
+          <span class="hljs-attr">resource:</span>
+            <span class="hljs-attr">file:</span> <span class="hljs-string">"classpath:templates/todo.xml"</span></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="unit whole">
+            <h2>Further reading</h2>
+
+            <ul>
+                <li><a href="/samples/overview/xml/">XML validation samples</a></li>
+                <li><a href="/citrus/reference/html/">Reference documentation</a></li>
+                <li><a href="/validators/">All validators</a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<div class="post-content">
+    <p>Are you missing something? Please reach out and get involved!</p>
+</div>
+
+      </article>
+    </div>
+
+    <div class="clear"></div>
+
+  </div>
+</section>
+
+
+  <footer role="contentinfo">
+  <div class="grid">
+    <div class="unit one-third center-on-mobiles">
+      <p>Citrus is open source and licensed under <br><a href="https://www.apache.org/licenses/LICENSE-2.0.html">Apache License 2.0</a>.</p>
+      <p>This website is licensed under <br><a href="https://github.com/citrusframework/citrus/blob/master/LICENSE">MIT License</a>.</p>
+      <br>
+      <p>© 2026 ConSol Software GmbH</p>
+    </div>
+    <div class="unit one-third align-center center-on-mobiles">
+      <p>
+        <img src="/img/bmi_logo_eng.png" alt="Federal Ministry for Economic Affairs and Energy">
+      </p>
+    </div>
+    <div class="unit one-third align-right center-on-mobiles">
+      <p>
+        Hosted by<br>
+        <a href="http://www.consol.de">
+          <img src="/img/sponsor-logo.png" alt="ConSol">
+        </a>
+      </p>
+      <p> </p>
+      <br>
+      <br>
+      <p>
+        <a href="http://www.consol.com/legal-notice/">Legal notice</a> | <a href="https://www.consol.com/data-privacy/">Data privacy</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+  <script>
+  var anchorForId = function (id) {
+    var anchor = document.createElement("a");
+    anchor.className = "header-link";
+    anchor.href      = "#" + id;
+    anchor.innerHTML = "<span class=\"sr-only\">Permalink</span><i class=\"fa fa-link\"></i>";
+    anchor.title = "Permalink";
+    return anchor;
+  };
+
+  var linkifyAnchors = function (level, containingElement) {
+    var headers = containingElement.getElementsByTagName("h" + level);
+    for (var h = 0; h < headers.length; h++) {
+      var header = headers[h];
+
+      if (typeof header.id !== "undefined" && header.id !== "") {
+        header.appendChild(anchorForId(header.id));
+      }
+    }
+  };
+
+  document.onreadystatechange = function () {
+    if (this.readyState === "complete") {
+      var contentBlock = document.getElementsByClassName("docs")[0] || document.getElementsByClassName("samples")[0] || document.getElementsByClassName("news")[0];
+      if (!contentBlock) {
+        return;
+      }
+      for (var level = 1; level <= 6; level++) {
+        linkifyAnchors(level, contentBlock);
+      }
+    }
+  };
+</script>
+
+
+</body>
+</html>

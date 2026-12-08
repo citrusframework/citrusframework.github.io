@@ -58,7 +58,7 @@
     <a href="/news/">Blog</a>
   </li>
   <li class="hide-on-mobiles">
-    <a href="https://github.com/citrusframework/citrus" target="_blank"><i class="fa fa-github"></i>&nbsp;&nbsp;GitHub</a>
+    <a href="https://github.com/citrusframework/citrus" target="_blank"><i class="fa fa-github"></i>  GitHub</a>
   </li>
   <li class="">
     <a href="/help/"><i class="fa fa-help"></i></a>
@@ -100,7 +100,7 @@
     <a href="/news/">Blog</a>
   </li>
   <li class="hide-on-mobiles">
-    <a href="https://github.com/citrusframework/citrus" target="_blank"><i class="fa fa-github"></i>&nbsp;&nbsp;GitHub</a>
+    <a href="https://github.com/citrusframework/citrus" target="_blank"><i class="fa fa-github"></i>  GitHub</a>
   </li>
   <li class="">
     <a href="/help/"><i class="fa fa-help"></i></a>
@@ -126,47 +126,68 @@
   </div>
 
   <div class="grid">
-    <div class="unit one-third">
-      <h2><i class="fa fa-code"></i>&nbsp;XML</h2>
-      <p>Validate XML messages with body, headers, schema validation and XPath expressions.<br>
-        <a class="prominent" href="/samples/overview/xml/">&rarr; XML examples</a>
-      </p>
+    <div class="unit one-third tile">
+      <a href="/validators/xml/" class="tile-link">
+        <h2>
+<i class="fa fa-code"></i> XML</h2>
+        <p>Validate XML messages with DOM tree comparison, XSD schema validation, and XPath expressions.</p>
+      </a>
     </div>
-    <div class="unit one-third">
-      <h2><img src="/img/icons/json.png"/>&nbsp;Json</h2>
-      <p>Validate Json messages with body, headers, schema validation and JsonPath expressions.<br>
-        <a class="prominent" href="/samples/json/">&rarr; Json example</a>
-      </p>
+    <div class="unit one-third tile">
+      <a href="/validators/json/" class="tile-link">
+        <h2>
+<img src="/img/icons/json.png"> JSON</h2>
+        <p>Validate JSON messages with payload comparison, JSON schema validation, and JsonPath expressions.</p>
+      </a>
     </div>
-    <div class="unit one-third">
-      <h2><i class="fa fa-text-o"></i>&nbsp;Text</h2>
-      <p>Plain text message validation with ignore expression support.<br>
-        <a class="prominent" href="/samples/plaintext/">&rarr; Text example</a>
-      </p>
+    <div class="unit one-third tile">
+      <a href="/validators/text/" class="tile-link">
+        <h2>
+<i class="fa fa-text-o"></i> Text</h2>
+        <p>Plain text message validation with <code>@ignore@</code> expression support.</p>
+      </a>
     </div>
-    <div class="unit one-third">
-      <h2><img src="/img/icons/groovy.png"/>&nbsp;Groovy</h2>
-      <p>Validate message content with Groovy scripts and tools such as Json/XML slurper.<br>
-        <a class="prominent" href="/samples/groovy/">&rarr; Groovy example</a>
-      </p>
+    <div class="unit one-third tile">
+      <a href="/validators/groovy/" class="tile-link">
+        <h2>
+<img src="/img/icons/groovy.png"> Groovy</h2>
+        <p>Validate message content with Groovy scripts and tools such as JSON/XML slurper.</p>
+      </a>
     </div>
-    <div class="unit one-third">
-      <h2><i class="fa fa-text-o"></i>&nbsp;Binary</h2>
-      <p>Validate binary message content.<br>
-        <a class="prominent" href="/samples/binary/">&rarr; Binary example</a>
-      </p>
+    <div class="unit one-third tile">
+      <a href="/validators/binary/" class="tile-link">
+        <h2>
+<i class="fa fa-text-o"></i> Binary</h2>
+        <p>Validate binary message content with raw byte and Base64 comparison.</p>
+      </a>
     </div>
-    <div class="unit one-third">
-      <h2><i class="fa fa-code" style="color: #a61717;"></i>&nbsp;XHTML</h2>
-      <p>Validate HTML pages with XHTML message validator.<br>
-        <a class="prominent" href="/samples/xhtml/">&rarr; XHTML example</a>
-      </p>
+    <div class="unit one-third tile">
+      <a href="/validators/xhtml/" class="tile-link">
+        <h2>
+<i class="fa fa-code" style="color: #a61717;"></i> XHTML</h2>
+        <p>Validate HTML pages with XHTML message validator and XPath expressions.</p>
+      </a>
     </div>
-    <div class="unit one-third">
-      <h2><img src="/img/icons/yaml.png"/>&nbsp;YAML</h2>
-      <p>Validate YAML data format.<br>
-      <p>&rarr; Example coming soon!</p>
-      </p>
+    <div class="unit one-third tile">
+      <a href="/validators/yaml/" class="tile-link">
+        <h2>
+<img src="/img/icons/yaml.png"> YAML</h2>
+        <p>Validate YAML data format with order-independent property comparison.</p>
+      </a>
+    </div>
+    <div class="unit one-third tile">
+      <a href="/validators/hamcrest/" class="tile-link">
+        <h2>
+<i class="fa fa-check-circle"></i> Hamcrest</h2>
+        <p>Use Hamcrest matchers with <code>@assertThat()@</code> expressions for flexible validation.</p>
+      </a>
+    </div>
+    <div class="unit one-third tile">
+      <a href="/validators/assertj/" class="tile-link">
+        <h2>
+<i class="fa fa-check-square"></i> AssertJ</h2>
+        <p>Use AssertJ fluent assertion chains with <code>@assertj()@</code> expressions.</p>
+      </a>
     </div>
   </div>
   <hr>
@@ -188,10 +209,10 @@
   <footer role="contentinfo">
   <div class="grid">
     <div class="unit one-third center-on-mobiles">
-      <p>Citrus is open source and licensed under <br><a href="https://www.apache.org/licenses/LICENSE-2.0.html">Apache&nbsp;License&nbsp;2.0</a>.</p>
-      <p>This website is licensed under <br><a href="https://github.com/citrusframework/citrus/blob/master/LICENSE">MIT&nbsp;License</a>.</p>
-      <br/>
-      <p>&copy;&nbsp;2026 ConSol Software GmbH</p>
+      <p>Citrus is open source and licensed under <br><a href="https://www.apache.org/licenses/LICENSE-2.0.html">Apache License 2.0</a>.</p>
+      <p>This website is licensed under <br><a href="https://github.com/citrusframework/citrus/blob/master/LICENSE">MIT License</a>.</p>
+      <br>
+      <p>© 2026 ConSol Software GmbH</p>
     </div>
     <div class="unit one-third align-center center-on-mobiles">
       <p>
@@ -205,9 +226,9 @@
           <img src="/img/sponsor-logo.png" alt="ConSol">
         </a>
       </p>
-      <p>&nbsp;</p>
-      <br/>
-      <br/>
+      <p> </p>
+      <br>
+      <br>
       <p>
         <a href="http://www.consol.com/legal-notice/">Legal notice</a> | <a href="https://www.consol.com/data-privacy/">Data privacy</a>
       </p>
