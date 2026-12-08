@@ -10,9 +10,9 @@ _No endpoints match your search._
 
 ### HttpClient
 
-Sends HTTP requests and receives HTTP responses.
-
 citrus-http 23 properties
+
+Sends HTTP requests and receives HTTP responses.
 
 ](https://citrusframework.org/endpoints/catalog/http-client/index.md)
 
@@ -20,9 +20,9 @@ citrus-http 23 properties
 
 ### HttpServer
 
-Receives HTTP requests and sends responses through an embedded server. Sets test variables {serverName}.port and {serverName}.url when auto-started.
-
 citrus-http 31 properties
+
+Receives HTTP requests and sends responses through an embedded server. Sets test variables {serverName}.port and {serverName}.url when auto-started.
 
 ](https://citrusframework.org/endpoints/catalog/http-server/index.md)
 
@@ -32,9 +32,9 @@ citrus-http 31 properties
 
 ### KafkaAsynchronous
 
-Exchanges messages with Apache Kafka topics, supporting asynchronous and synchronous communication.
-
 citrus-kafka 20 properties
+
+Exchanges messages with Apache Kafka topics, supporting asynchronous and synchronous communication.
 
 ](https://citrusframework.org/endpoints/catalog/kafka-asynchronous/index.md)
 
@@ -42,9 +42,9 @@ citrus-kafka 20 properties
 
 ### KafkaSynchronous
 
-Exchanges messages with Apache Kafka topics, supporting asynchronous and synchronous communication.
-
 citrus-kafka 20 properties
+
+Exchanges messages with Apache Kafka topics, supporting asynchronous and synchronous communication.
 
 ](https://citrusframework.org/endpoints/catalog/kafka-synchronous/index.md)
 
@@ -54,9 +54,9 @@ citrus-kafka 20 properties
 
 ### JmsAsynchronous
 
-Sends messages to and receives messages from a JMS destination asynchronously.
-
 citrus-jms 14 properties
+
+Sends messages to and receives messages from a JMS destination asynchronously.
 
 ](https://citrusframework.org/endpoints/catalog/jms-asynchronous/index.md)
 
@@ -64,9 +64,9 @@ citrus-jms 14 properties
 
 ### JmsSynchronous
 
-Exchanges synchronous request-reply messages through a JMS destination.
-
 citrus-jms 14 properties
+
+Exchanges synchronous request-reply messages through a JMS destination.
 
 ](https://citrusframework.org/endpoints/catalog/jms-synchronous/index.md)
 
@@ -76,9 +76,9 @@ citrus-jms 14 properties
 
 ### CamelAsynchronous
 
-Exchanges asynchronous one-way messages through an Apache Camel endpoint.
-
 citrus-camel 5 properties
+
+Exchanges asynchronous one-way messages through an Apache Camel endpoint.
 
 ](https://citrusframework.org/endpoints/catalog/camel-asynchronous/index.md)
 
@@ -86,9 +86,9 @@ citrus-camel 5 properties
 
 ### CamelInOnly
 
-Exchanges asynchronous one-way messages through an Apache Camel endpoint.
-
 citrus-camel 5 properties
+
+Exchanges asynchronous one-way messages through an Apache Camel endpoint.
 
 ](https://citrusframework.org/endpoints/catalog/camel-inOnly/index.md)
 
@@ -96,9 +96,9 @@ citrus-camel 5 properties
 
 ### CamelInOut
 
-Exchanges synchronous request-reply messages through an Apache Camel endpoint.
-
 citrus-camel 7 properties
+
+Exchanges synchronous request-reply messages through an Apache Camel endpoint.
 
 ](https://citrusframework.org/endpoints/catalog/camel-inOut/index.md)
 
@@ -106,9 +106,9 @@ citrus-camel 7 properties
 
 ### CamelSynchronous
 
-Exchanges synchronous request-reply messages through an Apache Camel endpoint.
-
 citrus-camel 7 properties
+
+Exchanges synchronous request-reply messages through an Apache Camel endpoint.
 
 ](https://citrusframework.org/endpoints/catalog/camel-synchronous/index.md)
 
@@ -118,9 +118,9 @@ citrus-camel 7 properties
 
 ### MailClient
 
-Sends email messages to a mail server.
-
 citrus-mail 11 properties
+
+Sends email messages to a mail server.
 
 ](https://citrusframework.org/endpoints/catalog/mail-client/index.md)
 
@@ -128,9 +128,9 @@ citrus-mail 11 properties
 
 ### MailServer
 
-Simulates a mail server for receiving and validating email messages.
-
 citrus-mail 15 properties
+
+Simulates a mail server for receiving and validating email messages.
 
 ](https://citrusframework.org/endpoints/catalog/mail-server/index.md)
 
@@ -140,9 +140,9 @@ citrus-mail 15 properties
 
 ### FtpClient
 
-Performs file transfer operations on an FTP server.
-
 citrus-ftp 11 properties
+
+Performs file transfer operations on an FTP server.
 
 ](https://citrusframework.org/endpoints/catalog/ftp-client/index.md)
 
@@ -150,9 +150,9 @@ citrus-ftp 11 properties
 
 ### FtpServer
 
-Simulates an FTP server for testing client file transfer operations.
-
 citrus-ftp 21 properties
+
+Simulates an FTP server for testing client file transfer operations.
 
 ](https://citrusframework.org/endpoints/catalog/ftp-server/index.md)
 
@@ -162,9 +162,9 @@ citrus-ftp 21 properties
 
 ### OpenAPI Client
 
-Generates client request/response messages from OpenAPI specifications.
-
 citrus-openapi
+
+Generates client request/response messages from OpenAPI specifications.
 
 ](https://citrusframework.org/endpoints/catalog/openapi-client/index.md)
 
@@ -172,9 +172,9 @@ citrus-openapi
 
 ### OpenAPI Server
 
-Validates incoming requests and generates server responses based on OpenAPI specifications.
-
 citrus-openapi
+
+Validates incoming requests and generates server responses based on OpenAPI specifications.
 
 ](https://citrusframework.org/endpoints/catalog/openapi-server/index.md)
 
@@ -184,9 +184,9 @@ citrus-openapi
 
 ### Testcontainers
 
-Manages Testcontainers container instances as part of the test lifecycle.
-
 citrus-testcontainers
+
+Manages Testcontainers container instances as part of the test lifecycle.
 
 ](https://citrusframework.org/endpoints/catalog/testcontainers/index.md)
 
@@ -196,9 +196,9 @@ citrus-testcontainers
 
 ### VertxAsynchronous
 
-Exchanges asynchronous messages through the Vert.x event bus.
-
 citrus-vertx 9 properties
+
+Exchanges asynchronous messages through the Vert.x event bus.
 
 ](https://citrusframework.org/endpoints/catalog/vertx-asynchronous/index.md)
 
@@ -206,9 +206,9 @@ citrus-vertx 9 properties
 
 ### VertxSynchronous
 
-Exchanges synchronous request-reply messages through the Vert.x event bus.
-
 citrus-vertx 10 properties
+
+Exchanges synchronous request-reply messages through the Vert.x event bus.
 
 ](https://citrusframework.org/endpoints/catalog/vertx-synchronous/index.md)
 
@@ -218,9 +218,9 @@ citrus-vertx 10 properties
 
 ### SoapClient
 
-Sends SOAP web service requests and receives responses.
-
 citrus-ws 14 properties
+
+Sends SOAP web service requests and receives responses.
 
 ](https://citrusframework.org/endpoints/catalog/soap-client/index.md)
 
@@ -228,9 +228,9 @@ citrus-ws 14 properties
 
 ### SoapServer
 
-Receives SOAP web service requests and sends responses through an embedded server.
-
 citrus-ws 25 properties
+
+Receives SOAP web service requests and sends responses through an embedded server.
 
 ](https://citrusframework.org/endpoints/catalog/soap-server/index.md)
 
@@ -240,9 +240,9 @@ citrus-ws 25 properties
 
 ### ChannelAsynchronous
 
-Exchanges asynchronous messages through a Spring Integration message channel.
-
 citrus-spring-integration 8 properties
+
+Exchanges asynchronous messages through a Spring Integration message channel.
 
 ](https://citrusframework.org/endpoints/catalog/channel-asynchronous/index.md)
 
@@ -250,9 +250,9 @@ citrus-spring-integration 8 properties
 
 ### ChannelSynchronous
 
-Exchanges synchronous request-reply messages through a Spring Integration message channel.
-
 citrus-spring-integration 10 properties
+
+Exchanges synchronous request-reply messages through a Spring Integration message channel.
 
 ](https://citrusframework.org/endpoints/catalog/channel-synchronous/index.md)
 
@@ -262,9 +262,9 @@ citrus-spring-integration 10 properties
 
 ### DockerClient
 
-Executes Docker commands on a Docker daemon and returns command results.
-
 citrus-docker 10 properties
+
+Executes Docker commands on a Docker daemon and returns command results.
 
 ](https://citrusframework.org/endpoints/catalog/docker-client/index.md)
 
@@ -274,9 +274,9 @@ citrus-docker 10 properties
 
 ### KubernetesClient
 
-Executes Kubernetes resource operations and returns command results.
-
 citrus-kubernetes 11 properties
+
+Executes Kubernetes resource operations and returns command results.
 
 ](https://citrusframework.org/endpoints/catalog/kubernetes-client/index.md)
 
@@ -286,9 +286,9 @@ citrus-kubernetes 11 properties
 
 ### SeleniumBrowser
 
-Automates browser interactions through Selenium WebDriver.
-
 citrus-selenium 15 properties
+
+Automates browser interactions through Selenium WebDriver.
 
 ](https://citrusframework.org/endpoints/catalog/selenium-browser/index.md)
 
@@ -298,9 +298,9 @@ citrus-selenium 15 properties
 
 ### JBang
 
-Runs JBang scripts and verifies process output and exit code.
-
 citrus-jbang
+
+Runs JBang scripts and verifies process output and exit code.
 
 ](https://citrusframework.org/endpoints/catalog/jbang/index.md)
 
@@ -310,9 +310,9 @@ citrus-jbang
 
 ### SshClient
 
-Executes commands on a remote host through SSH and receives command results.
-
 citrus-ssh 16 properties
+
+Executes commands on a remote host through SSH and receives command results.
 
 ](https://citrusframework.org/endpoints/catalog/ssh-client/index.md)
 
@@ -320,9 +320,9 @@ citrus-ssh 16 properties
 
 ### SshServer
 
-Simulates an SSH server for testing client command execution.
-
 citrus-ssh 14 properties
+
+Simulates an SSH server for testing client command execution.
 
 ](https://citrusframework.org/endpoints/catalog/ssh-server/index.md)
 
@@ -332,9 +332,9 @@ citrus-ssh 14 properties
 
 ### SftpClient
 
-Performs secure file transfer operations on an SFTP server.
-
 citrus-ftp 17 properties
+
+Performs secure file transfer operations on an SFTP server.
 
 ](https://citrusframework.org/endpoints/catalog/sftp-client/index.md)
 
@@ -342,9 +342,9 @@ citrus-ftp 17 properties
 
 ### SftpServer
 
-Simulates an SFTP or SCP server for testing secure file transfer operations.
-
 citrus-ftp 20 properties
+
+Simulates an SFTP or SCP server for testing secure file transfer operations.
 
 ](https://citrusframework.org/endpoints/catalog/sftp-server/index.md)
 
@@ -354,9 +354,9 @@ citrus-ftp 20 properties
 
 ### ContextMessageStore
 
-Stores and retrieves named messages in the local test context message store.
-
 citrus-base 3 properties
+
+Stores and retrieves named messages in the local test context message store.
 
 ](https://citrusframework.org/endpoints/catalog/context-messageStore/index.md)
 
@@ -366,9 +366,9 @@ citrus-base 3 properties
 
 ### DirectAsynchronous
 
-Exchanges asynchronous messages through an in-memory queue.
-
 citrus-base 4 properties
+
+Exchanges asynchronous messages through an in-memory queue.
 
 ](https://citrusframework.org/endpoints/catalog/direct-asynchronous/index.md)
 
@@ -376,9 +376,9 @@ citrus-base 4 properties
 
 ### DirectSynchronous
 
-Exchanges synchronous request-reply messages through an in-memory queue.
-
 citrus-base 6 properties
+
+Exchanges synchronous request-reply messages through an in-memory queue.
 
 ](https://citrusframework.org/endpoints/catalog/direct-synchronous/index.md)
 
@@ -388,9 +388,9 @@ citrus-base 6 properties
 
 ### GraphqlClient
 
-Sends GraphQL queries and mutations over HTTP and receives responses.
-
 citrus-graphql 26 properties
+
+Sends GraphQL queries and mutations over HTTP and receives responses.
 
 ](https://citrusframework.org/endpoints/catalog/graphql-client/index.md)
 
@@ -398,9 +398,9 @@ citrus-graphql 26 properties
 
 ### GraphqlServer
 
-Receives GraphQL requests over HTTP and sends responses through an embedded server.
-
 citrus-graphql 34 properties
+
+Receives GraphQL requests over HTTP and sends responses through an embedded server.
 
 ](https://citrusframework.org/endpoints/catalog/graphql-server/index.md)
 
@@ -410,9 +410,9 @@ citrus-graphql 34 properties
 
 ### GrpcClient
 
-Invokes gRPC service methods and receives responses.
-
 citrus-grpc 11 properties
+
+Invokes gRPC service methods and receives responses.
 
 ](https://citrusframework.org/endpoints/catalog/grpc-client/index.md)
 
@@ -420,9 +420,9 @@ citrus-grpc 11 properties
 
 ### GrpcServer
 
-Receives gRPC requests and sends responses through an embedded server.
-
 citrus-grpc 15 properties
+
+Receives gRPC requests and sends responses through an embedded server.
 
 ](https://citrusframework.org/endpoints/catalog/grpc-server/index.md)
 
@@ -432,9 +432,9 @@ citrus-grpc 15 properties
 
 ### JmxClient
 
-Sends JMX managed bean requests and receives operation results and notifications.
-
 citrus-jmx 11 properties
+
+Sends JMX managed bean requests and receives operation results and notifications.
 
 ](https://citrusframework.org/endpoints/catalog/jmx-client/index.md)
 
@@ -442,9 +442,9 @@ citrus-jmx 11 properties
 
 ### JmxServer
 
-Exposes managed beans through a JMX server for testing remote JMX invocations.
-
 citrus-jmx 22 properties
+
+Exposes managed beans through a JMX server for testing remote JMX invocations.
 
 ](https://citrusframework.org/endpoints/catalog/jmx-server/index.md)
 
@@ -454,9 +454,9 @@ citrus-jmx 22 properties
 
 ### K8sClient
 
-Executes Kubernetes resource operations and returns command results.
-
 citrus-kubernetes 11 properties
+
+Executes Kubernetes resource operations and returns command results.
 
 ](https://citrusframework.org/endpoints/catalog/k8s-client/index.md)
 
@@ -466,9 +466,9 @@ citrus-kubernetes 11 properties
 
 ### PlaywrightApi-client
 
-Creates a Playwright-backed HTTP API client endpoint.
-
 citrus-playwright 1 properties
+
+Creates a Playwright-backed HTTP API client endpoint.
 
 ](https://citrusframework.org/endpoints/catalog/playwright-api-client/index.md)
 
@@ -476,9 +476,9 @@ citrus-playwright 1 properties
 
 ### PlaywrightBrowser
 
-Controls a Playwright browser endpoint for UI automation actions.
-
 citrus-playwright 1 properties
+
+Controls a Playwright browser endpoint for UI automation actions.
 
 ](https://citrusframework.org/endpoints/catalog/playwright-browser/index.md)
 
@@ -488,9 +488,9 @@ citrus-playwright 1 properties
 
 ### RmiClient
 
-Invokes methods on remote Java objects through RMI and receives invocation results.
-
 citrus-rmi 10 properties
+
+Invokes methods on remote Java objects through RMI and receives invocation results.
 
 ](https://citrusframework.org/endpoints/catalog/rmi-client/index.md)
 
@@ -498,9 +498,9 @@ citrus-rmi 10 properties
 
 ### RmiServer
 
-Exposes remote Java interfaces through RMI and handles incoming method invocations.
-
 citrus-rmi 17 properties
+
+Exposes remote Java interfaces through RMI and handles incoming method invocations.
 
 ](https://citrusframework.org/endpoints/catalog/rmi-server/index.md)
 
@@ -510,9 +510,9 @@ citrus-rmi 17 properties
 
 ### ScpClient
 
-Transfers files to and from a remote host through SCP.
-
 citrus-ftp 16 properties
+
+Transfers files to and from a remote host through SCP.
 
 ](https://citrusframework.org/endpoints/catalog/scp-client/index.md)
 
@@ -520,9 +520,9 @@ citrus-ftp 16 properties
 
 ### ScpServer
 
-Simulates an SFTP or SCP server for testing secure file transfer operations.
-
 citrus-ftp 20 properties
+
+Simulates an SFTP or SCP server for testing secure file transfer operations.
 
 ](https://citrusframework.org/endpoints/catalog/scp-server/index.md)
 
@@ -532,9 +532,9 @@ citrus-ftp 20 properties
 
 ### WebsocketClient
 
-Exchanges messages with a WebSocket server.
-
 citrus-websocket 7 properties
+
+Exchanges messages with a WebSocket server.
 
 ](https://citrusframework.org/endpoints/catalog/websocket-client/index.md)
 
@@ -542,8 +542,8 @@ citrus-websocket 7 properties
 
 ### WebsocketServer
 
-Accepts WebSocket connections and exchanges messages with connected clients.
-
 citrus-websocket 32 properties
+
+Accepts WebSocket connections and exchanges messages with connected clients.
 
 ](https://citrusframework.org/endpoints/catalog/websocket-server/index.md)

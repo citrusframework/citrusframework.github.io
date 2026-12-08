@@ -1,25 +1,25 @@
 urls[240]{loc,lastmod}:
-  https://citrusframework.org/docs/conduct/,2026-12-08T14:24:34+01:00
-  https://citrusframework.org/docs/consulting/,2026-12-08T14:24:34+01:00
-  https://citrusframework.org/docs/continuous-build/,2026-12-08T14:24:34+01:00
-  https://citrusframework.org/docs/conventions/,2026-12-08T14:24:34+01:00
-  https://citrusframework.org/docs/custom-actions/,2026-12-08T14:24:34+01:00
-  https://citrusframework.org/docs/custom-functions/,2026-12-08T14:24:34+01:00
-  https://citrusframework.org/docs/development/,2026-12-08T14:24:34+01:00
-  https://citrusframework.org/docs/download/,2026-12-08T14:24:34+01:00
-  https://citrusframework.org/docs/features/,2026-12-08T14:24:34+01:00
-  https://citrusframework.org/docs/history/,2026-12-08T14:24:34+01:00
-  https://citrusframework.org/docs/documentation/,2026-12-08T14:24:34+01:00
-  https://citrusframework.org/docs/issues/,2026-12-08T14:24:34+01:00
-  https://citrusframework.org/docs/license/,2026-12-08T14:24:34+01:00
-  https://citrusframework.org/docs/maven-plugin/,2026-12-08T14:24:34+01:00
-  https://citrusframework.org/docs/maven-remote-plugin/,2026-12-08T14:24:34+01:00
-  https://citrusframework.org/docs/media/,2026-12-08T14:24:34+01:00
-  https://citrusframework.org/docs/modules/,2026-12-08T14:24:34+01:00
-  https://citrusframework.org/docs/repository/,2026-12-08T14:24:34+01:00
-  https://citrusframework.org/docs/setup-gradle/,2026-12-08T14:24:34+01:00
-  https://citrusframework.org/docs/setup-maven/,2026-12-08T14:24:34+01:00
-  https://citrusframework.org/docs/welcome/,2026-12-08T14:24:34+01:00
+  https://citrusframework.org/docs/conduct/,2026-12-08T19:47:25+01:00
+  https://citrusframework.org/docs/consulting/,2026-12-08T19:47:25+01:00
+  https://citrusframework.org/docs/continuous-build/,2026-12-08T19:47:25+01:00
+  https://citrusframework.org/docs/conventions/,2026-12-08T19:47:25+01:00
+  https://citrusframework.org/docs/custom-actions/,2026-12-08T19:47:25+01:00
+  https://citrusframework.org/docs/custom-functions/,2026-12-08T19:47:25+01:00
+  https://citrusframework.org/docs/development/,2026-12-08T19:47:25+01:00
+  https://citrusframework.org/docs/download/,2026-12-08T19:47:25+01:00
+  https://citrusframework.org/docs/features/,2026-12-08T19:47:25+01:00
+  https://citrusframework.org/docs/history/,2026-12-08T19:47:25+01:00
+  https://citrusframework.org/docs/documentation/,2026-12-08T19:47:25+01:00
+  https://citrusframework.org/docs/issues/,2026-12-08T19:47:25+01:00
+  https://citrusframework.org/docs/license/,2026-12-08T19:47:25+01:00
+  https://citrusframework.org/docs/maven-plugin/,2026-12-08T19:47:25+01:00
+  https://citrusframework.org/docs/maven-remote-plugin/,2026-12-08T19:47:25+01:00
+  https://citrusframework.org/docs/media/,2026-12-08T19:47:25+01:00
+  https://citrusframework.org/docs/modules/,2026-12-08T19:47:25+01:00
+  https://citrusframework.org/docs/repository/,2026-12-08T19:47:25+01:00
+  https://citrusframework.org/docs/setup-gradle/,2026-12-08T19:47:25+01:00
+  https://citrusframework.org/docs/setup-maven/,2026-12-08T19:47:25+01:00
+  https://citrusframework.org/docs/welcome/,2026-12-08T19:47:25+01:00
   https://citrusframework.org/news/2010/01/18/custom-meta-info/,2010-01-18T00:00:00+01:00
   https://citrusframework.org/news/2010/05/19/soap-mustunderstand/,2010-05-19T00:00:00+02:00
   https://citrusframework.org/news/2010/08/13/testng-groups/,2010-08-13T00:00:00+02:00

@@ -6,57 +6,57 @@ Browse the full [Endpoint Catalog](https://citrusframework.org/endpoints/catalog
 
  [##  HTTP
 
-Act as a client or server sending/receiving Http request/response messages.
+clientserver
 
-ClientServer](https://citrusframework.org/endpoints/catalog/index.md#http)
+Act as a client or server sending/receiving Http request/response messages.](https://citrusframework.org/endpoints/catalog/index.md#http)
 
 [→ Http examples](https://citrusframework.org/samples/overview/http/index.md)
 
  [## ![](/img/icons/kafka.png) Kafka
 
-Connect with the Apache Kafka broker to publish and consume messages via topics.
+asyncsync
 
-AsyncSync](https://citrusframework.org/endpoints/catalog/index.md#kafka)
+Connect with the Apache Kafka broker to publish and consume messages via topics.](https://citrusframework.org/endpoints/catalog/index.md#kafka)
 
 [→ Kafka example](https://citrusframework.org/samples/kafka/index.md)
 
  [## ![](/img/icons/activemq.png) JMS
 
-Connect with the JMS message broker (e.g. ActiveMQ) to produce and consume messages on queues and topics.
+asyncsync
 
-AsyncSync](https://citrusframework.org/endpoints/catalog/index.md#jms)
+Connect with the JMS message broker (e.g. ActiveMQ) to produce and consume messages on queues and topics.](https://citrusframework.org/endpoints/catalog/index.md#jms)
 
 [→ JMS example](https://citrusframework.org/samples/jms/index.md)
 
  [## ![](/img/icons/camel.png) Apache Camel
 
-Manage Apache Camel routes and use one of the 300+ components to exchange and transform data.
+asyncsync
 
-AsyncSync](https://citrusframework.org/endpoints/catalog/index.md#camel)
+Manage Apache Camel routes and use one of the 300+ components to exchange and transform data.](https://citrusframework.org/endpoints/catalog/index.md#camel)
 
 [→ Apache Camel example](https://citrusframework.org/samples/apache-camel/index.md)
 
  [##  Mail
 
-Provides an SMTP mail server to verify incoming mails.
+clientserver
 
-ClientServer](https://citrusframework.org/endpoints/catalog/index.md#mail)
+Provides an SMTP mail server to verify incoming mails.](https://citrusframework.org/endpoints/catalog/index.md#mail)
 
 [→ Mail example](https://citrusframework.org/samples/mail/index.md)
 
  [##  FTP
 
-Upload and download files to/from an FTP server.
+clientserver
 
-ClientServer](https://citrusframework.org/endpoints/catalog/index.md#ftp)
+Upload and download files to/from an FTP server.](https://citrusframework.org/endpoints/catalog/index.md#ftp)
 
 [→ FTP examples](https://citrusframework.org/samples/overview/ftp/index.md)
 
  [## ![](/img/icons/openapi.png) OpenAPI
 
-Generate message content from OpenAPI specifications with a contract driven testing approach.
+clientserver
 
-ClientServer](https://citrusframework.org/endpoints/catalog/index.md#openapi)
+Generate message content from OpenAPI specifications with a contract driven testing approach.](https://citrusframework.org/endpoints/catalog/index.md#openapi)
 
 [→ OpenAPI example](https://citrusframework.org/samples/openapi/index.md)
 
@@ -66,37 +66,37 @@ Start Testcontainers container instances as part of the test.](https://citrusfra
 
  [## ![](/img/icons/vertx.png) Vert.x
 
-Interact with the Vert.x event bus as part of a test.
+asyncsync
 
-AsyncSync](https://citrusframework.org/endpoints/catalog/index.md#vertx)
+Interact with the Vert.x event bus as part of a test.](https://citrusframework.org/endpoints/catalog/index.md#vertx)
 
  [##  SOAP
 
-Act as a client or server to send/receive SOAP WebService request/response messages.
+clientserver
 
-ClientServer](https://citrusframework.org/endpoints/catalog/index.md#soap)
+Act as a client or server to send/receive SOAP WebService request/response messages.](https://citrusframework.org/endpoints/catalog/index.md#soap)
 
 [→ SOAP WS examples](https://citrusframework.org/samples/overview/soap/index.md)
 
  [## ![](/img/icons/spring.png) Spring Integration
 
-Interact with Spring Integration to process and transform messages.
+asyncsync
 
-AsyncSync](https://citrusframework.org/endpoints/catalog/index.md#channel)
+Interact with Spring Integration to process and transform messages.](https://citrusframework.org/endpoints/catalog/index.md#channel)
 
  [## ![](/img/icons/docker.png) Docker
 
-Build Docker images and start/stop Docker containers as part of the test.
+client
 
-Client](https://citrusframework.org/endpoints/catalog/index.md#docker)
+Build Docker images and start/stop Docker containers as part of the test.](https://citrusframework.org/endpoints/catalog/index.md#docker)
 
 [→ Docker example](https://citrusframework.org/samples/docker/index.md)
 
  [## ![](/img/icons/kubernetes.png) Kubernetes
 
-Interact with the Kubernetes API and manage resources on the cluster.
+client
 
-Client](https://citrusframework.org/endpoints/catalog/index.md#kubernetes)
+Interact with the Kubernetes API and manage resources on the cluster.](https://citrusframework.org/endpoints/catalog/index.md#kubernetes)
 
 [→ Kubernetes example](https://citrusframework.org/samples/kubernetes/index.md)
 
@@ -122,15 +122,15 @@ Connect with a relational database and verify SQL result sets.
 
  [## ![](/img/icons/ssh.png) SSH
 
-Connect with a secure shell server using SSH protocol commands.
+clientserver
 
-ClientServer](https://citrusframework.org/endpoints/catalog/index.md#ssh)
+Connect with a secure shell server using SSH protocol commands.](https://citrusframework.org/endpoints/catalog/index.md#ssh)
 
  [##  SFTP
 
-Upload and download files to/from a secured FTP server.
+clientserver
 
-ClientServer](https://citrusframework.org/endpoints/catalog/index.md#sftp)
+Upload and download files to/from a secured FTP server.](https://citrusframework.org/endpoints/catalog/index.md#sftp)
 
 * * *
 
