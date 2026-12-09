@@ -1,6 +1,6 @@
 # Java DSL
 
-The Java DSL is the most powerful way to write Citrus tests. It provides a fluent builder pattern API with full IDE support including auto-completion, refactoring, and type safety. Runs with JUnit 5 (Jupiter), TestNG, Quarkus, or Spring Boot.
+The Java DSL is the most powerful way to write Citrus tests. It provides a fluent builder pattern API with full IDE support including auto-completion, refactoring, and type safety. Runs with JUnit Jupiter, TestNG, Quarkus, or Spring Boot.
 
 ## Maven setup
 

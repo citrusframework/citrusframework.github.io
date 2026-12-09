@@ -2,7 +2,7 @@
 
 Citrus tests usually run as arbitrary Java unit tests. You can use your favorite unit testing framework to run the tests as Citrus provides 1st class integrations with popular frameworks. The underlying framework that runs the tests represents a runtime in Citrus.
 
-## ![](/img/icons/junit.png) JUnit 5
+## ![](/img/icons/junit.png) JUnit Jupiter
 
 JUnit Jupiter extension that enables Citrus features in a JUnit test.  
 [→ JUnit5 example](https://citrusframework.org/samples/junit5/index.md)
